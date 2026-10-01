@@ -215,6 +215,3 @@ fn planet_color(index: usize) -> String {
     ];
     COLORS[index % COLORS.len()].to_owned()
 }
-
-#[cfg(test)]
-mod tests;

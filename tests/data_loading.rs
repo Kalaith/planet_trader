@@ -1,4 +1,4 @@
-use super::*;
+use planet_trader::data::{slugify, GameData};
 
 #[test]
 fn embedded_planet_trader_data_loads() {

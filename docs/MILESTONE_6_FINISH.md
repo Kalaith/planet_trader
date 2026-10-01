@@ -1,0 +1,126 @@
+# 6. Finish and prove
+
+[Plan index and shared verification](MILESTONE_PLANS.md). Owns **UI-11** and
+cross-cutting code-standards completion. Historical status: shipped in Phase 1;
+fresh demo acceptance remains open.
+
+## Outcome, evidence, and gap
+
+A bounded demo survives return sessions and bad storage, remains usable by touch,
+and has evidence that players want another different deal. Toolkit persistence,
+save migration, captures, CI, publishing wrappers, and a root thumbnail already
+exist. [state.rs](../src/state.rs) has round-trip/migration rules; six test
+suites still live under `src/`. `GameData::load` parses JSON without semantic
+validation. Startup ignores load errors; permissive legacy fallback and
+slot-existence-based Continue need malformed-save investigation. `itch.json`
+still points to `owner/game-slug`. The planning pass exercised none of these;
+subsequent verification is recorded under accepted slices below.
+
+## Scope and dependencies
+
+Task 1 precedes expanded tests; task 2 precedes changed content. Final acceptance
+depends on Plans 1-5. Keep the current browser/Windows architecture, toolkit
+persistence and existing publisher. No cloud saves, new launcher, analytics
+service, future expansion, or broad dependency upgrade.
+
+## Ordered tasks
+
+1. Extend the library API beyond the accepted data module and migrate the six
+   remaining `src/**/tests.rs` suites/helpers to `tests/`. Preserve useful
+   coverage; remove obsolete test-only refresh label
+   and unused `apply_tool` wrapper, exercising `apply_tool_with_intensity`.
+   Split action/capture responsibilities into named modules as needed; preserve
+   the empty-exception source-size gate in `tests/code_standards.rs`.
+2. Add project semantic validation after toolkit parsing in `src/data.rs`:
+   usable lists, normalized unique/nonempty IDs, known references/effect axes,
+   research cycles, valid costs, finite ordered environmental ranges, and
+   capability/knowledge references. Preserve intentional legacy ID fallback
+   before validating uniqueness. Return source/entity-labeled errors and cover
+   representative invalid tables; do not replace the toolkit loader.
+3. Complete the retained standards audit across touched systems: typed economy
+   and text data, shared rule results, functions within the 100-line limit,
+   module-purpose comments, and `src/artwork.rs` parameter shadowing. Keep every
+   Rust file within 800 total lines. Review `.github/workflows/rust-ci.yml` against
+   real workspace requirements; never bypass a malformed workspace member.
+4. In `src/game.rs` and state migration, distinguish absent, valid, unreadable,
+   and failed-write saves. Preserve current session/last usable data on failure,
+   make retry/reset deliberate, and connect Plan 5's controls to real save status.
+   Reject unsupported payloads without silently treating corruption as a fresh
+   company. Cover selected world, portfolio, credits, research, knowledge,
+   tutorial, buyers, ledger, and next IDs across reload. Retain supported legacy
+   migrations; make unsupported/future-version behavior explicit.
+5. **UI-11:** exercise notifications, overlay input isolation, orientation,
+   rotation, resize, and the complete responsive journey. Inspect the fixed
+   notification offset and capture text-scale override; fix demonstrated issues,
+   not speculative ones. Record fresh evidence with established capture tooling.
+6. Run the human replay protocol below; feed failures to Plans 3-5 and rerun the
+   affected evidence. Freeze demo scope after it passes. Align README,
+   `game_page.json`, thumbnail, version labels, and actual shipped controls.
+   Confirm the real itch target/channels if requested; validate wrapper behavior
+   and deployment destination before the future required no-argument publish.
+
+## Accepted slices
+
+### Data library and test migration — 2026-10-02
+
+Accepted only [the data-test work order](work_orders/PLAN6_DATA_TEST_MIGRATION.md)
+against source baseline `b3d4aa7` in the actual checkout on `master`. A real
+`src/lib.rs` exposes `data`, the binary imports it, and the two data tests run
+through that API in `tests/data_loading.rs`. Independent review confirmed both
+test bodies are unchanged and production data code differs only in module
+ownership/test wiring. The other six suites, assets, manifests, both lockfiles,
+workspace configuration and empty source-gate exception list are unchanged.
+
+Baseline: 45 binary tests and two existing integration tests passed. After the
+move: 43 binary tests, two data tests and the same two integration gates passed
+(47 total), with each data test discovered once. Formatting, Clippy with
+`-D warnings`, focused data tests and the full suite passed. The largest Rust
+file remains 710 physical lines. The required no-argument `publish.ps1` passed:
+Windows and WebGL releases were packaged and deployed to
+`\\wsl.localhost\Ubuntu\home\kalai\dev\games\planet_trader`.
+
+No fresh browser, touch, screenshot or native launch evidence was required or
+collected for this source-only slice. The Luna role requested `gpt-6-luna` at
+`xhigh`; delegation exposed no independent runtime model/effort metadata.
+Task 1 remains open for the other six suites; the broader gates below remain
+open. No subsequent slice was started.
+
+## Acceptance and verification
+
+- [ ] **Automated:** migrated rule suites, invalid-data coverage, source-size,
+  formatting and Clippy pass in the actual checkout. Persistence cases cover
+  current round-trip, supported legacy migration, malformed/future payloads,
+  write/load failures without destructive mutation, and reset/restart behavior.
+  Keep failure fixtures/helpers in `tests/`, using toolkit seams where available.
+- [ ] **Real browser:** on a test company, reload/close/reopen after purchase,
+  intervention, sale/salvage, research, and partial orientation. Verify missing,
+  corrupt, and unavailable storage plus failed write and retry. Confirm reset
+  cancellation and deliberate restart; do not overwrite a real player's save.
+  Unit serialization tests do not prove browser storage behavior.
+- [ ] **UI proof:** all five modes, Home, Settings and recovery at normal/minimum
+  canvases, Standard/Large text, dense/blocked states, and agreed narrow policy.
+  Touch works without keyboard/hover; overlays cannot trigger background actions.
+  Capture directly in `docs/verification/` and record tested device/browser limits.
+- [ ] **Human replay:** at least two people unfamiliar with the game each play
+  three contrasting deals, earn a species branch, use an unlocked capability,
+  and return for another session. Record choices, cash/investment/results,
+  confusion, repetitive dominant
+  routes, and why they continued or stopped. Ask whether later decisions changed
+  and whether another deal was appealing. Report disagreement; do not average
+  away a stuck player or claim a sample proves broad commercial appeal.
+- [ ] **Release:** `.\publish.ps1` without parameters succeeds and its actual
+  browser output is checked; Windows output launches. Package assets and local
+  save behavior match documentation. If itch distribution is included, its real
+  target and channels are configured and separately verified. Any unavailable
+  device, storage-failure case, publisher, or channel remains an explicit blocker
+  or limitation, never an assumed pass.
+
+## Risks and decisions
+
+Migration permissiveness, toolkit failure seams, and real browser storage policy
+may require focused fixes. Treat notification/modal concerns as inspection gaps
+until reproduced. **Decisions:** demo payoff/continuation policy, distribution
+destination/channels, and version-label policy. Default to the existing loop with
+continued play after first earned capability; paid expansions and revenue claims
+remain outside this release. These broader gates remain open; accepted slices
+are recorded above.

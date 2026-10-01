@@ -57,3 +57,46 @@ controls as normal play.
 The focused Acquire, Workshop, Alien Market, Research, and Company screens use
 progressive disclosure: they show the decision and information relevant to the
 current task, while unknown science appears only as a concise discovery hint.
+
+## Completion plans
+
+See the [milestone completion plans](docs/MILESTONE_PLANS.md) for the remaining
+demo work under the six established Phase 1 delivery steps. The
+[implementation checklist](TODO.md) retains the outstanding UI and code-standards
+tasks; historical delivery and verification records remain in `docs/`.
+
+## Astra lead / Luna worker
+
+The project configuration selects `gpt-6-astra` as lead and one
+`planet_trader_luna` worker (`gpt-6-luna`, `xhigh`). Global defaults and permission
+settings are inherited unchanged. The reusable
+[slice workflow](.agents/skills/planet-trader-slice/SKILL.md) keeps Astra in charge
+of scope, design and independent review. The
+[first work order](docs/work_orders/PLAN6_DATA_TEST_MIGRATION.md) records the
+accepted data-test slice of Plan 6 task 1 (2026-10-02). The game now uses the
+library data API; six legacy source test suites remain to migrate.
+
+Start a new Codex session in this directory with `codex -m gpt-6-astra`, then ask:
+
+> Use $planet-trader-slice to review the first Plan 6 work order read-only with
+> one Luna xhigh worker. Report scope and risks; do not implement it.
+
+For a later slice, name its prepared, unimplemented work order:
+
+> Use $planet-trader-slice to implement only
+> `<work-order-path>` with one Luna xhigh worker.
+> Astra must review the result and stop after this slice.
+
+The same prompt can be used in a project session with Astra selected in the app.
+Check the reported runtime model/effort; selecting a model in a file alone does
+not prove it ran. This setup starts no implementation campaign and grants no
+standing permission. It follows the supported
+[project custom-agent mechanism](https://learn.chatgpt.com/docs/agent-configuration/subagents)
+and [configuration keys](https://learn.chatgpt.com/docs/config-file/config-reference).
+
+Setup verification (2026-10-01): Codex CLI 0.159.3's configuration reader loaded
+the existing trusted project layer with Astra, Luna/xhigh and a one-worker cap.
+Both TOML files, the skill validator, local documentation links and Git whitespace
+checks passed. A read-only handoff requested Luna/xhigh and returned no scope
+corrections; the delegation tools exposed no actual runtime model/effort metadata.
+No game code, builds, tests, migration, commits or publishing ran during setup.

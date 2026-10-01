@@ -1,5 +1,10 @@
 # Planet Trader implementation tasks
 
+Execution order, dependencies, and release acceptance are in the
+[milestone completion plans](docs/MILESTONE_PLANS.md). The six existing Phase 1
+delivery names and the outstanding task IDs below are preserved; no completion
+status changed during planning.
+
 ## UI_STYLE review — 2026-09-20
 
 ### Evidence, scope, and implementation order
@@ -326,7 +331,7 @@ expanding automated behavior coverage for the UI changes; preserve existing
 regressions and the 800-line source gate. Pure layout changes primarily need
 visual/interaction checks rather than tests mirroring drawing code.
 
-- [ ] Expose intentional testable APIs through `src/lib.rs`, make `main.rs` use the library, and migrate all seven `src/**/tests.rs` suites and test-only helpers into `tests/`. Remove source-level test wiring and the unused production wrapper `GameSession::apply_tool` with its `allow(dead_code)`; update tests to exercise `apply_tool_with_intensity`. Remove the obsolete test-only `market_refresh_label` and its test. Organize retained coverage by feature, targeting five cases per feature without losing useful regressions (§1.4, §11).
+- [ ] Extend the library API beyond data and migrate the six remaining `src/**/tests.rs` suites and test-only helpers into `tests/`. Remove their source-level test wiring and the unused production wrapper `GameSession::apply_tool` with its `allow(dead_code)`; update tests to exercise `apply_tool_with_intensity`. Remove the obsolete test-only `market_refresh_label` and its test. Organize retained coverage by feature, targeting five cases per feature without losing useful regressions (§1.4, §11).
 - [ ] Add semantic validation to `src/data.rs::GameData::load` after toolkit parsing: reject duplicate/empty identifiers, unresolved tool/research/knowledge references, prerequisite cycles, invalid costs and environmental ranges, unknown effect keys, and unusable content lists. Return source/entity-labeled errors and add focused invalid-data coverage after the test migration (§5.3, §6).
 - [ ] Move hardcoded economy and progression configuration from `src/state.rs` and `src/state/{progression,terraforming}.rs` into typed JSON under `assets/`: generation ranges, sale/salvage/research rewards, rank thresholds, contract counts, intensity multipliers, and forecast uncertainty. Replace research-name-based capability checks with validated data references (§5.3).
 - [ ] Move player-facing labels, tutorial prompts, notifications, error templates, rank/knowledge names, and discovery hints from `src/ui/**`, `src/game.rs`, and `src/state/**` into JSON loaded through the toolkit. Keep visible control labels and tutorial references consistent (§5.3, §7.5).

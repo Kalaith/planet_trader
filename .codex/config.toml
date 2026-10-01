@@ -1,0 +1,7 @@
+# Planet Trader only. Leave lead effort and all permission settings inherited.
+model = "gpt-6-astra"
+
+[agents]
+max_concurrent_threads_per_session = 1
+default_subagent_model = "gpt-6-luna"
+default_subagent_reasoning_effort = "xhigh"
