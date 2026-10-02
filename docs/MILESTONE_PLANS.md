@@ -74,9 +74,10 @@ remaining work order:
 1. Plan 6's test migration, semantic validation and action/capture extraction,
    and Plan 2's screen briefs for the settled viewport are accepted. Use those
    foundations for the following UI slices.
-2. Plan 3's state/data forecast contract is accepted; its UI-02 display remains
-   open. Implement Plan 2's shared fullscreen shell/metrics (UI-04), then the
-   complete Workshop preview. Finish Plan 3's acquisition, portfolio and salvage.
+2. Plan 3's state/data forecast contract and Plan 2's shared shell/Settings
+   metrics are accepted. Implement the complete Workshop preview (UI-02), then
+   finish portfolio and salvage. Plan 4's shared eligibility/quote result must
+   precede Plan 3's acquisition comparisons, which consume that result.
 3. Finish Plan 4's market and deal comparison, then Plan 5's research/company
    slices together with Plan 6 task 4's persistence handling. Feed balance
    evidence back into the existing content only as needed.
@@ -135,8 +136,10 @@ hidden-window default, and stable filenames directly in `docs/verification/`;
 wait and verify its game process exits. The local wrapper now exposes width,
 height and fullscreen options; verify actual PNG dimensions because fullscreen
 uses the monitor framebuffer. Extend existing capture setup when needed.
-Current capture setup forces text scale 1.0, so it proves no Large
-text behavior. Captures cannot substitute for browser or human playtesting.
+Unsuffixed capture scenes use Standard text (1.0); the `_large` suffix uses
+Large text (1.15) with the same scene profile. Generated buyers/prices can differ
+between batch entries because session creation does not reseed the RNG.
+Captures cannot substitute for browser or human playtesting.
 
 Record future gate results in the relevant plan: revision, commands/results,
 browser/device/canvas/text scale, interactions, capture paths, replay findings,

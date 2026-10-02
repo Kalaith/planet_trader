@@ -4,12 +4,14 @@
   "status": { "text": "Playable", "class": "playable" },
   "canvas_rendering": "pixelated",
   "about": [
-    "Found a frontier brokerage, acquire difficult worlds, engineer six environmental systems for alien life, and grow contract reach through trade, research, and reputation."
+    "Found a frontier brokerage, acquire difficult worlds, engineer six environmental systems for alien life, and grow contract reach through trade, research, and reputation.",
+    "Designed for a 1920 x 1080 display in fullscreen. Use Play full screen to enter or re-enter fullscreen."
   ],
   "controls": [
     { "key": "Tap / Click", "desc": "Navigate, buy, select, terraform, research, sell, and recover" },
     { "key": "Wheel", "desc": "Scroll long tool and market lists" },
-    { "key": "S / L", "desc": "Save / load the local game" }
+    { "key": "S / L", "desc": "Save / load the local game" },
+    { "key": "Play full screen", "desc": "On a 1920 x 1080 display, enter or re-enter browser fullscreen." }
   ],
   "details": [
     { "label": "Genre", "value": "Simulation" },

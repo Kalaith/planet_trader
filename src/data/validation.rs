@@ -69,6 +69,7 @@ struct NumberRule {
 }
 
 pub(super) fn validate(data: &GameData) -> Result<(), String> {
+    data.ui_text.validate()?;
     validate_catalogues(data)?;
     validate_config(data)?;
     validate_names(data)?;

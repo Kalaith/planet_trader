@@ -1,0 +1,52 @@
+{
+  "shell": {
+    "brand": "PLANET TRADER",
+    "settingsButton": "SETTINGS",
+    "homeButton": "HOME",
+    "cashLabel": "AVAILABLE CREDITS",
+    "cashUnit": "CR",
+    "tabs": {
+      "acquire": "ACQUIRE",
+      "workshop": "WORKSHOP",
+      "market": "ALIEN MARKET",
+      "research": "RESEARCH",
+      "company": "COMPANY"
+    }
+  },
+  "settings": {
+    "title": "SETTINGS",
+    "subtitle": "Change display and company preferences.",
+    "closeButton": "CLOSE",
+    "displayHeading": "DISPLAY & READABILITY",
+    "interfaceText": {
+      "label": "Interface text",
+      "detail": "Tap to cycle Compact, Standard and Large text."
+    },
+    "fullscreen": {
+      "label": "Fullscreen preference",
+      "detail": "Saved fullscreen choice. Use Play full screen in the browser."
+    },
+    "reducedMotion": {
+      "label": "Reduced motion",
+      "detail": "Stop decorative movement on the home screen."
+    },
+    "performanceReadout": {
+      "label": "Performance readout",
+      "detail": "Show the frame rate near the screen edge."
+    },
+    "companyHeading": "ORIENTATION & COMPANY",
+    "restartOrientationButton": "RESTART GUIDED ORIENTATION",
+    "restartOrientationDetail": "Replay the action-driven introduction from the first company step.",
+    "resetCompanyButton": "RESET COMPANY",
+    "resetCompanyDetail": "Opens a confirmation before deleting company progress.",
+    "controlsHeading": "CONTROLS",
+    "controlsGuidance": "Tap or click visible controls to play. Save is available on the Company screen. The mouse wheel can supplement visible list controls.",
+    "values": {
+      "on": "ON",
+      "off": "OFF",
+      "compact": "COMPACT",
+      "standard": "STANDARD",
+      "large": "LARGE"
+    }
+  }
+}

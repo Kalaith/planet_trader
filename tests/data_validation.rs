@@ -1,7 +1,9 @@
 //! Embedded data validation acceptance and rejection cases.
 
 use macroquad_toolkit::data_loader::load_embedded_json_labeled;
-use planet_trader::data::{EngineeringRules, GameData, ResearchDef, Species, KNOWLEDGE_FIELDS};
+use planet_trader::data::{
+    EngineeringRules, GameData, ResearchDef, Species, UiText, KNOWLEDGE_FIELDS,
+};
 
 type Mutation = Box<dyn Fn(&mut GameData)>;
 
@@ -40,6 +42,7 @@ fn embedded_data_defaults_and_supported_boundaries_validate() {
     );
     assert_eq!(KNOWLEDGE_FIELDS[0].0, "frontier");
     assert_authored_engineering_rules(&data);
+    assert_authored_ui_text(&data);
 
     validate_supported_data_boundaries(&mut data);
     assert_optional_type_defaults();
@@ -88,6 +91,19 @@ fn assert_authored_engineering_rules(data: &GameData) {
     let incomplete_rules: Result<EngineeringRules, String> =
         load_embedded_json_labeled("incomplete engineering rules", "{}");
     assert!(incomplete_rules.is_err());
+}
+
+fn assert_authored_ui_text(data: &GameData) {
+    assert_eq!(data.ui_text.shell.brand, "PLANET TRADER");
+    assert_eq!(data.ui_text.shell.settings_button, "SETTINGS");
+    assert_eq!(data.ui_text.shell.cash_label, "AVAILABLE CREDITS");
+    assert_eq!(data.ui_text.shell.cash_unit, "CR");
+    assert_eq!(data.ui_text.shell.tabs.company, "COMPANY");
+    assert_eq!(data.ui_text.settings.values.on, "ON");
+    assert_eq!(data.ui_text.settings.values.compact, "COMPACT");
+    assert_eq!(data.ui_text.settings.values.large, "LARGE");
+    let incomplete: Result<UiText, String> = load_embedded_json_labeled("incomplete ui text", "{}");
+    assert!(incomplete.is_err());
 }
 
 fn validate_supported_data_boundaries(data: &mut GameData) {
@@ -241,7 +257,37 @@ fn invalid_catalogues_names_and_config_are_rejected() {
         ),
     ];
     cases.extend(identity_cases);
+    cases.extend(invalid_ui_text_cases());
     assert_invalid_cases(cases);
+}
+
+fn invalid_ui_text_cases() -> Vec<(&'static str, Mutation)> {
+    vec![
+        (
+            "ui_text [configuration].shell.brand",
+            Box::new(|data| data.ui_text.shell.brand = "  ".to_owned()),
+        ),
+        (
+            "ui_text [configuration].shell.tabs.research",
+            Box::new(|data| data.ui_text.shell.tabs.research.clear()),
+        ),
+        (
+            "ui_text [configuration].shell.cashLabel",
+            Box::new(|data| data.ui_text.shell.cash_label = " ".to_owned()),
+        ),
+        (
+            "ui_text [configuration].shell.cashUnit",
+            Box::new(|data| data.ui_text.shell.cash_unit.clear()),
+        ),
+        (
+            "ui_text [configuration].settings.interfaceText.detail",
+            Box::new(|data| data.ui_text.settings.interface_text.detail = " ".to_owned()),
+        ),
+        (
+            "ui_text [configuration].settings.values.off",
+            Box::new(|data| data.ui_text.settings.values.off.clear()),
+        ),
+    ]
 }
 
 #[test]

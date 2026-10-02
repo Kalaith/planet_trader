@@ -7,9 +7,10 @@
     debug exe and drives it through the env-var capture hook
     (PLANET_TRADER_CAPTURE_*) provided by macroquad_toolkit::capture in
     src/main.rs. The default scene captures gameplay; pass -Scenes title,
-    tutorial, or planet_gallery to capture other verification states. Width and
-    height default to 1920x1080. Fullscreen uses the monitor framebuffer and can
-    override the requested dimensions.
+    tutorial, or planet_gallery to capture other verification states. Add the
+    _large suffix (for example, acquisition_large) to capture the same scene
+    with Large text. Width and height default to 1920x1080. Fullscreen uses the
+    monitor framebuffer and can override the requested dimensions.
 
 .EXAMPLE
     ./scripts/capture_ui.ps1

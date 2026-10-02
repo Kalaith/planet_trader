@@ -21,7 +21,7 @@ mod capture;
 #[path = "game/capture_scene.rs"]
 mod capture_scene;
 pub use capture::gallery_planets;
-pub use capture_scene::CaptureSceneSeed;
+pub use capture_scene::{CaptureSceneRequest, CaptureSceneSeed};
 
 /// Reports when an active, tutorial-complete market reaches its refresh interval.
 pub fn market_refresh_due(
@@ -68,6 +68,9 @@ impl Game {
         let mut settings = GameSettings::load(&data.config.game_name);
         settings.sanitize();
         set_ui_text_scale(settings.ui_text_scale);
+        ui::prepare_default_ui_font_atlas(settings.ui_text_scale).unwrap_or_else(|error| {
+            panic!("Planet Trader UI font preparation failed: {error}");
+        });
         if settings.fullscreen {
             set_fullscreen(true);
         }

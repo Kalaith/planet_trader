@@ -18,6 +18,26 @@ pub struct CaptureSceneSeed {
     pub tutorial_step: TutorialStep,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct CaptureSceneRequest<'a> {
+    pub scene: &'a str,
+    pub seed: CaptureSceneSeed,
+    pub text_scale: f32,
+}
+
+impl<'a> CaptureSceneRequest<'a> {
+    pub fn for_scene(scene: &'a str) -> Self {
+        let large_scene = scene.strip_suffix("_large");
+        let text_scale = if large_scene.is_some() { 1.15 } else { 1.0 };
+        let base_scene = large_scene.unwrap_or(scene);
+        Self {
+            scene: base_scene,
+            seed: CaptureSceneSeed::for_scene(base_scene),
+            text_scale,
+        }
+    }
+}
+
 impl CaptureSceneSeed {
     /// Returns the existing capture preset for a scene name, including aliases.
     pub fn for_scene(scene: &str) -> Self {

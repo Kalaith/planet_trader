@@ -1,7 +1,7 @@
 //! Shared UI types and helpers for the Planet Trader renderer.
 
 use crate::artwork::Artwork;
-use crate::data::{GameData, Tool};
+use crate::data::{GameData, SettingRowText, ShellText, Tool};
 use crate::state::{
     analysis_level, company_rank, compatibility, compatibility_matches, contract_option_count,
     forecast_delta_range, knowledge_award_for_matches, market_trend_percent, potential_profit,
@@ -19,14 +19,18 @@ use planet_graphics::{draw_planet_gallery, draw_planet_orb};
 mod acquisition;
 mod company;
 mod deck;
+mod font_setup;
 mod home;
 mod market_deck;
+mod metrics;
 mod overlays;
 mod planet_graphics;
 mod research;
 mod settings;
 mod tutorial;
 mod workshop;
+
+pub(crate) use font_setup::prepare_default_ui_font_atlas;
 
 pub const LOGICAL_WIDTH: f32 = 1280.0;
 pub const LOGICAL_HEIGHT: f32 = 720.0;

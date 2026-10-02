@@ -48,8 +48,8 @@ deal; a poor investment may need to be salvaged before it sinks the company.
   terraform, research, sell, and salvage.
 - Use the **on-screen scroll controls** to browse longer lists. A mouse wheel
   can also be used on desktop.
-- Save and load controls are available from the Company screen, and progress is
-  autosaved after important actions.
+- Save is available from the Company screen, and progress is autosaved after
+  important actions. A visible Load control is still tracked in Plan 5.
 
 The guided orientation introduces the complete trading cycle using the same
 controls as normal play.

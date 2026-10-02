@@ -5,9 +5,9 @@ use planet_trader::data::{
 };
 
 pub fn test_data() -> GameData {
-    let engineering_rules = GameData::load()
-        .expect("real embedded engineering rules should load")
-        .engineering_rules;
+    let embedded_data = GameData::load().expect("embedded shared data should load");
+    let engineering_rules = embedded_data.engineering_rules;
+    let ui_text = embedded_data.ui_text;
     GameData {
         config: GameConfig {
             game_name: "planet_trader_test".to_owned(),
@@ -69,5 +69,6 @@ pub fn test_data() -> GameData {
             hint: String::new(),
         }],
         engineering_rules,
+        ui_text,
     }
 }

@@ -1,7 +1,7 @@
 //! Deterministic capture preset regressions.
 
 use planet_trader::data::GameData;
-use planet_trader::game::{gallery_planets, CaptureSceneSeed};
+use planet_trader::game::{gallery_planets, CaptureSceneRequest, CaptureSceneSeed};
 use planet_trader::state::TutorialStep;
 use planet_trader::ui::AppScreen;
 
@@ -87,4 +87,41 @@ fn entry_and_overlay_capture_presets_remain_stable() {
     settings_capture_opens_over_the_home_screen();
     reset_capture_scene_opens_confirmation();
     ordinary_capture_scene_is_seeded_gameplay();
+}
+
+#[test]
+fn standard_and_large_names_share_scene_presets() {
+    for scene in [
+        "acquisition",
+        "biosphere",
+        "market",
+        "research",
+        "company",
+        "gameplay",
+        "settings",
+    ] {
+        let standard = CaptureSceneRequest::for_scene(scene);
+        let large_name = format!("{scene}_large");
+        let large = CaptureSceneRequest::for_scene(&large_name);
+        assert_eq!(standard.scene, scene);
+        assert_eq!(large.scene, scene);
+        assert_eq!(standard.seed, large.seed);
+        assert_eq!(standard.text_scale, 1.0);
+        assert_eq!(large.text_scale, 1.15);
+    }
+}
+
+#[test]
+fn aliases_and_unknown_capture_names_keep_fallbacks_at_both_sizes() {
+    for (name, base) in [("title", "title"), ("unexpected", "unexpected")] {
+        let standard = CaptureSceneRequest::for_scene(name);
+        let large_name = format!("{name}_large");
+        let large = CaptureSceneRequest::for_scene(&large_name);
+        assert_eq!(standard.scene, base);
+        assert_eq!(large.scene, base);
+        assert_eq!(standard.seed, CaptureSceneSeed::for_scene(base));
+        assert_eq!(large.seed, standard.seed);
+        assert_eq!(standard.text_scale, 1.0);
+        assert_eq!(large.text_scale, 1.15);
+    }
 }

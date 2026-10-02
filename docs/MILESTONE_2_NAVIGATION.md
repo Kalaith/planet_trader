@@ -9,9 +9,10 @@ Players see their world and current decision first, with readable costs and
 reachable actions on supported canvases. Focused modes and toolkit `VirtualUi`
 already exist in [ui.rs](../src/ui.rs), [deck.rs](../src/ui/deck.rs), and
 [game.rs](../src/game.rs). Fixed 1280x720 rectangles, small labels, and duplicated
-header facts remain. Uniform scaling does not establish touch usability at
-1024x768. The user has since selected 1920x1080 fullscreen only for this stage;
-current captures do not prove that target's input or Large-text usability.
+header facts remain in mode bodies. The shared shell and Settings now use
+readable metrics and quiet navigation. The user selected 1920x1080 fullscreen
+only for this stage. Native Standard/Large captures establish the touched
+layout; browser fullscreen and touch proof remain open.
 
 ## Scope and dependencies
 
@@ -29,11 +30,13 @@ coverage. Other plans adopt these shared layout decisions.
    primary action/cost, supporting/deferred facts, layout/camera, input/feedback.
    Acquire emphasizes the selected opportunity; Workshop the intervention;
    Market the buyer comparison; Research the next capability; Company the record.
-2. Implement the selected 1920x1080 fullscreen-only target documented in README.
+2. **Shared foundation accepted 2026-10-02; wider verification remains open:**
+   implement the selected 1920x1080 fullscreen-only target documented in README.
    Provide visible fullscreen entry/re-entry from the browser host page.
    Specify readable type and effective touch targets of at least 44x44 CSS pixels
    after scaling, including tabs, scrolling, and modal dismissals.
-3. Recompose `src/ui/deck.rs` and shared rectangles: quiet navigation/utilities,
+3. **Shared shell accepted 2026-10-02; contextual cash placement remains:**
+   recompose `src/ui/deck.rs` and shared rectangles: quiet navigation/utilities,
    one home for relevant capital, no duplicate company/rank/world headers.
    Move manual save management into Plan 5's Company group. Keep Settings/Home
    visible and separate from spending, sale, or salvage decisions.
@@ -50,8 +53,24 @@ coverage. Other plans adopt these shared layout decisions.
 Task 1's [screen-brief slice](work_orders/PLAN2_SCREEN_BRIEFS.md) is accepted
 from `2edb861`: all five seven-part briefs and their README link were reviewed,
 historical design text was preserved, and row/link/diff checks passed. This
-establishes the design contract; screen implementation and the gates below
-remain open. No game checks or publisher were run for the documentation change.
+establishes the design contract. No game checks or publisher were run for that
+documentation change.
+
+The [shared shell/Settings slice](work_orders/PLAN2_FULLSCREEN_SHELL.md), from
+`bfe8545`, is accepted for its bounded implementation. It adds typed required
+UI copy, shared metrics, quiet tabs/utilities, wrapped Settings rows and Large
+capture presets. Workshop/Market temporarily retain one header cash line until
+their own decision panels take ownership. Startup font preparation resolves the
+deleted-texture errors observed during the first browser pass.
+
+Formatting, all-target Clippy, 57 integration/source-gate cases, 14 native
+1920x1080 Standard/Large captures and the Windows/WebGL local Preview publisher
+passed. Luna confirmed all five tabs, Settings value/close edges, Home/Continue,
+Large Research/Company and host Leave/Play. Astra independently reviewed the
+diff, native evidence and Large browser Settings. The final browser console was
+clear. Browser observations were at 1920x855, DPR 1, with CSS expansion and
+`document.fullscreenElement` false. They do not prove 1920x1080 browser fullscreen
+or touch. Mode-body, dense-state, touch and human acceptance remain open below.
 
 - [ ] **Visual:** each mode has one clear decision and at most 2-3 strongly
   emphasized regions; relevant costs sit by actions, and quiet utilities remain

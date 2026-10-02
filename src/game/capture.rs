@@ -1,6 +1,6 @@
 //! Capture scene setup and deterministic gallery planet data.
 
-use super::{CaptureSceneSeed, Game};
+use super::{CaptureSceneRequest, CaptureSceneSeed, Game};
 use crate::data::{GameData, PlanetType};
 use crate::state::{sale_price, GameSession, Planet, ToolIntensity, TradeRecord};
 use crate::ui::GameplayMode;
@@ -8,32 +8,32 @@ use macroquad_toolkit::ui::set_ui_text_scale;
 
 impl Game {
     pub fn begin_capture_scene(&mut self, scene: &str) {
-        let seed = CaptureSceneSeed::for_scene(scene);
-        self.planet_gallery = scene == "planet_gallery";
-        self.prepare_capture_ui();
-        if !seed.reset_session {
+        let request = CaptureSceneRequest::for_scene(scene);
+        self.planet_gallery = request.scene == "planet_gallery";
+        self.prepare_capture_ui(request.text_scale);
+        if !request.seed.reset_session {
             return;
         }
 
-        self.initialize_capture_session(&seed);
-        self.seed_capture_planet(&seed);
+        self.initialize_capture_session(&request.seed);
+        self.seed_capture_planet(&request.seed);
         self.seed_planet_gallery();
-        self.seed_company_capture(scene);
-        self.seed_contracts_capture(scene);
-        self.seed_advanced_capture(scene);
-        self.configure_capture_view(scene, &seed);
-        self.select_capture_buyer(scene);
-        self.select_capture_tool(scene);
+        self.seed_company_capture(request.scene);
+        self.seed_contracts_capture(request.scene);
+        self.seed_advanced_capture(request.scene);
+        self.configure_capture_view(request.scene, &request.seed);
+        self.select_capture_buyer(request.scene);
+        self.select_capture_tool(request.scene);
     }
 
-    fn prepare_capture_ui(&mut self) {
+    fn prepare_capture_ui(&mut self, text_scale: f32) {
         self.research_open = false;
         self.reset_open = false;
         self.settings_open = false;
         self.new_game_confirm = false;
-        self.settings.ui_text_scale = 1.0;
+        self.settings.ui_text_scale = text_scale;
         self.settings.reduced_motion = true;
-        set_ui_text_scale(1.0);
+        set_ui_text_scale(text_scale);
         self.market_elapsed = 0.0;
     }
 

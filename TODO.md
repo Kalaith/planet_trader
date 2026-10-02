@@ -50,27 +50,20 @@ all other outstanding work is retained in the final section.
 
 ### Verified findings and implementation tasks
 
-- [ ] **UI-01 — Define screen decisions and recompose the shared command deck.**
-  **Screens/files:** All gameplay modes; `src/ui/deck.rs::draw_command_header`,
-  `draw_mode_bar`, `src/ui.rs::{HEADER, MODE_BAR}`, README/design documents.
-  **Observed:** Captures show a bright green SAVE on every screen, a full-width
-  utility/status header and another boxed mode bar above three gameplay columns.
-  Current world, capital, reputation, and rank repeat within the active pages.
-  The header consumes attention even when those facts do not affect the decision.
-  **Change:** Implement the [accepted seven-part screen briefs](docs/PHASE_1_DESIGN.md#screen-decision-briefs--2026-10-02)
-  for the selected 1920x1080 fullscreen canvas. Make the header
-  compact and quiet; move manual save management to a distinct Company utility
-  area, keeping visible Settings/Home access separate from gameplay decisions.
-  Remove duplicate COMPANY COMMAND labels and phase-irrelevant rank/current-world
-  fields; give capital one phase-appropriate home near constrained actions.
-  Keep phase tabs visually subordinate to the active decision. Adapt the existing
-  dashboard-style shell; do not replace it with another grid of equal cards.
+- [ ] **UI-01 — Finish the phase compositions and contextual cash placement.**
+  **Screens/files:** Gameplay mode bodies and their shared shell integration.
+  **Remaining:** Apply the [accepted seven-part screen briefs](docs/PHASE_1_DESIGN.md#screen-decision-briefs--2026-10-02)
+  inside each mode. Workshop and Market still use one quiet header cash line;
+  move it beside their spending/sale decisions as those screens are recomposed.
+  Finish Company save management under UI-09. Preserve the shared shell's quiet
+  tabs, visible Settings/Home and separation from spending/recovery actions.
+  Remove remaining mode-body duplication and give each decision useful space.
   **Acceptance:** Within a glance, each mode has one obvious decision focus and
   at most 2–3 strongly emphasized regions. Save/settings never outrank Scan,
   Apply, Acquire, or Close Deal; costs and navigation remain discoverable.
   **Verify:** Compare all five modes at 1920x1080 fullscreen,
   including an owned world and an empty portfolio. Tap through modes,
-  Settings, Home, and the relocated save controls without a keyboard.
+  Settings, Home, and the Company save controls without a keyboard.
 
 - [ ] **UI-02 — Make Workshop one coherent intervention decision with a complete preview.**
   **Screens/files:** Empty, beginner, selected-tool, and advanced Workshop;
@@ -129,15 +122,14 @@ all other outstanding work is retained in the final section.
   **Screens/files:** All modes, purchase/settings/reset overlays;
   `src/game.rs::draw`, `src/ui.rs` logical dimensions, screen renderers,
   `src/ui/settings.rs`, toolkit `src/ui/layout.rs::VirtualUi` integration.
-  **Observed:** Current layouts are fixed logical rectangles. Numerous labels
-  are 8–10 logical pixels; header/tab controls are 32–34 high, and tool UP/DN
-  controls are 32x22. The toolkit scales uniformly: at a 1024x768 canvas the
-  content is 1024x576, so an 8-unit label becomes 6.4 pixels and a 22-unit
-  target 17.6 pixels at DPR 1. This is a code-derived calculation, not a live
-  small-screen observation. README does not declare a supported minimum.
-  **Change:** Implement the selected 1920x1080 fullscreen-only target with visible
-  browser fullscreen entry/re-entry. Establish a readable type scale and minimum effective touch
-  target of 44x44 CSS pixels for this game's controls. Reflow/collapse secondary
+  **Remaining:** Mode bodies still contain 8–10 logical-pixel labels and the
+  Workshop UP/DN controls are 32x22. The shared shell and Settings now use
+  readable metrics and 32-or-larger logical targets. README declares the
+  selected fullscreen size; browser fullscreen and touch proof remain open.
+  **Change:** Extend the shared shell/Settings metrics through each mode and
+  remaining overlay at the selected 1920x1080 fullscreen-only target. Verify
+  browser fullscreen entry/re-entry and effective touch targets of at least
+  44x44 CSS pixels. Reflow/collapse secondary
   inspectors or present them as separate views before shrinking the core
   decision. Keep layout/hit testing in common logical coordinates
   through toolkit helpers; assess missing shared fullscreen capabilities there
@@ -253,12 +245,12 @@ all other outstanding work is retained in the final section.
   `src/ui/company.rs::{draw_ledger, draw_company_controls, draw_knowledge}`,
   `src/ui/overlays.rs::draw_history_modal`, `src/game.rs` persistence/actions,
   `src/ui/deck.rs::draw_mode_bar`, README and `game_page.json`.
-  **Observed:** LOAD is keyboard-only despite README/Settings promising a
-  Company control. Company shows four transactions; the eight-row history modal
+  **Remaining:** LOAD is keyboard-only. Company shows four transactions; the eight-row history modal
   has no opening action emitted by current screen controls. Older retained
-  transactions therefore have no visible route. Rank/reputation/capital repeat
-  across header, summary and progress. All five knowledge tracks appear before
-  discovery. AUTOSAVE READY depends on slot existence, not the last save result.
+  transactions therefore have no visible route. Company summary/progress facts
+  still need consolidation. All five knowledge tracks appear before discovery.
+  The misleading shell autosave label has been removed; actual save-result
+  feedback still belongs in this slice.
   **Change:** Add a separate quiet save-management group with Save, Load and
   existing confirmed reset; disable Load with a clear reason when unavailable.
   Add View ledger with touch paging/scrolling over all retained records and
@@ -310,8 +302,9 @@ all other outstanding work is retained in the final section.
   Large-text fit, effective minimum sizes, pointer alignment, action timing or
   modal input isolation. Notifications draw after the virtual camera ends with
   a fixed `(-490, 0)` offset: small-screen clipping/overlap is a risk to inspect,
-  not a visually verified defect. Current captures reset text scale to 1.0 and
-  do not establish large-text coverage. Input queues and overlapping coach/modal
+  not a visually verified defect. The capture harness now supports Standard
+  and Large scenes; remaining mode and dense-state coverage is still required.
+  Input queues and overlapping coach/modal
   states need live checks rather than inferred click-through claims.
   **Work:** After each affected slice, exercise real controls, inspect notification
   placement during purchase/tool/research/sale/save failures and market rotation,
@@ -338,6 +331,6 @@ visual/interaction checks rather than tests mirroring drawing code.
 
 - [ ] Move remaining hardcoded economy and progression configuration from `src/state.rs` and `src/state/progression.rs` into typed JSON under `assets/`: generation ranges, sale/salvage/research rewards, rank thresholds and contract counts. Preserve the accepted validated engineering rules and analysis references (§5.3).
 - [ ] Move player-facing labels, tutorial prompts, notifications, error templates, rank/knowledge names, and discovery hints from `src/ui/**`, `src/game.rs`, and `src/state/**` into JSON loaded through the toolkit. Keep visible control labels and tutorial references consistent (§5.3, §7.5).
-- [ ] Extract cohesive helpers from the remaining functions exceeding 100 lines, including purchase-modal, shared header, settings, acquisition/market, history and research rendering. Preserve accepted action/capture and Workshop extractions and the empty-exception 800-line source gate (§2.2, §4.1).
+- [ ] Extract cohesive helpers from the remaining functions exceeding 100 lines, including purchase-modal, acquisition/market, history and research rendering. Preserve accepted shared shell/Settings, action/capture and Workshop extractions and the empty-exception 800-line source gate (§2.2, §4.1).
 - [ ] Centralize rank-progress and sale-eligibility calculations currently duplicated in `src/ui/company.rs` and `src/ui/market_deck.rs` with their state rules. Return named rank/sale results; keep renderers reading results and emitting intents. Named intervention forecasts are accepted (§4.4, §5.1, §7.1).
 - [ ] Add missing module-purpose `//!` comments to the remaining child modules under `src/ui/` (§9.2).

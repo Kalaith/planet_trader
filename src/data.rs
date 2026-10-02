@@ -5,10 +5,12 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
 mod engineering;
+mod ui_text;
 mod validation;
 pub use engineering::{
     EngineeringRules, EnvironmentalAxis, IntensityMultipliers, InterventionClamps, ValueRange,
 };
+pub use ui_text::{PhaseTabText, SettingRowText, SettingValues, SettingsText, ShellText, UiText};
 
 /// Stable keys used to store species knowledge.
 pub const KNOWLEDGE_FIELDS: [(&str, &str); 6] = [
@@ -36,6 +38,7 @@ const RESEARCH_JSON: &str =
     macroquad_toolkit::include_json_str!("../assets/data/tool_research.json");
 const ENGINEERING_RULES_JSON: &str =
     macroquad_toolkit::include_json_str!("../assets/data/engineering_rules.json");
+const UI_TEXT_JSON: &str = macroquad_toolkit::include_json_str!("../assets/data/ui_text.json");
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GameConfig {
@@ -158,6 +161,7 @@ pub struct GameData {
     pub planet_names: Vec<String>,
     pub research: Vec<ResearchDef>,
     pub engineering_rules: EngineeringRules,
+    pub ui_text: UiText,
 }
 
 impl GameData {
@@ -194,6 +198,7 @@ impl GameData {
                 "engineering_rules",
                 ENGINEERING_RULES_JSON,
             )?,
+            ui_text: load_embedded_json_labeled("ui_text", UI_TEXT_JSON)?,
         };
         data.validate()?;
         Ok(data)
