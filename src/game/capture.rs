@@ -3,7 +3,7 @@
 use super::{CaptureSceneRequest, CaptureSceneSeed, Game};
 use crate::data::{GameData, PlanetType};
 use crate::state::{sale_price, GameSession, Planet, ToolIntensity, TradeRecord};
-use crate::ui::GameplayMode;
+use crate::ui::{portfolio_page, portfolio_page_for_world, GameplayMode};
 use macroquad_toolkit::ui::set_ui_text_scale;
 
 impl Game {
@@ -21,8 +21,8 @@ impl Game {
         self.seed_company_capture(request.scene);
         self.seed_contracts_capture(request.scene);
         self.seed_advanced_capture(request.scene);
-        self.seed_workshop_capture(request.scene);
         self.configure_capture_view(request.scene, &request.seed);
+        self.seed_workshop_capture(request.scene);
         self.select_capture_buyer(request.scene);
         self.select_capture_tool(request.scene);
     }
@@ -157,6 +157,10 @@ impl Game {
 
     fn seed_workshop_capture(&mut self, scene: &str) {
         match scene {
+            "portfolio_first"
+            | "portfolio_last"
+            | "portfolio_unselected"
+            | "portfolio_after_removal" => self.seed_portfolio_capture(scene),
             "workshop_multi" | "workshop_no_tool" => self.session.credits = 123_456_789,
             "workshop_poor" => self.session.credits = 50,
             "workshop_bounds" => {
@@ -175,6 +179,46 @@ impl Game {
             }
             _ => {}
         }
+    }
+
+    fn seed_portfolio_capture(&mut self, scene: &str) {
+        let mut planets = gallery_planets(&self.data);
+        if scene == "portfolio_after_removal" {
+            planets.truncate(4);
+            self.session.planets = planets;
+            self.session.current_planet_id = Some("gallery-4".to_owned());
+            self.inventory_scroll =
+                portfolio_page_for_world(self.session.planets.len(), Some(3)).first_index;
+            self.session.planets.pop();
+            self.session.current_planet_id = None;
+            self.normalize_portfolio_view();
+            return;
+        }
+
+        planets.truncate(5);
+        if let Some(first) = planets.first_mut() {
+            first.name = "A Long Waystation Name for the Outer-Frontier Portfolio".to_owned();
+        }
+        self.session.planets = planets;
+        self.session.current_planet_id = match scene {
+            "portfolio_first" => Some("gallery-1".to_owned()),
+            "portfolio_last" => Some("gallery-5".to_owned()),
+            _ => None,
+        };
+        let selected_index = self
+            .session
+            .current_planet_id
+            .as_deref()
+            .and_then(|selected| {
+                self.session
+                    .planets
+                    .iter()
+                    .position(|planet| planet.id == selected)
+            });
+        self.inventory_scroll = match scene {
+            "portfolio_unselected" => portfolio_page(5, 3).first_index,
+            _ => portfolio_page_for_world(self.session.planets.len(), selected_index).first_index,
+        };
     }
 
     fn configure_capture_view(&mut self, scene: &str, seed: &CaptureSceneSeed) {
@@ -222,6 +266,9 @@ impl Game {
                 if scene == "workshop_bounds" {
                     self.tool_intensity = ToolIntensity::Heavy;
                 }
+            }
+            "portfolio_first" | "portfolio_last" => {
+                self.select_tool_by_name(Some("Heat Generator"), ToolIntensity::Standard);
             }
             _ => {}
         }

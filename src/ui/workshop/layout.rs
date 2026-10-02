@@ -22,8 +22,10 @@ pub(super) const TOOL_SCROLL_POSITION: Rect =
 pub(super) const TOOL_SCROLL_DOWN: Rect =
     Rect::new(198.0, 656.0, 72.0, UI_METRICS.minimum_control + 4.0);
 
-pub(super) const PORTFOLIO_HEADER_Y: f32 = 592.0;
-pub(super) const PORTFOLIO_VIEWPORT: Rect = Rect::new(300.0, 598.0, 344.0, 108.0);
+pub(super) const PORTFOLIO_PREVIOUS_BUTTON: Rect = Rect::new(300.0, 574.0, 86.0, 32.0);
+pub(super) const PORTFOLIO_POSITION: Rect = Rect::new(390.0, 574.0, 190.0, 32.0);
+pub(super) const PORTFOLIO_NEXT_BUTTON: Rect = Rect::new(584.0, 574.0, 60.0, 32.0);
+pub(super) const PORTFOLIO_VIEWPORT: Rect = Rect::new(300.0, 610.0, 344.0, 96.0);
 pub(super) const WORLD_HINT: Rect = Rect::new(300.0, 532.0, 344.0, 40.0);
 pub(super) const EMPTY_STAGE: Rect = Rect::new(18.0, 120.0, 1244.0, 586.0);
 pub(super) const WORLD_ORB_VIEWPORT: Rect = Rect::new(286.0, 222.0, 372.0, 310.0);
@@ -106,6 +108,17 @@ pub fn tool_row_contains_pointer(index: usize, scroll: f32, mouse: Vec2) -> bool
         .is_some_and(|visible| visible.contains_point(mouse))
 }
 
+pub fn portfolio_row_contains_pointer(index: usize, mouse: Vec2) -> bool {
+    portfolio_row(index)
+        .intersect(PORTFOLIO_VIEWPORT)
+        .is_some_and(|visible| {
+            mouse.x >= visible.x
+                && mouse.x < visible.x + visible.w
+                && mouse.y >= visible.y
+                && mouse.y < visible.y + visible.h
+        })
+}
+
 pub(super) fn tool_row(index: usize, scroll: f32) -> Rect {
     Rect::new(
         TOOL_LIST_VIEWPORT.x,
@@ -118,8 +131,8 @@ pub(super) fn tool_row(index: usize, scroll: f32) -> Rect {
 pub(super) fn portfolio_row(index: usize) -> Rect {
     Rect::new(
         PORTFOLIO_VIEWPORT.x,
-        PORTFOLIO_VIEWPORT.y + index as f32 * 36.0,
+        PORTFOLIO_VIEWPORT.y + index as f32 * 32.0,
         PORTFOLIO_VIEWPORT.w,
-        35.0,
+        32.0,
     )
 }

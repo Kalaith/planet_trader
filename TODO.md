@@ -120,14 +120,15 @@ all other outstanding work is retained in the final section.
   long labels and large values. Tap screen edges, modal close, tabs, and row
   selections after fullscreen entry/re-entry.
 
-- [ ] **UI-05 — Make every owned world reachable by touch.**
+- [ ] **UI-05 — Verify portfolio and tool navigation with touch.**
   **Screens/files:** `src/ui/workshop/{world,layout,picker}.rs`,
   `src/ui.rs::add_wheel_scroll_action`, and game scroll action handling.
-  **Remaining:** Add visible Previous/Next portfolio paging with position/count
-  and disabled end states; keep selected worlds visible and clamp offsets after
-  sale/salvage. The three visible worlds still rely on the optional wheel for
-  later entries. Preserve matching tool rendering/input clipping, bounded tool
-  buttons and wheel routing by active mode and actual list rectangles.
+  **Remaining:** Complete the live browser/touch protocol below. Visible
+  Previous/Next paging, range/count, disabled ends and transition reconciliation
+  are implemented and covered by policy/input tests and Standard/Large native
+  captures; see [the paging work order](docs/work_orders/PLAN3_PORTFOLIO_PAGING.md).
+  Preserve explicit activation and manual browsing, matching drawing/input
+  clipping, bounded tool buttons and wheel routing by mode and list bounds.
   **Acceptance:** A touch player can select the fourth and later worlds and
   every unlocked tool. Scrolling never selects a hidden row or overlaps headers,
   intensity controls, or the primary action.

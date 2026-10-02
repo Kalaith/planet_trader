@@ -32,12 +32,13 @@ mod workshop;
 
 pub use workshop::ToolScrollMetrics;
 pub use workshop::{
-    present_current_axes, present_preview, WorkshopAxisPresentation, WorkshopCurrentInput,
-    WorkshopCurrentPresentation, WorkshopPreviewInput, WorkshopPreviewPresentation, WorkshopTarget,
+    portfolio_page, portfolio_page_for_world, portfolio_row_contains_pointer, step_portfolio_page,
+    step_tool_scroll, tool_row_contains_pointer, tool_scroll_metrics, workshop_wheel_target,
+    PortfolioPage, WorkshopScrollAvailability, WorkshopScrollTarget,
 };
 pub use workshop::{
-    step_tool_scroll, tool_row_contains_pointer, tool_scroll_metrics, workshop_wheel_target,
-    WorkshopScrollAvailability, WorkshopScrollTarget,
+    present_current_axes, present_preview, WorkshopAxisPresentation, WorkshopCurrentInput,
+    WorkshopCurrentPresentation, WorkshopPreviewInput, WorkshopPreviewPresentation, WorkshopTarget,
 };
 
 pub(crate) use font_setup::prepare_default_ui_font_atlas;

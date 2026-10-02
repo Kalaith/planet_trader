@@ -301,6 +301,24 @@ fn invalid_ui_text_cases() -> Vec<(&'static str, Mutation)> {
             Box::new(|data| data.ui_text.workshop.world.empty_detail = " ".to_owned()),
         ),
         (
+            "ui_text [configuration].workshop.world.previousPage",
+            Box::new(|data| data.ui_text.workshop.world.previous_page.clear()),
+        ),
+        (
+            "ui_text [configuration].workshop.world.nextPage",
+            Box::new(|data| data.ui_text.workshop.world.next_page = " ".to_owned()),
+        ),
+        (
+            "ui_text [configuration].workshop.world.pagePosition",
+            Box::new(|data| data.ui_text.workshop.world.page_position.clear()),
+        ),
+        (
+            "ui_text [configuration].workshop.world.pagePosition",
+            Box::new(|data| {
+                data.ui_text.workshop.world.page_position = "{first}-{last}".to_owned()
+            }),
+        ),
+        (
             "ui_text [configuration].workshop.preview.sideEffectLegend",
             Box::new(|data| data.ui_text.workshop.preview.side_effect_legend.clear()),
         ),

@@ -4,14 +4,17 @@ use super::*;
 
 mod layout;
 mod picker;
+mod portfolio;
 mod presentation;
 mod preview;
 mod world;
 
 pub use layout::{
-    step_tool_scroll, tool_row_contains_pointer, tool_scroll_metrics, workshop_wheel_target,
-    ToolScrollMetrics, WorkshopScrollAvailability, WorkshopScrollTarget,
+    portfolio_row_contains_pointer, step_tool_scroll, tool_row_contains_pointer,
+    tool_scroll_metrics, workshop_wheel_target, ToolScrollMetrics, WorkshopScrollAvailability,
+    WorkshopScrollTarget,
 };
+pub use portfolio::{portfolio_page, portfolio_page_for_world, step_portfolio_page, PortfolioPage};
 pub use presentation::{
     present_current_axes, present_preview, WorkshopAxisPresentation, WorkshopCurrentInput,
     WorkshopCurrentPresentation, WorkshopPreviewInput, WorkshopPreviewPresentation, WorkshopTarget,

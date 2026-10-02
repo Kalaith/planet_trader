@@ -33,6 +33,9 @@ pub struct WorkshopWorldText {
     pub heading: String,
     pub investment_suffix: String,
     pub owned_heading: String,
+    pub previous_page: String,
+    pub next_page: String,
+    pub page_position: String,
     pub select_title: String,
     pub select_detail: String,
     pub empty_title: String,
@@ -149,6 +152,9 @@ impl WorkshopWorldText {
                 ("world.heading", self.heading.as_str()),
                 ("world.investmentSuffix", self.investment_suffix.as_str()),
                 ("world.ownedHeading", self.owned_heading.as_str()),
+                ("world.previousPage", self.previous_page.as_str()),
+                ("world.nextPage", self.next_page.as_str()),
+                ("world.pagePosition", self.page_position.as_str()),
                 ("world.selectTitle", self.select_title.as_str()),
                 ("world.selectDetail", self.select_detail.as_str()),
                 ("world.emptyTitle", self.empty_title.as_str()),
@@ -156,7 +162,15 @@ impl WorkshopWorldText {
                 ("world.scanButton", self.scan_button.as_str()),
                 ("world.salvageButton", self.salvage_button.as_str()),
             ],
-        )
+        )?;
+        for placeholder in ["{first}", "{last}", "{total}"] {
+            if !self.page_position.contains(placeholder) {
+                return Err(format!(
+                    "ui_text [configuration].workshop.world.pagePosition: must include {placeholder}"
+                ));
+            }
+        }
+        Ok(())
     }
 }
 

@@ -46,8 +46,9 @@ deal; a poor investment may need to be salvaged before it sinks the company.
 
 - **Tap or click** visible controls to navigate, buy planets, select tools,
   terraform, research, sell, and salvage.
-- Use **Up/Down** to browse the Workshop tool list. A mouse wheel can also
-  scroll tools and owned worlds. Visible portfolio paging is tracked in Plan 3.
+- Use **Up/Down** to browse Workshop tools and **Previous/Next** to browse
+  owned worlds, three per page. A mouse wheel can also navigate either list.
+  Select a world to activate it; returning to Workshop reveals its page.
 - Save is available from the Company screen, and progress is autosaved after
   important actions. A visible Load control is still tracked in Plan 5.
 

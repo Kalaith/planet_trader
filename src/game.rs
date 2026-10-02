@@ -238,6 +238,7 @@ impl Game {
     fn load_existing_save(&mut self) {
         if let Ok(save) = self.read_save() {
             self.session = GameSession::from_save(save, &self.data);
+            self.reveal_active_portfolio_world();
         }
     }
 
@@ -284,6 +285,30 @@ impl Game {
         self.settings_open = false;
         self.new_game_confirm = false;
         self.market_elapsed = 0.0;
+        self.reveal_active_portfolio_world();
+    }
+
+    fn active_portfolio_world_index(&self) -> Option<usize> {
+        self.session.current_planet_id.as_ref().and_then(|id| {
+            self.session
+                .planets
+                .iter()
+                .position(|planet| planet.id == *id)
+        })
+    }
+
+    fn reveal_portfolio_world(&mut self, world_index: Option<usize>) {
+        self.inventory_scroll =
+            ui::portfolio_page_for_world(self.session.planets.len(), world_index).first_index;
+    }
+
+    fn reveal_active_portfolio_world(&mut self) {
+        self.reveal_portfolio_world(self.active_portfolio_world_index());
+    }
+
+    fn normalize_portfolio_view(&mut self) {
+        self.inventory_scroll =
+            ui::portfolio_page(self.session.planets.len(), self.inventory_scroll).first_index;
     }
 
     fn start_new_company(&mut self) {

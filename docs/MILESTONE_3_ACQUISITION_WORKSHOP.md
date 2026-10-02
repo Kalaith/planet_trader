@@ -11,8 +11,8 @@ multiple owned worlds, intensity unlocks, bounded effects, and salvage already
 exist in [state.rs](../src/state.rs) and
 [terraforming.rs](../src/state/terraforming.rs). Workshop now displays one shared
 forecast covering primary and side effects, targets, cost and remaining cash.
-Outcomes are deterministic; uncertainty belongs to forecasts. The three-world
-portfolio needs visible paging, salvage is immediate,
+Outcomes are deterministic; uncertainty belongs to forecasts. The portfolio
+has visible three-world paging; salvage is immediate,
 and acquisition always says composition analysis is locked.
 
 ## Scope and dependencies
@@ -60,10 +60,12 @@ the current progression order when expressing this policy through typed data.
 3. **UI-03:** add a visible recovery disclosure, separate from navigation, using
    the state salvage calculation. Show investment, recovered credits, and loss;
    confirm/cancel against the intended planet ID before mutation/autosave.
-4. **UI-05:** tool rendering/input clipping, bounded Up/Down and wheel routing
-   by active mode and actual list bounds are implemented. Add visible portfolio
-   Previous/Next and position, keep selection visible, and clamp offsets after
-   sale/salvage in `src/ui/workshop/` and action handling.
+4. **Bounded implementation accepted 2026-10-02 (UI-05 live gates remain open):**
+   tool rendering/input clipping, bounded Up/Down and wheel routing by active
+   mode and actual list bounds are implemented. Portfolio Previous/Next,
+   range/count and disabled ends share a three-world page policy. Selection
+   and return paths reveal the active world; successful sale/salvage clamps
+   the page. Manual browsing remains independent of the active selection.
 5. **UI-06:** simplify `src/ui/acquisition.rs` and
    `src/ui/overlays/purchase.rs`. Show purchase price/reserve beside Acquire;
    label sub-4/6 routes ineligible and margins as excluding future engineering.
@@ -103,6 +105,17 @@ Functional observations used the 1920x855 CSS fallback. A 1920x1080 viewport
 override reached that canvas/buffer size but its visible screenshot clipped.
 Physical browser fullscreen, actual touch, advanced live flows and human
 evidence remain open. See the work order for the observation limits.
+
+The [portfolio paging slice](work_orders/PLAN3_PORTFOLIO_PAGING.md), based on
+`e2e3569`, adds visible access to later worlds and reconciles view offsets after
+selection, purchase, load/Continue, Workshop entry and successful removal.
+Half-open clipped row bounds prevent hidden-row and double-selection edge
+clicks. Required typed JSON owns navigation copy. Formatting, all-target Clippy
+and the full test suite passed; the work order records the final test-only
+cleanup and browser limits. Fourteen fresh native captures cover first/last,
+unselected, after-removal and retained Workshop states at 1920x1080 Standard
+and Large. Their process exited. Windows/WebGL local preview publishing passed.
+Human playtesting and the broader browser/fullscreen/touch protocol remain open.
 
 - [ ] **Automated:** retain/add focused cases for complete bounded forecasts,
   intensity/analysis access, rejected spending without mutation, salvage

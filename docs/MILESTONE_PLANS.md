@@ -74,9 +74,9 @@ remaining work order:
 1. Plan 6's test migration, semantic validation and action/capture extraction,
    and Plan 2's screen briefs for the settled viewport are accepted. Use those
    foundations for the following UI slices.
-2. Plan 3's state/data forecast contract, bounded Workshop preview and Plan 2's
-   shared shell/Settings metrics are accepted. Finish portfolio paging and
-   confirmed salvage next. Broader Workshop browser/touch and human proof stays
+2. Plan 3's state/data forecast contract, bounded Workshop preview and portfolio
+   paging, and Plan 2's shared shell/Settings metrics are accepted. Confirmed
+   salvage is next when work resumes. Broader Workshop browser/touch and human proof stays
    open. Plan 4's shared eligibility/quote result must
    precede Plan 3's acquisition comparisons, which consume that result.
 3. Finish Plan 4's market and deal comparison, then Plan 5's research/company
@@ -84,6 +84,10 @@ remaining work order:
    evidence back into the existing content only as needed.
 4. Finish Plan 1's orientation against those actual controls, then Plan 6's
    complete browser, persistence, replayability, and release proof.
+
+The user requested stopping after the current paging slice on 2026-10-02 to
+conserve usage. Commit the reviewed work and its evidence; do not start salvage
+until the user resumes the campaign.
 
 Foundational tasks are dependencies, not a seventh milestone. Each useful
 implementation slice should be validated before the next; follow repository

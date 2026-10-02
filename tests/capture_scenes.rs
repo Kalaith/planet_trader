@@ -120,6 +120,10 @@ fn workshop_capture_presets_cover_preview_states_at_both_sizes() {
         "workshop_unselected",
         "workshop_no_tool",
         "tutorial_workshop",
+        "portfolio_first",
+        "portfolio_last",
+        "portfolio_unselected",
+        "portfolio_after_removal",
     ] {
         let standard = CaptureSceneRequest::for_scene(scene);
         let large_name = format!("{scene}_large");

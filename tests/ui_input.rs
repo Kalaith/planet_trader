@@ -3,8 +3,9 @@
 use macroquad::prelude::Vec2;
 use planet_trader::ui::wheel_scroll_delta;
 use planet_trader::ui::{
-    step_tool_scroll, tool_row_contains_pointer, tool_scroll_metrics, workshop_wheel_target,
-    GameplayMode, WorkshopScrollAvailability, WorkshopScrollTarget,
+    portfolio_row_contains_pointer, step_tool_scroll, tool_row_contains_pointer,
+    tool_scroll_metrics, workshop_wheel_target, GameplayMode, WorkshopScrollAvailability,
+    WorkshopScrollTarget,
 };
 
 #[test]
@@ -92,4 +93,19 @@ fn tool_scroll_steps_normalize_stale_offsets_and_stop_at_both_ends() {
     assert_eq!(step_tool_scroll(-500.0, 1, metrics), metrics.step);
     assert_eq!(step_tool_scroll(maximum, 1, metrics), maximum);
     assert_eq!(tool_scroll_metrics(0).maximum_offset(), 0.0);
+}
+
+#[test]
+fn portfolio_rows_accept_only_points_inside_the_visible_viewport() {
+    assert!(portfolio_row_contains_pointer(0, Vec2::new(320.0, 612.0)));
+    assert!(portfolio_row_contains_pointer(2, Vec2::new(640.0, 704.0)));
+    assert!(!portfolio_row_contains_pointer(0, Vec2::new(320.0, 642.0)));
+    assert!(portfolio_row_contains_pointer(1, Vec2::new(320.0, 642.0)));
+    assert!(!portfolio_row_contains_pointer(1, Vec2::new(320.0, 674.0)));
+    assert!(portfolio_row_contains_pointer(2, Vec2::new(320.0, 674.0)));
+    assert!(!portfolio_row_contains_pointer(0, Vec2::new(299.0, 620.0)));
+    assert!(!portfolio_row_contains_pointer(0, Vec2::new(320.0, 609.0)));
+    assert!(!portfolio_row_contains_pointer(2, Vec2::new(320.0, 706.0)));
+    assert!(!portfolio_row_contains_pointer(3, Vec2::new(320.0, 705.0)));
+    assert!(!portfolio_row_contains_pointer(0, Vec2::new(320.0, 590.0)));
 }

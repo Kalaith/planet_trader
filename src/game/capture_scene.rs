@@ -41,6 +41,9 @@ impl<'a> CaptureSceneRequest<'a> {
 impl CaptureSceneSeed {
     /// Returns the existing capture preset for a scene name, including aliases.
     pub fn for_scene(scene: &str) -> Self {
+        if uses_planet_demo(scene) {
+            return Self::planet_demo();
+        }
         match scene {
             "research" => Self::new(
                 true,
@@ -102,21 +105,6 @@ impl CaptureSceneSeed {
                 AppScreen::Gameplay,
                 TutorialStep::UseTool,
             ),
-            "biosphere"
-            | "market"
-            | "advanced"
-            | "workshop_multi"
-            | "workshop_poor"
-            | "workshop_bounds"
-            | "workshop_unselected"
-            | "workshop_no_tool" => Self::new(
-                true,
-                0,
-                false,
-                true,
-                AppScreen::Gameplay,
-                TutorialStep::Complete,
-            ),
             "reset" => {
                 let mut seed = Self::new(
                     true,
@@ -140,6 +128,17 @@ impl CaptureSceneSeed {
         }
     }
 
+    fn planet_demo() -> Self {
+        Self::new(
+            true,
+            0,
+            false,
+            true,
+            AppScreen::Gameplay,
+            TutorialStep::Complete,
+        )
+    }
+
     fn new(
         game_started: bool,
         research_points: i64,
@@ -161,4 +160,22 @@ impl CaptureSceneSeed {
             tutorial_step,
         }
     }
+}
+
+fn uses_planet_demo(scene: &str) -> bool {
+    matches!(
+        scene,
+        "biosphere"
+            | "market"
+            | "advanced"
+            | "workshop_multi"
+            | "workshop_poor"
+            | "workshop_bounds"
+            | "workshop_unselected"
+            | "workshop_no_tool"
+            | "portfolio_first"
+            | "portfolio_last"
+            | "portfolio_unselected"
+            | "portfolio_after_removal"
+    )
 }

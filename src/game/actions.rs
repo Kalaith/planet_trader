@@ -63,8 +63,12 @@ impl Game {
                 );
             }
             UiAction::ScrollInventory(delta) => {
-                let next = self.inventory_scroll as i32 + delta;
-                self.inventory_scroll = next.max(0) as usize;
+                self.inventory_scroll = crate::ui::step_portfolio_page(
+                    self.session.planets.len(),
+                    self.inventory_scroll,
+                    delta,
+                )
+                .first_index;
             }
             UiAction::Save => self.save_game(),
             UiAction::Load => self.load_game(),
@@ -133,6 +137,7 @@ impl Game {
     }
 
     fn set_mode(&mut self, mode: GameplayMode) {
+        let entering_workshop = mode == GameplayMode::Workshop && self.mode != mode;
         if mode == GameplayMode::Workshop
             && self.session.tutorial_step == TutorialStep::InspectBuyer
             && self.expanded_buyer.is_some()
@@ -141,6 +146,9 @@ impl Game {
             self.autosave();
         }
         self.mode = mode;
+        if entering_workshop {
+            self.reveal_active_portfolio_world();
+        }
         self.expanded_tool = None;
         if mode != GameplayMode::Workshop {
             self.expanded_buyer = None;
@@ -179,6 +187,10 @@ impl Game {
                     self.session.tutorial_step = TutorialStep::SelectPlanet;
                 }
                 self.mode = GameplayMode::Workshop;
+                let reveal_index = self
+                    .active_portfolio_world_index()
+                    .or_else(|| self.session.planets.len().checked_sub(1));
+                self.reveal_portfolio_world(reveal_index);
                 self.notifications.success(message);
                 self.autosave();
             }
@@ -189,6 +201,12 @@ impl Game {
     fn select_planet(&mut self, id: String) {
         match self.session.select_planet(&id) {
             Ok(message) => {
+                let selected_index = self
+                    .session
+                    .planets
+                    .iter()
+                    .position(|planet| planet.id == id);
+                self.reveal_portfolio_world(selected_index);
                 if self.session.tutorial_step == TutorialStep::SelectPlanet {
                     self.session.tutorial_step = TutorialStep::InspectBuyer;
                     self.mode = GameplayMode::Market;
@@ -247,6 +265,7 @@ impl Game {
                     self.mode = GameplayMode::Research;
                 }
                 self.notifications.success(message);
+                self.normalize_portfolio_view();
                 self.expanded_buyer = None;
                 self.autosave();
             }
@@ -262,6 +281,7 @@ impl Game {
                     self.mode = GameplayMode::Research;
                 }
                 self.notifications.info(message);
+                self.normalize_portfolio_view();
                 self.expanded_buyer = None;
                 self.autosave();
             }

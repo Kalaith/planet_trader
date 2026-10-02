@@ -2,6 +2,7 @@
 
 use super::super::*;
 use super::layout::*;
+use super::portfolio::portfolio_page;
 use crate::ui::metrics::UI_METRICS;
 
 pub(super) fn draw_empty_portfolio(ctx: &UiContext<'_>, mouse: Vec2, actions: &mut Vec<UiAction>) {
@@ -169,23 +170,60 @@ fn draw_workshop_hint(title: &str, detail: &str) {
 
 fn draw_portfolio(ctx: &UiContext<'_>, mouse: Vec2, actions: &mut Vec<UiAction>) {
     let text = &ctx.data.ui_text.workshop.world;
+    let page = portfolio_page(ctx.session.planets.len(), ctx.inventory_scroll);
+    if button(
+        PORTFOLIO_PREVIOUS_BUTTON,
+        &text.previous_page,
+        page.can_previous,
+        ButtonTone::Secondary,
+        mouse,
+    ) {
+        actions.push(UiAction::ScrollInventory(-1));
+    }
+    let position = text
+        .page_position
+        .replace("{first}", &(page.first_index + 1).to_string())
+        .replace("{last}", &page.end_index.to_string())
+        .replace("{total}", &page.total.to_string());
     draw_ui_text_ex(
         &text.owned_heading,
-        WORLD_PANEL.x + 14.0,
-        PORTFOLIO_HEADER_Y,
+        PORTFOLIO_POSITION.x + 4.0,
+        PORTFOLIO_POSITION.y + 21.0,
         TextStyle::new(UI_METRICS.supporting_font, dark::TEXT_DIM).params(),
     );
-    let start = ctx
-        .inventory_scroll
-        .min(ctx.session.planets.len().saturating_sub(1));
+    draw_ui_text_ex(
+        &position,
+        PORTFOLIO_POSITION.x + 124.0,
+        PORTFOLIO_POSITION.y + 21.0,
+        TextStyle::new(UI_METRICS.supporting_font, dark::TEXT_BRIGHT).params(),
+    );
+    if button(
+        PORTFOLIO_NEXT_BUTTON,
+        &text.next_page,
+        page.can_next,
+        ButtonTone::Secondary,
+        mouse,
+    ) {
+        actions.push(UiAction::ScrollInventory(1));
+    }
     ctx.ui.with_clip(PORTFOLIO_VIEWPORT, || {
-        for (row_index, planet) in ctx.session.planets.iter().skip(start).take(3).enumerate() {
+        for (world_index, planet) in ctx
+            .session
+            .planets
+            .iter()
+            .enumerate()
+            .skip(page.first_index)
+            .take(page.end_index.saturating_sub(page.first_index))
+        {
+            let row_index = world_index.saturating_sub(page.first_index);
             let row = portfolio_row(row_index);
             let Some(visible_row) = row.intersect(PORTFOLIO_VIEWPORT) else {
                 continue;
             };
             draw_portfolio_row(ctx, planet, row, visible_row, mouse);
-            if visible_row.contains_point(mouse) && is_mouse_button_released(MouseButton::Left) {
+            if portfolio_row_contains_pointer(row_index, mouse)
+                && is_mouse_button_released(MouseButton::Left)
+            {
                 actions.push(UiAction::SelectPlanet(planet.id.clone()));
             }
         }
