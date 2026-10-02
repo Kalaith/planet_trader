@@ -81,8 +81,9 @@ settings are inherited unchanged. The reusable
 [slice workflow](.agents/skills/planet-trader-slice/SKILL.md) keeps Astra in charge
 of scope, design and independent review. The
 [first work order](docs/work_orders/PLAN6_DATA_TEST_MIGRATION.md) records the
-accepted data-test slice of Plan 6 task 1 (2026-10-02). The game now uses the
-library data API; six legacy source test suites remain to migrate.
+accepted data-test slice of Plan 6 task 1 (2026-10-02). All retained source tests
+now run through the shared production library from `tests/`; later accepted
+slices and remaining gates are recorded in [Plan 6](docs/MILESTONE_6_FINISH.md).
 
 Start a new Codex session in this directory with `codex -m gpt-6-astra`, then ask:
 

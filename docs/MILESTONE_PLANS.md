@@ -66,9 +66,9 @@ planetary understanding are requirements; exact control remains earned.
 Delivery numbers preserve the original sequence; dependencies determine the
 remaining work order:
 
-1. Plan 6's test migration and semantic validation are accepted. Record Plan 2's
-   screen briefs for the settled viewport. Extract oversized action/capture
-   handlers before extending them in the following UI slices.
+1. Plan 6's test migration, semantic validation and action/capture extraction
+   are accepted. Record Plan 2's screen briefs for the settled viewport before
+   extending the following UI slices.
 2. Complete Plan 3's forecast contract (UI-02), then Plan 2's shared fullscreen
    layout (UI-04). Finish Plan 3's acquisition, portfolio, and salvage slices.
 3. Finish Plan 4's market and deal comparison, then Plan 5's research/company
@@ -124,12 +124,12 @@ workspace or copy the project to obtain a pass.
 Each affected screen also needs real browser interaction and UI_STYLE review:
 1920x1080 fullscreen, Standard/Large text, relevant dense and failure states,
 touch-only controls, and fullscreen entry/re-entry from the browser host page.
-Use the existing shared capture
-wrapper through `scripts/capture_ui.ps1`, its hidden-window default, and stable
-filenames directly in `docs/verification/`; wait and verify its game process
-exits. The local wrapper does not expose size/text options: use supported shared
-options or extend existing capture setup during implementation, not an alternate
-pipeline. Current capture setup forces text scale 1.0, so it proves no Large
+Use the existing shared capture wrapper through `scripts/capture_ui.ps1`, its
+hidden-window default, and stable filenames directly in `docs/verification/`;
+wait and verify its game process exits. The local wrapper now exposes width,
+height and fullscreen options; verify actual PNG dimensions because fullscreen
+uses the monitor framebuffer. Extend existing capture setup when needed.
+Current capture setup forces text scale 1.0, so it proves no Large
 text behavior. Captures cannot substitute for browser or human playtesting.
 
 Record future gate results in the relevant plan: revision, commands/results,

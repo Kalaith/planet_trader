@@ -1,5 +1,11 @@
 # Planet Trader Phase 0 / Phase 1 Visual Proof
 
+This document retains the historical Phase 1 comparison. Verification images
+are refreshed in place: Workshop (`ui_biosphere.png`), Company and advanced
+tools were recaptured on 2026-10-02 at 1920x1080 native fullscreen, Standard text.
+See [Plan 6](MILESTONE_6_FINISH.md#action-and-capture-extraction--2026-10-02)
+for current evidence and its browser/touch/human-playtest limitations.
+
 ## First launch
 
 | Phase 0: immediate all-in-one dashboard | Phase 1: company front door |

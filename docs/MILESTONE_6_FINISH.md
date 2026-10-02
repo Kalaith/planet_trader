@@ -144,6 +144,28 @@ human-playtest evidence is claimed. Test migration is complete; oversized
 handlers, UI, persistence and broader acceptance gates remain open. Worker
 settings requested `gpt-6-luna`/`xhigh`; runtime metadata was not exposed.
 
+### Action and capture extraction — 2026-10-02
+
+Accepted [the dispatch/capture work order](work_orders/PLAN6_DISPATCH_CAPTURE_EXTRACTION.md)
+from `bb640e6`. The 36-arm action dispatcher and capture setup now live in named
+child modules with private intent/fixture helpers. Independent comparison
+preserved every action body, capture statement and fixture, their order, all
+other Game methods and all 48 tests. The dispatcher is 57 lines, capture entry
+18; the largest Rust file remains 710 lines.
+
+Formatting, all-target Clippy, full tests/source-size gate, PowerShell parsing
+and diff checks passed. The capture wrapper forwards existing size/fullscreen
+options. Hidden native fullscreen captures of Workshop, Company and advanced
+tools were inspected at an actual 1920x1080 with Standard text; the launched
+process exited cleanly. A windowed attempt yielded 1920x1061 and was replaced
+in place by the fullscreen evidence. Existing UI audit issues remain visible;
+no browser, Large-text, touch or human acceptance is claimed.
+
+The no-argument publisher built and packaged Windows/WebGL and deployed to the
+authorized local preview. Task 3 remains open for the other standards work and
+CI review. Luna was requested as `gpt-6-luna`/`xhigh`; runtime metadata was not
+exposed.
+
 ## Acceptance and verification
 
 - [ ] **Automated:** migrated rule suites, invalid-data coverage, source-size,

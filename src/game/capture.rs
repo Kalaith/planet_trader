@@ -1,7 +1,208 @@
-//! Deterministic planet data used by capture scenes.
+//! Capture scene setup and deterministic gallery planet data.
 
+use super::{CaptureSceneSeed, Game};
 use crate::data::{GameData, PlanetType};
-use crate::state::Planet;
+use crate::state::{sale_price, GameSession, Planet, ToolIntensity, TradeRecord};
+use crate::ui::GameplayMode;
+use macroquad_toolkit::ui::set_ui_text_scale;
+
+impl Game {
+    pub fn begin_capture_scene(&mut self, scene: &str) {
+        let seed = CaptureSceneSeed::for_scene(scene);
+        self.planet_gallery = scene == "planet_gallery";
+        self.prepare_capture_ui();
+        if !seed.reset_session {
+            return;
+        }
+
+        self.initialize_capture_session(&seed);
+        self.seed_capture_planet(&seed);
+        self.seed_planet_gallery();
+        self.seed_company_capture(scene);
+        self.seed_contracts_capture(scene);
+        self.seed_advanced_capture(scene);
+        self.configure_capture_view(scene, &seed);
+        self.select_capture_buyer(scene);
+        self.select_capture_tool(scene);
+    }
+
+    fn prepare_capture_ui(&mut self) {
+        self.research_open = false;
+        self.reset_open = false;
+        self.settings_open = false;
+        self.new_game_confirm = false;
+        self.settings.ui_text_scale = 1.0;
+        self.settings.reduced_motion = true;
+        set_ui_text_scale(1.0);
+        self.market_elapsed = 0.0;
+    }
+
+    fn initialize_capture_session(&mut self, seed: &CaptureSceneSeed) {
+        self.session = GameSession::new(&self.data);
+        self.session.game_started = seed.game_started;
+        self.session.research_points = seed.research_points;
+        self.session.tutorial_step = seed.tutorial_step;
+        if seed.first_research_complete {
+            if let Some(research) = self.data.research.first() {
+                self.session.completed_research.push(research.name.clone());
+            }
+        }
+    }
+
+    fn seed_capture_planet(&mut self, seed: &CaptureSceneSeed) {
+        if seed.planet_demo {
+            if let Some(planet_type) = self.data.planet_types.first().cloned() {
+                let planet = Planet {
+                    id: "capture-planet".to_owned(),
+                    planet_type,
+                    name: "Verdant Relay".to_owned(),
+                    temperature: 22.0,
+                    atmosphere: 1.1,
+                    water: 0.64,
+                    gravity: 1.0,
+                    radiation: 0.18,
+                    biosphere: 1.0,
+                    purchase_price: 1_800,
+                    invested_cost: 2_200,
+                    color: "#50A95A".to_owned(),
+                };
+                self.session.current_planet_id = Some(planet.id.clone());
+                self.session.planets.push(planet);
+            }
+        }
+    }
+
+    fn seed_planet_gallery(&mut self) {
+        if self.planet_gallery {
+            self.session.planets = gallery_planets(&self.data);
+            self.session.current_planet_id = None;
+        }
+    }
+
+    fn seed_company_capture(&mut self, scene: &str) {
+        if scene == "company" {
+            self.session.credits = 18_450;
+            self.session.reputation = 44;
+            self.session.research_points = 38;
+            self.session.stats.planets_purchased = 4;
+            self.session.stats.planets_sold = 3;
+            self.session.stats.total_profit = 8_450;
+            self.session.stats.best_profit = 4_100;
+            self.session.trade_history = vec![
+                TradeRecord {
+                    transaction_type: "sale".to_owned(),
+                    planet_id: "ledger-1".to_owned(),
+                    planet_name: "Cinder Accord".to_owned(),
+                    buyer_name: Some("Pyrothane Lizards".to_owned()),
+                    purchase_cost: 1_900,
+                    invested_cost: 2_600,
+                    sale_price: 6_700,
+                    profit: 4_100,
+                    compatibility: 0.83,
+                    knowledge_award: 2,
+                },
+                TradeRecord {
+                    transaction_type: "sale".to_owned(),
+                    planet_id: "ledger-2".to_owned(),
+                    planet_name: "Pelagic Promise".to_owned(),
+                    buyer_name: Some("Aquatic Molluscoids".to_owned()),
+                    purchase_cost: 2_100,
+                    invested_cost: 3_050,
+                    sale_price: 7_400,
+                    profit: 4_350,
+                    compatibility: 1.0,
+                    knowledge_award: 3,
+                },
+            ];
+            self.session
+                .species_knowledge
+                .insert("hydrology".to_owned(), 4);
+            self.session
+                .species_knowledge
+                .insert("volcanology".to_owned(), 2);
+            self.session
+                .species_knowledge
+                .insert("harsh-world".to_owned(), 1);
+        }
+    }
+
+    fn seed_contracts_capture(&mut self, scene: &str) {
+        if scene == "contracts" {
+            self.session.reputation = 60;
+            let _ = self.session.open_purchase_modal(&self.data);
+        }
+    }
+
+    fn seed_advanced_capture(&mut self, scene: &str) {
+        if scene == "advanced" {
+            self.session.credits = 50_000;
+            self.session.completed_research = self
+                .data
+                .research
+                .iter()
+                .map(|node| node.name.clone())
+                .collect();
+            for field in [
+                "hydrology",
+                "volcanology",
+                "atmospherics",
+                "harsh-world",
+                "ecology",
+            ] {
+                self.session.species_knowledge.insert(field.to_owned(), 5);
+            }
+        }
+    }
+
+    fn configure_capture_view(&mut self, scene: &str, seed: &CaptureSceneSeed) {
+        self.save_exists = false;
+        self.reset_view();
+        self.research_open = seed.research_open;
+        self.reset_open = seed.reset_open;
+        self.screen = seed.screen;
+        self.settings_open = seed.settings_open;
+        self.mode = match scene {
+            "research" => GameplayMode::Research,
+            "tutorial_market" | "market" => GameplayMode::Market,
+            "biosphere" => GameplayMode::Workshop,
+            "tutorial_buy" | "tutorial" | "acquisition" | "contracts" => GameplayMode::Acquire,
+            "company" => GameplayMode::Company,
+            _ => GameplayMode::Workshop,
+        };
+    }
+
+    fn select_capture_buyer(&mut self, scene: &str) {
+        if scene == "market" || scene == "tutorial_market" {
+            self.expanded_buyer = self.session.current_planet().and_then(|planet| {
+                self.session
+                    .alien_buyers
+                    .iter()
+                    .max_by_key(|buyer| sale_price(planet, buyer))
+                    .map(|buyer| buyer.id)
+            });
+        }
+    }
+
+    fn select_capture_tool(&mut self, scene: &str) {
+        if scene == "biosphere" {
+            self.expanded_tool = self
+                .data
+                .terraforming_tools
+                .iter()
+                .find(|tool| tool.unlocked)
+                .map(|tool| tool.id.clone());
+        } else if scene == "advanced" {
+            self.tool_intensity = ToolIntensity::Low;
+            self.tool_scroll = 10_000.0;
+            self.expanded_tool = self
+                .data
+                .terraforming_tools
+                .iter()
+                .find(|tool| tool.name == "Precision Climate Grid")
+                .map(|tool| tool.id.clone());
+        }
+    }
+}
 
 /// Builds the six fixed planet profiles shown by the gallery capture scene.
 pub fn gallery_planets(data: &GameData) -> Vec<Planet> {
