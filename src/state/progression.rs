@@ -1,7 +1,7 @@
 //! Research progression rules and shared knowledge field identifiers.
 
 use super::*;
-use crate::data::ANALYSIS_RESEARCH_NAMES;
+use crate::data::EngineeringRules;
 pub use crate::data::KNOWLEDGE_FIELDS;
 
 impl GameSession {
@@ -88,25 +88,21 @@ pub fn knowledge_award_for_matches(matches: u32) -> u32 {
     }
 }
 
-pub fn analysis_level(completed: &[String]) -> u32 {
-    if completed
+pub fn analysis_level(completed: &[String], rules: &EngineeringRules) -> u32 {
+    rules
+        .analysis_research
         .iter()
-        .any(|name| name == ANALYSIS_RESEARCH_NAMES[2])
-    {
-        3
-    } else if completed
-        .iter()
-        .any(|name| name == ANALYSIS_RESEARCH_NAMES[1])
-    {
-        2
-    } else if completed
-        .iter()
-        .any(|name| name == ANALYSIS_RESEARCH_NAMES[0])
-    {
-        1
-    } else {
-        0
-    }
+        .rposition(|research| completed.iter().any(|entry| entry == research))
+        .map_or(0, |index| index as u32 + 1)
+}
+
+pub fn tool_intensity_is_available(
+    intensity: ToolIntensity,
+    completed: &[String],
+    rules: &EngineeringRules,
+) -> bool {
+    intensity == ToolIntensity::Standard
+        || analysis_level(completed, rules) >= rules.intensity_unlock_level
 }
 
 pub fn tool_is_locked(tool: &Tool, completed_research: &[String]) -> bool {

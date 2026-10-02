@@ -74,8 +74,9 @@ remaining work order:
 1. Plan 6's test migration, semantic validation and action/capture extraction,
    and Plan 2's screen briefs for the settled viewport are accepted. Use those
    foundations for the following UI slices.
-2. Complete Plan 3's forecast contract (UI-02), then Plan 2's shared fullscreen
-   layout (UI-04). Finish Plan 3's acquisition, portfolio, and salvage slices.
+2. Plan 3's state/data forecast contract is accepted; its UI-02 display remains
+   open. Implement Plan 2's shared fullscreen shell/metrics (UI-04), then the
+   complete Workshop preview. Finish Plan 3's acquisition, portfolio and salvage.
 3. Finish Plan 4's market and deal comparison, then Plan 5's research/company
    slices together with Plan 6 task 4's persistence handling. Feed balance
    evidence back into the existing content only as needed.
@@ -113,7 +114,7 @@ not results from this planning pass:
 
 ```powershell
 cargo fmt --check
-..\rust_management\cargo.ps1 clippy '--' -D warnings
+..\rust_management\cargo.ps1 clippy --all-targets '--' -D warnings
 ..\rust_management\cargo.ps1 test
 ..\rust_management\cargo.ps1 test --test code_standards
 .\publish.ps1

@@ -1,3 +1,5 @@
+//! Workshop rendering for intervention choice and planet inspection.
+
 use super::*;
 
 const TOOL_RAIL: Rect = Rect::new(34.0, 140.0, 294.0, 548.0);
@@ -90,8 +92,16 @@ fn draw_tool_rail(ctx: &UiContext<'_>, mouse: Vec2, actions: &mut Vec<UiAction>)
     ) {
         actions.push(UiAction::SetMode(GameplayMode::Research));
     }
+    draw_intensity_controls(ctx, mouse, actions);
+    draw_tool_list(ctx, &unlocked, mouse, actions);
+}
 
-    let variable = analysis_level(&ctx.session.completed_research) >= 2;
+fn draw_intensity_controls(ctx: &UiContext<'_>, mouse: Vec2, actions: &mut Vec<UiAction>) {
+    let variable = tool_intensity_is_available(
+        ToolIntensity::Low,
+        &ctx.session.completed_research,
+        &ctx.data.engineering_rules,
+    );
     for (index, intensity) in [
         ToolIntensity::Low,
         ToolIntensity::Standard,
@@ -123,7 +133,14 @@ fn draw_tool_rail(ctx: &UiContext<'_>, mouse: Vec2, actions: &mut Vec<UiAction>)
             TextStyle::new(8.0, Color::new(0.76, 0.61, 0.32, 1.0)).params(),
         );
     }
+}
 
+fn draw_tool_list(
+    ctx: &UiContext<'_>,
+    unlocked: &[&Tool],
+    mouse: Vec2,
+    actions: &mut Vec<UiAction>,
+) {
     let list = Rect::new(TOOL_RAIL.x, 266.0, TOOL_RAIL.w, 414.0);
     let total: f32 = unlocked
         .iter()
@@ -220,7 +237,10 @@ fn draw_tool_choice(
         TextStyle::new(13.0, dark::TEXT_BRIGHT).params(),
     );
     draw_text_right(
-        &format!("{} CR", tool_cost(tool, ctx.tool_intensity)),
+        &format!(
+            "{} CR",
+            tool_cost(tool, ctx.tool_intensity, &ctx.data.engineering_rules)
+        ),
         row.right() - 8.0,
         row.y + 22.0,
         TextStyle::new(10.0, Color::new(0.64, 0.82, 0.86, 1.0)),
@@ -232,36 +252,7 @@ fn draw_tool_choice(
         TextStyle::new(8.0, dark::TEXT_DIM).params(),
     );
     if selected {
-        draw_text_block(
-            &tool.description,
-            row.x + 58.0,
-            row.y + 57.0,
-            row.w - 72.0,
-            32.0,
-            9.0,
-            2.0,
-            dark::TEXT_DIM,
-        );
-        draw_ui_text_ex(
-            "PROJECTED EFFECT",
-            row.x + 14.0,
-            row.y + 102.0,
-            TextStyle::new(8.0, Color::new(0.40, 0.78, 0.86, 1.0)).params(),
-        );
-        draw_text_block(
-            &effect_forecast(
-                &tool.effect,
-                ctx.tool_intensity,
-                analysis_level(&ctx.session.completed_research),
-            ),
-            row.x + 14.0,
-            row.y + 108.0,
-            row.w - 28.0,
-            24.0,
-            9.0,
-            1.0,
-            Color::new(0.56, 0.88, 0.92, 1.0),
-        );
+        draw_tool_choice_details(ctx, tool, row);
     }
     draw_line(
         row.x + 10.0,
@@ -274,6 +265,35 @@ fn draw_tool_choice(
     if hovered && is_mouse_button_released(MouseButton::Left) {
         actions.push(UiAction::ToggleTool(tool.id.clone()));
     }
+}
+
+fn draw_tool_choice_details(ctx: &UiContext<'_>, tool: &Tool, row: Rect) {
+    draw_text_block(
+        &tool.description,
+        row.x + 58.0,
+        row.y + 57.0,
+        row.w - 72.0,
+        32.0,
+        9.0,
+        2.0,
+        dark::TEXT_DIM,
+    );
+    draw_ui_text_ex(
+        "PROJECTED EFFECT",
+        row.x + 14.0,
+        row.y + 102.0,
+        TextStyle::new(8.0, Color::new(0.40, 0.78, 0.86, 1.0)).params(),
+    );
+    draw_text_block(
+        &effect_forecast(&tool.effect, ctx),
+        row.x + 14.0,
+        row.y + 108.0,
+        row.w - 28.0,
+        24.0,
+        9.0,
+        1.0,
+        Color::new(0.56, 0.88, 0.92, 1.0),
+    );
 }
 
 fn draw_planet_stage(ctx: &UiContext<'_>, mouse: Vec2, actions: &mut Vec<UiAction>) {
@@ -446,9 +466,28 @@ fn draw_inspector(ctx: &UiContext<'_>, mouse: Vec2, actions: &mut Vec<UiAction>)
         TextStyle::new(14.0, Color::new(0.42, 0.82, 0.94, 1.0)).params(),
     );
     let Some(planet) = ctx.session.current_planet() else {
-        draw_text_block("Select an owned world to reveal its environmental systems and preview an intervention.", INSPECTOR.x, 205.0, INSPECTOR.w, 80.0, 12.0, 4.0, dark::TEXT_DIM);
+        draw_empty_inspector();
         return;
     };
+    draw_current_environment(planet);
+    draw_intervention_preview(ctx, mouse, actions);
+    draw_inspector_navigation(mouse, actions);
+}
+
+fn draw_empty_inspector() {
+    draw_text_block(
+        "Select an owned world to reveal its environmental systems and preview an intervention.",
+        INSPECTOR.x,
+        205.0,
+        INSPECTOR.w,
+        80.0,
+        12.0,
+        4.0,
+        dark::TEXT_DIM,
+    );
+}
+
+fn draw_current_environment(planet: &Planet) {
     draw_ui_text_ex(
         "CURRENT ENVIRONMENT",
         INSPECTOR.x,
@@ -486,64 +525,19 @@ fn draw_inspector(ctx: &UiContext<'_>, mouse: Vec2, actions: &mut Vec<UiAction>)
             Color::new(0.18, 0.38, 0.43, 0.28),
         );
     }
-    let selected = ctx.expanded_tool.and_then(|id| {
+}
+
+fn selected_workshop_tool<'a>(ctx: &'a UiContext<'_>) -> Option<&'a Tool> {
+    ctx.expanded_tool.and_then(|id| {
         ctx.data
             .terraforming_tools
             .iter()
             .find(|tool| tool.id == id && !tool_is_locked(tool, &ctx.session.completed_research))
-    });
-    if let Some(tool) = selected {
-        draw_ui_text_ex(
-            "NEXT INTERVENTION",
-            INSPECTOR.x,
-            475.0,
-            TextStyle::new(8.0, dark::TEXT_DIM).params(),
-        );
-        draw_ui_text_ex(
-            &tool.name,
-            INSPECTOR.x,
-            501.0,
-            TextStyle::new(16.0, dark::TEXT_BRIGHT).params(),
-        );
-        draw_text_block(
-            &effect_forecast(
-                &tool.effect,
-                ctx.tool_intensity,
-                analysis_level(&ctx.session.completed_research),
-            ),
-            INSPECTOR.x,
-            514.0,
-            INSPECTOR.w,
-            40.0,
-            10.0,
-            2.0,
-            Color::new(0.50, 0.86, 0.96, 1.0),
-        );
-        draw_ui_text_ex(
-            &format!(
-                "{} CR  /  {} confidence",
-                tool_cost(tool, ctx.tool_intensity),
-                match analysis_level(&ctx.session.completed_research) {
-                    0 => "LOW",
-                    1 => "IMPROVING",
-                    2 => "HIGH",
-                    _ => "EXACT",
-                }
-            ),
-            INSPECTOR.x,
-            568.0,
-            TextStyle::new(10.0, Color::new(1.0, 0.75, 0.38, 1.0)).params(),
-        );
-        if button(
-            Rect::new(INSPECTOR.x, 590.0, INSPECTOR.w, 48.0),
-            "APPLY TOOL",
-            ctx.session.credits >= tool_cost(tool, ctx.tool_intensity),
-            ButtonTone::Positive,
-            mouse,
-        ) {
-            actions.push(UiAction::ApplyTool(tool.id.clone()));
-        }
-    } else {
+    })
+}
+
+fn draw_intervention_preview(ctx: &UiContext<'_>, mouse: Vec2, actions: &mut Vec<UiAction>) {
+    let Some(tool) = selected_workshop_tool(ctx) else {
         draw_text_block(
             "Choose a tool to preview its effect, confidence, and cost.",
             INSPECTOR.x,
@@ -554,7 +548,63 @@ fn draw_inspector(ctx: &UiContext<'_>, mouse: Vec2, actions: &mut Vec<UiAction>)
             3.0,
             dark::TEXT_DIM,
         );
+        return;
+    };
+    draw_ui_text_ex(
+        "NEXT INTERVENTION",
+        INSPECTOR.x,
+        475.0,
+        TextStyle::new(8.0, dark::TEXT_DIM).params(),
+    );
+    draw_ui_text_ex(
+        &tool.name,
+        INSPECTOR.x,
+        501.0,
+        TextStyle::new(16.0, dark::TEXT_BRIGHT).params(),
+    );
+    draw_text_block(
+        &effect_forecast(&tool.effect, ctx),
+        INSPECTOR.x,
+        514.0,
+        INSPECTOR.w,
+        40.0,
+        10.0,
+        2.0,
+        Color::new(0.50, 0.86, 0.96, 1.0),
+    );
+    let rules = &ctx.data.engineering_rules;
+    let analysis = analysis_level(&ctx.session.completed_research, rules);
+    draw_ui_text_ex(
+        &format!(
+            "{} CR  /  {} confidence",
+            tool_cost(tool, ctx.tool_intensity, rules),
+            confidence_label(analysis)
+        ),
+        INSPECTOR.x,
+        568.0,
+        TextStyle::new(10.0, Color::new(1.0, 0.75, 0.38, 1.0)).params(),
+    );
+    if button(
+        Rect::new(INSPECTOR.x, 590.0, INSPECTOR.w, 48.0),
+        "APPLY TOOL",
+        ctx.session.credits >= tool_cost(tool, ctx.tool_intensity, rules),
+        ButtonTone::Positive,
+        mouse,
+    ) {
+        actions.push(UiAction::ApplyTool(tool.id.clone()));
     }
+}
+
+fn confidence_label(analysis: u32) -> &'static str {
+    match analysis {
+        0 => "LOW",
+        1 => "IMPROVING",
+        2 => "HIGH",
+        _ => "EXACT",
+    }
+}
+
+fn draw_inspector_navigation(mouse: Vec2, actions: &mut Vec<UiAction>) {
     if button(
         Rect::new(INSPECTOR.x, 652.0, 176.0, 34.0),
         "ALIEN MARKET",

@@ -4,7 +4,11 @@ use macroquad_toolkit::data_loader::load_embedded_json_labeled;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
+mod engineering;
 mod validation;
+pub use engineering::{
+    EngineeringRules, EnvironmentalAxis, IntensityMultipliers, InterventionClamps, ValueRange,
+};
 
 /// Stable keys used to store species knowledge.
 pub const KNOWLEDGE_FIELDS: [(&str, &str); 6] = [
@@ -14,13 +18,6 @@ pub const KNOWLEDGE_FIELDS: [(&str, &str); 6] = [
     ("atmospherics", "Atmospherics"),
     ("harsh-world", "Harsh Worlds"),
     ("ecology", "Ecology"),
-];
-
-/// Existing research names that unlock progressively more precise forecasts.
-pub const ANALYSIS_RESEARCH_NAMES: [&str; 3] = [
-    "Atmospheric Chemistry",
-    "Planetary Systems Modeling",
-    "Precision Climate Grid",
 ];
 
 const GAME_CONFIG_JSON: &str =
@@ -37,6 +34,8 @@ const PLANET_NAMES_JSON: &str =
     macroquad_toolkit::include_json_str!("../assets/data/planet_names.json");
 const RESEARCH_JSON: &str =
     macroquad_toolkit::include_json_str!("../assets/data/tool_research.json");
+const ENGINEERING_RULES_JSON: &str =
+    macroquad_toolkit::include_json_str!("../assets/data/engineering_rules.json");
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GameConfig {
@@ -158,6 +157,7 @@ pub struct GameData {
     pub alien_species_types: Vec<SpeciesTemplate>,
     pub planet_names: Vec<String>,
     pub research: Vec<ResearchDef>,
+    pub engineering_rules: EngineeringRules,
 }
 
 impl GameData {
@@ -190,6 +190,10 @@ impl GameData {
             )?,
             planet_names: load_embedded_json_labeled("planet_names", PLANET_NAMES_JSON)?,
             research: load_embedded_json_labeled("tool_research", RESEARCH_JSON)?,
+            engineering_rules: load_embedded_json_labeled(
+                "engineering_rules",
+                ENGINEERING_RULES_JSON,
+            )?,
         };
         data.validate()?;
         Ok(data)

@@ -76,14 +76,16 @@ all other outstanding work is retained in the final section.
   **Screens/files:** Empty, beginner, selected-tool, and advanced Workshop;
   `src/ui/workshop.rs::{draw_workshop, draw_tool_choice, draw_planet_stage,
   draw_inspector}`, `src/ui.rs::effect_forecast`,
-  `src/state/terraforming.rs::apply_tool_with_intensity`, tool JSON.
+  `src/state/forecast.rs::InterventionForecast`, loaded engineering rules.
   **Observed:** `ui_biosphere.png`/`ui_advanced.png` repeat the selected tool's
   name and forecast in opposite rails while the planet and route compete with
   two command areas. The empty screen still presents a full tool/intensity rail.
   Both previews pass only `tool.effect`; execution also applies `side_effects`.
   For example, Heat Generator changes water and atmosphere as well as temperature.
   APPLY TOOL disables for insufficient credits without naming the shortage.
-  **Change:** Keep the world and its intervention inspector as the dominant
+  **Change:** Consume the accepted authoritative forecast from the
+  [state/data foundation](docs/work_orders/PLAN3_INTERVENTION_CONTRACT.md).
+  Keep the world and its intervention inspector as the dominant
   region and a compact tool picker as support. Put one complete forecast next
   to Apply: cost, available/remaining credits, confidence, main effects, and
   side effects in the same units as current values (water percentage points,
@@ -334,8 +336,8 @@ are accepted in Plan 6. Preserve those regressions and the 800-line source gate
 when expanding automated behavior coverage. Pure layout changes primarily need
 visual/interaction checks rather than tests mirroring drawing code.
 
-- [ ] Move hardcoded economy and progression configuration from `src/state.rs` and `src/state/{progression,terraforming}.rs` into typed JSON under `assets/`: generation ranges, sale/salvage/research rewards, rank thresholds, contract counts, intensity multipliers, and forecast uncertainty. Replace research-name-based capability checks with validated data references (§5.3).
+- [ ] Move remaining hardcoded economy and progression configuration from `src/state.rs` and `src/state/progression.rs` into typed JSON under `assets/`: generation ranges, sale/salvage/research rewards, rank thresholds and contract counts. Preserve the accepted validated engineering rules and analysis references (§5.3).
 - [ ] Move player-facing labels, tutorial prompts, notifications, error templates, rank/knowledge names, and discovery hints from `src/ui/**`, `src/game.rs`, and `src/state/**` into JSON loaded through the toolkit. Keep visible control labels and tutorial references consistent (§5.3, §7.5).
-- [ ] Extract cohesive helpers from the remaining functions exceeding 100 lines, including purchase-modal rendering, workshop tool/inspector rendering, market buyer/deal rendering, and research lab/node-card rendering. Action/capture extraction is accepted in Plan 6; retain the empty-exception 800-line source gate (§2.2, §4.1).
-- [ ] Centralize rank-progress and sale-eligibility calculations currently duplicated in `src/ui/company.rs` and `src/ui/market_deck.rs` with their state rules. Return named results for rank information and forecast ranges instead of tuples, and keep renderers reading results and emitting intents (§4.4, §5.1, §7.1).
+- [ ] Extract cohesive helpers from the remaining functions exceeding 100 lines, including purchase-modal, shared header, settings, acquisition/market, history and research rendering. Preserve accepted action/capture and Workshop extractions and the empty-exception 800-line source gate (§2.2, §4.1).
+- [ ] Centralize rank-progress and sale-eligibility calculations currently duplicated in `src/ui/company.rs` and `src/ui/market_deck.rs` with their state rules. Return named rank/sale results; keep renderers reading results and emitting intents. Named intervention forecasts are accepted (§4.4, §5.1, §7.1).
 - [ ] Add missing module-purpose `//!` comments to the remaining child modules under `src/ui/` (§9.2).

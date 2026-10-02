@@ -1,6 +1,7 @@
 //! Dispatches player intents and coordinates their ordered state effects.
 
 use super::*;
+use crate::state::tool_intensity_is_available;
 
 impl Game {
     pub(super) fn apply_action(&mut self, action: UiAction) {
@@ -32,7 +33,7 @@ impl Game {
                 };
             }
             UiAction::ApplyTool(id) => self.apply_tool(id),
-            UiAction::SetToolIntensity(intensity) => self.tool_intensity = intensity,
+            UiAction::SetToolIntensity(intensity) => self.set_tool_intensity(intensity),
             UiAction::ToggleBuyer(id) => {
                 self.expanded_buyer = if self.expanded_buyer == Some(id) {
                     None
@@ -197,10 +198,11 @@ impl Game {
             .find(|tool| tool.id == id)
             .cloned();
         if let Some(tool) = tool {
-            match self
-                .session
-                .apply_tool_with_intensity(&tool, self.tool_intensity)
-            {
+            match self.session.apply_tool_with_intensity(
+                &tool,
+                self.tool_intensity,
+                &self.data.engineering_rules,
+            ) {
                 Ok(message) => {
                     if self.session.tutorial_step == TutorialStep::UseTool {
                         self.session.tutorial_step = TutorialStep::SellOrSalvage;
@@ -211,6 +213,19 @@ impl Game {
                 }
                 Err(message) => self.notifications.warning(message),
             }
+        }
+    }
+
+    fn set_tool_intensity(&mut self, intensity: ToolIntensity) {
+        if tool_intensity_is_available(
+            intensity,
+            &self.session.completed_research,
+            &self.data.engineering_rules,
+        ) {
+            self.tool_intensity = intensity;
+        } else {
+            self.notifications
+                .warning(self.data.engineering_rules.locked_intensity_message.clone());
         }
     }
 

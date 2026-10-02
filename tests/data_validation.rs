@@ -1,9 +1,7 @@
 //! Embedded data validation acceptance and rejection cases.
 
 use macroquad_toolkit::data_loader::load_embedded_json_labeled;
-use planet_trader::data::{
-    GameData, ResearchDef, Species, ANALYSIS_RESEARCH_NAMES, KNOWLEDGE_FIELDS,
-};
+use planet_trader::data::{EngineeringRules, GameData, ResearchDef, Species, KNOWLEDGE_FIELDS};
 
 type Mutation = Box<dyn Fn(&mut GameData)>;
 
@@ -41,8 +39,58 @@ fn embedded_data_defaults_and_supported_boundaries_validate() {
         3.5
     );
     assert_eq!(KNOWLEDGE_FIELDS[0].0, "frontier");
-    assert_eq!(ANALYSIS_RESEARCH_NAMES[2], "Precision Climate Grid");
+    assert_authored_engineering_rules(&data);
 
+    validate_supported_data_boundaries(&mut data);
+    assert_optional_type_defaults();
+    let mut template_only = valid_data();
+    template_only.alien_species.clear();
+    template_only
+        .validate()
+        .expect("species templates remain a valid buyer source");
+}
+
+fn assert_authored_engineering_rules(data: &GameData) {
+    assert_eq!(
+        data.engineering_rules.analysis_research,
+        vec![
+            "Atmospheric Chemistry".to_owned(),
+            "Planetary Systems Modeling".to_owned(),
+            "Precision Climate Grid".to_owned(),
+        ]
+    );
+    assert_eq!(data.engineering_rules.intensity_multipliers.low, 0.5);
+    assert_eq!(data.engineering_rules.intensity_multipliers.standard, 1.0);
+    assert_eq!(data.engineering_rules.intensity_multipliers.heavy, 1.5);
+    assert_eq!(
+        data.engineering_rules.uncertainty_by_analysis_level,
+        [0.25, 0.12, 0.05, 0.0]
+    );
+    assert_eq!(data.engineering_rules.intensity_unlock_level, 2);
+    assert_eq!(
+        data.engineering_rules.intervention_clamps.temperature.lower,
+        -100.0
+    );
+    assert_eq!(
+        data.engineering_rules.intervention_clamps.biosphere.upper,
+        3.0
+    );
+    assert!(!data
+        .engineering_rules
+        .locked_intensity_message
+        .trim()
+        .is_empty());
+    assert!(!data
+        .engineering_rules
+        .accounting_overflow_message
+        .trim()
+        .is_empty());
+    let incomplete_rules: Result<EngineeringRules, String> =
+        load_embedded_json_labeled("incomplete engineering rules", "{}");
+    assert!(incomplete_rules.is_err());
+}
+
+fn validate_supported_data_boundaries(data: &mut GameData) {
     data.planet_types[0].base_atmo = 3.5;
     data.planet_types[0].base_water = 0.0;
     data.planet_types[0].base_grav = 0.0001;
@@ -64,7 +112,9 @@ fn embedded_data_defaults_and_supported_boundaries_validate() {
     data.research[0].reveals = Some(String::new());
     data.validate()
         .expect("valid equal endpoints and authored ranges must remain accepted");
+}
 
+fn assert_optional_type_defaults() {
     let parsed_default: ResearchDef = load_embedded_json_labeled(
         "test research default",
         r#"{"name":"Default Branch","category":"Analysis","rpCost":0,"unlocksTool":false,"description":"Test"}"#,
@@ -79,12 +129,6 @@ fn embedded_data_defaults_and_supported_boundaries_validate() {
     .expect("species without optional metadata should deserialize");
     assert_eq!(parsed_species.bio_range, [0.0, 3.0]);
     assert_eq!(parsed_species.expertise, "frontier");
-
-    let mut template_only = valid_data();
-    template_only.alien_species.clear();
-    template_only
-        .validate()
-        .expect("species templates remain a valid buyer source");
 }
 
 fn invalid_catalogue_and_template_list_cases() -> Vec<(&'static str, Mutation)> {
@@ -253,6 +297,138 @@ fn invalid_environmental_values_and_ranges_are_rejected() {
         ),
     ];
     assert_invalid_cases(cases);
+    assert_invalid_cases(invalid_engineering_cases());
+}
+
+fn invalid_engineering_cases() -> Vec<(&'static str, Mutation)> {
+    let mut cases = invalid_engineering_progression_cases();
+    cases.extend(invalid_engineering_reference_cases());
+    cases.extend(invalid_engineering_clamp_cases());
+    cases
+}
+
+fn invalid_engineering_progression_cases() -> Vec<(&'static str, Mutation)> {
+    vec![
+        (
+            "engineering_rules [configuration].intensityMultipliers.low",
+            Box::new(|data| data.engineering_rules.intensity_multipliers.low = f32::NAN),
+        ),
+        (
+            "engineering_rules [configuration].intensityMultipliers.low",
+            Box::new(|data| data.engineering_rules.intensity_multipliers.low = 0.0),
+        ),
+        (
+            "engineering_rules [configuration].intensityMultipliers",
+            Box::new(|data| data.engineering_rules.intensity_multipliers.heavy = 0.75),
+        ),
+        (
+            "engineering_rules [configuration].uncertaintyByAnalysisLevel[2]",
+            Box::new(|data| {
+                data.engineering_rules.uncertainty_by_analysis_level = [0.25, 0.12, 0.3, 0.0]
+            }),
+        ),
+        (
+            "engineering_rules [configuration].uncertaintyByAnalysisLevel[1]",
+            Box::new(|data| data.engineering_rules.uncertainty_by_analysis_level[1] = -0.01),
+        ),
+        (
+            "engineering_rules [configuration].uncertaintyByAnalysisLevel[3]",
+            Box::new(|data| data.engineering_rules.uncertainty_by_analysis_level[3] = 0.01),
+        ),
+        (
+            "engineering_rules [configuration].intensityUnlockLevel",
+            Box::new(|data| data.engineering_rules.intensity_unlock_level = 4),
+        ),
+        (
+            "engineering_rules [configuration].intensityUnlockLevel",
+            Box::new(|data| data.engineering_rules.intensity_unlock_level = 1),
+        ),
+    ]
+}
+
+fn invalid_engineering_reference_cases() -> Vec<(&'static str, Mutation)> {
+    vec![
+        (
+            "engineering_rules [configuration].analysisResearch[1]",
+            Box::new(|data| data.engineering_rules.analysis_research[1] = " ".to_owned()),
+        ),
+        (
+            "engineering_rules [configuration].analysisResearch[1]",
+            Box::new(|data| {
+                data.engineering_rules.analysis_research[1] =
+                    data.engineering_rules.analysis_research[0].clone()
+            }),
+        ),
+        (
+            "engineering_rules [configuration].analysisResearch[2]",
+            Box::new(|data| {
+                data.engineering_rules.analysis_research[2] = "Missing Research".to_owned()
+            }),
+        ),
+        (
+            "engineering_rules [configuration].analysisResearch",
+            Box::new(|data| {
+                data.engineering_rules.analysis_research.pop();
+            }),
+        ),
+        (
+            "engineering_rules [configuration].lockedIntensityMessage",
+            Box::new(|data| data.engineering_rules.locked_intensity_message.clear()),
+        ),
+        (
+            "engineering_rules [configuration].accountingOverflowMessage",
+            Box::new(|data| data.engineering_rules.accounting_overflow_message = " ".to_owned()),
+        ),
+        (
+            "engineering_rules [configuration].scaledEffects.temperature",
+            Box::new(|data| {
+                data.terraforming_tools[0]
+                    .effect
+                    .insert("temperature".to_owned(), f32::MAX);
+            }),
+        ),
+    ]
+}
+
+fn invalid_engineering_clamp_cases() -> Vec<(&'static str, Mutation)> {
+    vec![
+        (
+            "engineering_rules [configuration].interventionClamps.temperature",
+            Box::new(|data| {
+                data.engineering_rules.intervention_clamps.temperature.upper = f32::INFINITY
+            }),
+        ),
+        (
+            "engineering_rules [configuration].interventionClamps.temperature",
+            Box::new(|data| {
+                data.engineering_rules.intervention_clamps.temperature =
+                    planet_trader::data::ValueRange {
+                        lower: 10.0,
+                        upper: -10.0,
+                    }
+            }),
+        ),
+        (
+            "engineering_rules [configuration].interventionClamps.atmosphere",
+            Box::new(|data| data.engineering_rules.intervention_clamps.atmosphere.lower = -0.1),
+        ),
+        (
+            "engineering_rules [configuration].interventionClamps.water",
+            Box::new(|data| data.engineering_rules.intervention_clamps.water.upper = 1.1),
+        ),
+        (
+            "engineering_rules [configuration].interventionClamps.gravity",
+            Box::new(|data| data.engineering_rules.intervention_clamps.gravity.lower = 0.0),
+        ),
+        (
+            "engineering_rules [configuration].interventionClamps.radiation",
+            Box::new(|data| data.engineering_rules.intervention_clamps.radiation.lower = -0.1),
+        ),
+        (
+            "engineering_rules [configuration].interventionClamps.biosphere",
+            Box::new(|data| data.engineering_rules.intervention_clamps.biosphere.upper = 3.1),
+        ),
+    ]
 }
 
 #[test]
@@ -337,7 +513,7 @@ fn invalid_knowledge_and_research_relationships_are_rejected() {
             Box::new(|data| data.alien_species_types[0].expertise = "harsh world".to_owned()),
         ),
         (
-            "required research 'Atmospheric Chemistry' is missing",
+            "engineering_rules [configuration].analysisResearch[0]",
             Box::new(|data| data.research[0].name = "Atmospheric Chemistry 2".to_owned()),
         ),
         (

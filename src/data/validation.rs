@@ -1,6 +1,6 @@
 //! Semantic checks for embedded Planet Trader data.
 
-use super::{GameData, ANALYSIS_RESEARCH_NAMES, KNOWLEDGE_FIELDS};
+use super::{GameData, KNOWLEDGE_FIELDS};
 use std::collections::{HashMap, HashSet};
 
 const EFFECT_FIELDS: [&str; 6] = [
@@ -77,7 +77,8 @@ pub(super) fn validate(data: &GameData) -> Result<(), String> {
     validate_species_templates(data)?;
     validate_tools(data)?;
     validate_research(data)?;
-    validate_analysis_research(data)?;
+    data.engineering_rules
+        .validate(&data.research, &data.terraforming_tools)?;
     validate_references(data)?;
     validate_prerequisite_cycles(data)?;
     validate_unlock_relationships(data)
@@ -443,20 +444,6 @@ fn validate_research(data: &GameData) -> Result<(), String> {
             ));
         }
         validate_knowledge_key("tool_research", &entity, "branch", &research.branch)?;
-    }
-    Ok(())
-}
-
-fn validate_analysis_research(data: &GameData) -> Result<(), String> {
-    for name in ANALYSIS_RESEARCH_NAMES {
-        if !data.research.iter().any(|research| research.name == name) {
-            return Err(invalid(
-                "tool_research",
-                "analysis research",
-                "name",
-                &format!("required research '{name}' is missing"),
-            ));
-        }
     }
     Ok(())
 }

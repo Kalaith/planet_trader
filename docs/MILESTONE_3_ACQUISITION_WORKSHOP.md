@@ -45,7 +45,7 @@ the current progression order when expressing this policy through typed data.
 
 ## Ordered tasks
 
-1. **UI-02:** extract a named authoritative intervention forecast from
+1. **State/data foundation accepted 2026-10-02 (UI-02 remains open):** extract a named authoritative intervention forecast from
    `src/state/terraforming.rs` for `src/ui.rs`/`src/ui/workshop.rs`. Cover primary
    and side effects, combined affected axes, intensity, bounds, consistent units,
    cost and remaining cash. Enforce research-gated intensity in state/action
@@ -70,6 +70,16 @@ the current progression order when expressing this policy through typed data.
    table above; do not conceal purchase risk to make early UI sparse.
 
 ## Acceptance and verification
+
+The [intervention-contract slice](work_orders/PLAN3_INTERVENTION_CONTRACT.md)
+is accepted from `b94931c`. Loaded, validated engineering rules drive shared
+forecast/execution projection and intensity access; all affected axes, bounds,
+cash and side effects are represented. Formatting, all-target Clippy and all
+55 integration tests passed, as did the Windows/WebGL local preview publisher.
+Fresh 1920x1080 fullscreen Standard-text native captures preserve the existing
+beginner/advanced screens. The renderer still displays its legacy primary-only
+preview; task 2 must consume the complete result. Browser, Large-text, touch,
+salvage/acquisition and human evidence below remain open.
 
 - [ ] **Automated:** retain/add focused cases for complete bounded forecasts,
   intensity/analysis access, rejected spending without mutation, salvage

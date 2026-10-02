@@ -1,0 +1,24 @@
+{
+  "intensityMultipliers": {
+    "low": 0.5,
+    "standard": 1.0,
+    "heavy": 1.5
+  },
+  "uncertaintyByAnalysisLevel": [0.25, 0.12, 0.05, 0.0],
+  "interventionClamps": {
+    "temperature": { "lower": -100.0, "upper": 200.0 },
+    "atmosphere": { "lower": 0.0, "upper": 3.0 },
+    "water": { "lower": 0.0, "upper": 1.0 },
+    "gravity": { "lower": 0.1, "upper": 5.0 },
+    "radiation": { "lower": 0.0, "upper": 2.0 },
+    "biosphere": { "lower": 0.0, "upper": 3.0 }
+  },
+  "analysisResearch": [
+    "Atmospheric Chemistry",
+    "Planetary Systems Modeling",
+    "Precision Climate Grid"
+  ],
+  "intensityUnlockLevel": 2,
+  "lockedIntensityMessage": "Systems Modeling is required to use Low or Heavy intensity.",
+  "accountingOverflowMessage": "The intervention cannot be recorded because its ledger amount is outside the supported range."
+}

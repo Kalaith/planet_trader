@@ -4,9 +4,9 @@ use crate::artwork::Artwork;
 use crate::data::{GameData, Tool};
 use crate::state::{
     analysis_level, company_rank, compatibility, compatibility_matches, contract_option_count,
-    forecast_range, knowledge_award_for_matches, market_trend_percent, potential_profit,
-    projected_research_points, sale_price, tool_cost, tool_is_locked, AlienBuyer, GameSession,
-    Planet, ToolIntensity, TutorialStep, KNOWLEDGE_FIELDS,
+    forecast_delta_range, knowledge_award_for_matches, market_trend_percent, potential_profit,
+    projected_research_points, sale_price, tool_cost, tool_intensity_is_available, tool_is_locked,
+    AlienBuyer, GameSession, Planet, ToolIntensity, TutorialStep, KNOWLEDGE_FIELDS,
 };
 use macroquad::prelude::*;
 use macroquad_toolkit::prelude::*;
@@ -214,23 +214,29 @@ fn tool_icon(category: &str) -> &'static str {
 
 fn effect_forecast(
     effects: &std::collections::HashMap<String, f32>,
-    intensity: ToolIntensity,
-    analysis: u32,
+    ctx: &UiContext<'_>,
 ) -> String {
     let mut entries: Vec<_> = effects.iter().collect();
     entries.sort_by(|left, right| left.0.cmp(right.0));
     if entries.is_empty() {
         return "none".to_owned();
     }
+    let rules = &ctx.data.engineering_rules;
+    let analysis = analysis_level(&ctx.session.completed_research, rules);
     entries
         .into_iter()
         .map(|(stat, value)| {
-            let adjusted = value * intensity.multiplier();
-            let (low, high) = forecast_range(adjusted, analysis);
+            let adjusted = value * ctx.tool_intensity.multiplier(rules);
+            let range = forecast_delta_range(adjusted, analysis, rules);
             if analysis >= 3 {
                 format!("{} {:+.2}", stat, adjusted)
             } else {
-                format!("{} {:+.2} to {:+.2}", stat, low.min(high), low.max(high))
+                format!(
+                    "{} {:+.2} to {:+.2}",
+                    stat,
+                    range.lower.min(range.upper),
+                    range.lower.max(range.upper)
+                )
             }
         })
         .collect::<Vec<_>>()

@@ -3,7 +3,11 @@
 use planet_trader::data::{
     GameConfig, GameData, PlanetType, ResearchDef, Species, SpeciesTemplate,
 };
+
 pub fn test_data() -> GameData {
+    let engineering_rules = GameData::load()
+        .expect("real embedded engineering rules should load")
+        .engineering_rules;
     GameData {
         config: GameConfig {
             game_name: "planet_trader_test".to_owned(),
@@ -64,5 +68,6 @@ pub fn test_data() -> GameData {
             tier: 1,
             hint: String::new(),
         }],
+        engineering_rules,
     }
 }
