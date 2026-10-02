@@ -1,3 +1,5 @@
+//! Terraforming tool costs, intensity, forecasts, and environmental effects.
+
 use super::*;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -26,11 +28,6 @@ impl ToolIntensity {
 }
 
 impl GameSession {
-    #[allow(dead_code)]
-    pub fn apply_tool(&mut self, tool: &Tool) -> Result<String, String> {
-        self.apply_tool_with_intensity(tool, ToolIntensity::Standard)
-    }
-
     pub fn apply_tool_with_intensity(
         &mut self,
         tool: &Tool,

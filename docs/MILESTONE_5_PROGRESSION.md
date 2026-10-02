@@ -32,7 +32,7 @@ handling and test migration. Save UI and persistence state must ship together.
    name-based analysis/unlock checks with validated capability references in
    `src/data.rs` and `src/state/progression.rs`, preserving saved research identity.
    Align composition/stability descriptions with supported information under
-   the agreed disclosure table; preserve early Standard-only rough tools,
+   [the approved disclosure table](MILESTONE_3_ACQUISITION_WORKSHOP.md#disclosure-decision--settled-2026-10-02); preserve early Standard-only rough tools,
    earned Low/Heavy, and exact late precision.
 3. **UI-09:** in `src/ui/company.rs`, `src/ui/overlays.rs`, `src/ui.rs`, and the
    dispatcher, add quiet Save/Load/confirmed reset management and visible View
@@ -69,6 +69,8 @@ handling and test migration. Save UI and persistence state must ship together.
 ## Risks and decisions
 
 Research identity changes can invalidate saves; preserve compatibility during
-data cleanup. **Decision:** approve the shared disclosure/reward wording, using
-implemented effects as the default. A hidden branch must still have a useful,
+data cleanup. The user approved the shared disclosure policy on 2026-10-02:
+current readings, buyer requirements, prices and cash consequences stay visible;
+research improves forecasts and unlocks intensities, with wording limited to
+implemented effects. A hidden branch must still have a useful,
 concise discovery hint; progressive discovery must not become an opaque grind.

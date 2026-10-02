@@ -10,8 +10,8 @@ These plans use the six numbered delivery steps and exact names in
 all six as shipped. Preserve that achievement: the plans below finish the
 outstanding audit work and establish fresh demo evidence, not rebuild Phase 1
 or declare its historical verification invalid. No new milestone numbering is
-introduced. Milestone completion criteria remain open. The data-test migration
-and semantic-validation slices were accepted on 2026-10-02; see
+introduced. Milestone completion criteria remain open. The data/state test
+migrations and semantic-validation slices were accepted on 2026-10-02; see
 [Plan 6](MILESTONE_6_FINISH.md#accepted-slices).
 
 [TODO](../TODO.md) remains the outstanding-work checklist, including UI-01
@@ -139,10 +139,12 @@ and limitations. Leave gates open when evidence is missing.
 
 - **Plan 2 (settled 2026-10-02):** 1920x1080 fullscreen only for this stage.
   Implement and verify that target; no smaller viewport or phone layout.
-- **Plans 3/5:** approve a small disclosure table for existing planetary facts
-  and research rewards. Default: coarse early understanding, earned precision,
-  and honest descriptions of existing data; do not add simulated chemistry to
-  fulfill unsupported composition/stability wording.
+- **Plans 3/5 (settled 2026-10-02):** the user approved
+  [the disclosure policy](MILESTONE_3_ACQUISITION_WORKSHOP.md#disclosure-decision--settled-2026-10-02).
+  All six current readings, buyer requirements, prices and cash consequences
+  stay visible. Research narrows forecasts; Systems Modeling unlocks Low/Heavy;
+  Precision Climate Grid gives exact forecasts. Replace unsupported composition
+  and stability promises with descriptions of implemented effects.
 - **Plan 6:** confirm demo positioning and distribution target. Suggested demo
   payoff is first species discovery, an unlocked tool used, and a subsequent
   deal; continuation can remain available without adding an endgame or paywall.

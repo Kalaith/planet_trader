@@ -24,6 +24,25 @@ this plan provides the forecast content contract before fullscreen composition.
 Plan 6's test/data foundations precede new coverage/config changes. Coordinate
 eligibility with Plan 4 and disclosure capabilities with Plan 5.
 
+## Disclosure decision — settled 2026-10-02
+
+The user approved the following policy for Plans 3 and 5. These are the rules
+for upcoming implementation, not a claim that current UI already meets them.
+
+| Progress | Visible information and controls |
+| --- | --- |
+| Always | All six current environmental readings, buyer requirements, eligibility, prices and cash consequences stay visible where they inform the decision. Show affected axes and side effects; research must not conceal purchase/spending risk. |
+| Before analysis research | Standard intensity only, with rough outcome ranges. |
+| Atmospheric Chemistry | Narrower outcome ranges; Standard intensity remains the starting control. |
+| Planetary Systems Modeling | Further forecast precision and Low/Standard/Heavy intensity. |
+| Precision Climate Grid | Exact forecasts of actual bounded results; the existing precision tool remains governed by its current unlock relationship. |
+
+Use descriptions of implemented effects in place of unsupported atmospheric
+composition and stability promises. Existing six-axis facts can be explained
+more clearly as research advances; do not invent chemistry, stability variables
+or random intervention failure. Preserve saved research identities, prices and
+the current progression order when expressing this policy through typed data.
+
 ## Ordered tasks
 
 1. **UI-02:** extract a named authoritative intervention forecast from
@@ -47,8 +66,8 @@ eligibility with Plan 4 and disclosure capabilities with Plan 5.
    `src/ui/overlays/purchase.rs`. Show purchase price/reserve beside Acquire;
    label sub-4/6 routes ineligible and margins as excluding future engineering.
    Use the shared sale/route result. Replace unconditional locked prose with
-   earned information or an honest discovery hint. Agree an existing-facts
-   disclosure table; do not conceal purchase risk to make early UI sparse.
+   earned information or an honest discovery hint. Apply the approved disclosure
+   table above; do not conceal purchase risk to make early UI sparse.
 
 ## Acceptance and verification
 
@@ -69,8 +88,6 @@ eligibility with Plan 4 and disclosure capabilities with Plan 5.
 
 ## Risks and decisions
 
-**Decision:** which existing details become visible at each research tier.
-Default to progressive explanation and forecast precision; change unsupported
-composition promises instead of inventing chemistry. Clamping or shared effect
+The disclosure policy above is approved. Clamping or shared effect
 keys can make naive delta previews misleading. Confirmed salvage must remain
 reachable even when normal spending is blocked.

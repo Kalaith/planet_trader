@@ -533,7 +533,8 @@ impl GameSession {
 }
 
 impl Planet {
-    fn from_type(id: String, planet_type: PlanetType, name: String) -> Self {
+    /// Generates a purchase offer planet from its identity, type, and name.
+    pub fn from_type(id: String, planet_type: PlanetType, name: String) -> Self {
         let purchase_price = gen_range(1000, 3000) as i64;
         Self {
             id,
@@ -690,6 +691,3 @@ pub fn migrate_save_value(
         tutorial_step: TutorialStep::Complete,
     })
 }
-
-#[cfg(test)]
-mod tests;

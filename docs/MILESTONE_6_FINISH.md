@@ -9,7 +9,7 @@ fresh demo acceptance remains open.
 A bounded demo survives return sessions and bad storage, remains usable by touch,
 and has evidence that players want another different deal. Toolkit persistence,
 save migration, captures, CI, publishing wrappers, and a root thumbnail already
-exist. [state.rs](../src/state.rs) has round-trip/migration rules; six test
+exist. [state.rs](../src/state.rs) has round-trip/migration rules; five test
 suites still live under `src/`. `GameData::load` now validates embedded data
 after toolkit parsing and legacy fallbacks. Startup ignores save-load errors;
 permissive legacy fallback and
@@ -26,10 +26,10 @@ service, future expansion, or broad dependency upgrade.
 
 ## Ordered tasks
 
-1. Extend the library API beyond the accepted data module and migrate the six
+1. Extend the library API beyond the accepted data/state modules and migrate the five
    remaining `src/**/tests.rs` suites/helpers to `tests/`. Preserve useful
-   coverage; remove obsolete test-only refresh label
-   and unused `apply_tool` wrapper, exercising `apply_tool_with_intensity`.
+   coverage; remove the obsolete test-only refresh label. The state migration
+   already removed the unused `apply_tool` wrapper and uses explicit intensity.
    Split action/capture responsibilities into named modules as needed; preserve
    the empty-exception source-size gate in `tests/code_standards.rs`.
 2. **Accepted 2026-10-02:** semantic JSON validation after toolkit parsing and
@@ -105,6 +105,26 @@ No UI/runtime interaction or human-playtest evidence is claimed. The user's
 1920x1080 fullscreen target is recorded for later UI work. Remaining test
 migrations and all broader acceptance gates stay open. The configured Luna
 worker requested `gpt-6-luna`/`xhigh`; runtime metadata was not exposed.
+
+### State library and test migration — 2026-10-02
+
+Accepted [the state-test work order](work_orders/PLAN6_STATE_TEST_MIGRATION.md)
+from `4a158c4`. The binary and six integration suites share the library state
+module. All 27 original tests and their fixture are preserved, with only six
+calls adapted to explicit Standard intensity. The unused forwarding method and
+source test wiring are removed; the production planet constructor is now an
+intentional public API. Gameplay, RNG and save behavior are unchanged.
+
+Independent diff/body comparison and size checks passed. Formatting, Clippy
+across all targets and the full 52-test suite passed (16 binary, 36 integration).
+The largest Rust file remains 710 lines. The no-argument publisher built and
+packaged Windows/WebGL releases and deployed to the same local preview. No
+fresh UI/runtime or human-playtest evidence is claimed. Five source suites
+remain; broader milestone gates stay open.
+
+The user's approved disclosure policy was recorded in Plans 3/5 during this
+slice and remains future implementation work. Worker settings requested
+`gpt-6-luna`/`xhigh`; runtime metadata was not exposed.
 
 ## Acceptance and verification
 

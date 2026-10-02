@@ -5,11 +5,10 @@ use macroquad_toolkit::capture;
 
 mod artwork;
 mod game;
-mod state;
 mod ui;
 
 use game::Game;
-use planet_trader::data;
+use planet_trader::{data, state};
 
 fn window_conf() -> Conf {
     capture::capture_window_conf(
