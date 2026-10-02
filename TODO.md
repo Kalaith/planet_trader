@@ -57,8 +57,8 @@ all other outstanding work is retained in the final section.
   utility/status header and another boxed mode bar above three gameplay columns.
   Current world, capital, reputation, and rank repeat within the active pages.
   The header consumes attention even when those facts do not affect the decision.
-  **Change:** Record the seven-part UI_STYLE §1 brief per mode in README or the
-  design document, using the selected 1920x1080 fullscreen canvas. Make the header
+  **Change:** Implement the [accepted seven-part screen briefs](docs/PHASE_1_DESIGN.md#screen-decision-briefs--2026-10-02)
+  for the selected 1920x1080 fullscreen canvas. Make the header
   compact and quiet; move manual save management to a distinct Company utility
   area, keeping visible Settings/Home access separate from gameplay decisions.
   Remove duplicate COMPANY COMMAND labels and phase-irrelevant rank/current-world

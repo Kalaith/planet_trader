@@ -24,7 +24,7 @@ coverage. Other plans adopt these shared layout decisions.
 
 ## Ordered tasks
 
-1. Record UI_STYLE's seven-part brief for each mode in
+1. **Accepted 2026-10-02:** record UI_STYLE's seven-part brief for each mode in
    [Phase 1 Direction](PHASE_1_DESIGN.md): current decision, dominant focus,
    primary action/cost, supporting/deferred facts, layout/camera, input/feedback.
    Acquire emphasizes the selected opportunity; Workshop the intervention;
@@ -46,6 +46,12 @@ coverage. Other plans adopt these shared layout decisions.
    affected labels into JSON, and keep hit testing in the drawing coordinates.
 
 ## Acceptance and verification
+
+Task 1's [screen-brief slice](work_orders/PLAN2_SCREEN_BRIEFS.md) is accepted
+from `2edb861`: all five seven-part briefs and their README link were reviewed,
+historical design text was preserved, and row/link/diff checks passed. This
+establishes the design contract; screen implementation and the gates below
+remain open. No game checks or publisher were run for the documentation change.
 
 - [ ] **Visual:** each mode has one clear decision and at most 2-3 strongly
   emphasized regions; relevant costs sit by actions, and quiet utilities remain

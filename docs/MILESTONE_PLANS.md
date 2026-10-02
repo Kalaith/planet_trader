@@ -47,6 +47,11 @@ external publishing requires approval. Pause for necessary user design decisions
 authorization, an unresolved blocker or completion of available work. Human
 playtesting remains open until actual people complete the protocol.
 
+Verification delegation: the user subsequently requested that the configured
+Luna xhigh worker perform most testing, Clippy and observed-behavior checks.
+Assign those checks and durable evidence to the single worker in each work
+order. Astra retains independent diff/evidence review, acceptance and commits.
+
 Display decision: the user selected **1920x1080, fullscreen only** for this
 stage. Both normal and minimum supported canvases use that size. Future UI
 acceptance uses Standard/Large text and visible touch controls there; phone,
@@ -66,9 +71,9 @@ planetary understanding are requirements; exact control remains earned.
 Delivery numbers preserve the original sequence; dependencies determine the
 remaining work order:
 
-1. Plan 6's test migration, semantic validation and action/capture extraction
-   are accepted. Record Plan 2's screen briefs for the settled viewport before
-   extending the following UI slices.
+1. Plan 6's test migration, semantic validation and action/capture extraction,
+   and Plan 2's screen briefs for the settled viewport are accepted. Use those
+   foundations for the following UI slices.
 2. Complete Plan 3's forecast contract (UI-02), then Plan 2's shared fullscreen
    layout (UI-04). Finish Plan 3's acquisition, portfolio, and salvage slices.
 3. Finish Plan 4's market and deal comparison, then Plan 5's research/company
