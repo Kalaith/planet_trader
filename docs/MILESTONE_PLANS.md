@@ -10,11 +10,12 @@ These plans use the six numbered delivery steps and exact names in
 all six as shipped. Preserve that achievement: the plans below finish the
 outstanding audit work and establish fresh demo evidence, not rebuild Phase 1
 or declare its historical verification invalid. No new milestone numbering is
-introduced. Milestone completion criteria remain open. The first data-test
-slice was accepted on 2026-10-02; see [Plan 6](MILESTONE_6_FINISH.md#accepted-slices).
+introduced. Milestone completion criteria remain open. The data-test migration
+and semantic-validation slices were accepted on 2026-10-02; see
+[Plan 6](MILESTONE_6_FINISH.md#accepted-slices).
 
 [TODO](../TODO.md) remains the outstanding-work checklist, including UI-01
-through UI-11 and seven retained code-standards tasks. Its source audit is more
+through UI-11 and the remaining code-standards tasks. Its source audit is more
 recent than [Phase 1 proof](PHASE_1_COMPARISON.md) and the
 [knowledge/precision rebuild](KNOWLEDGE_AND_PRECISION_REBUILD.md). Existing
 screenshots and walkthrough claims are historical evidence, not proof of this
@@ -34,6 +35,26 @@ or `.agents/skills` directory at this baseline.
 
 ## Bounded demo and execution order
 
+### Current execution authorization — 2026-10-02
+
+The user authorized continuing between accepted slices from `adf138e`, with
+one Luna xhigh implementation worker under Astra's independent review. Each
+slice needs a bounded work order, verification, plan/TODO updates and its own
+commit before the next starts. The user selected semantic JSON validation next;
+the accepted data library provides its test seam. Remaining source test migration
+still precedes expanded state/UI coverage. Local preview publishing is allowed;
+external publishing requires approval. Pause for necessary user design decisions,
+authorization, an unresolved blocker or completion of available work. Human
+playtesting remains open until actual people complete the protocol.
+
+Display decision: the user selected **1920x1080, fullscreen only** for this
+stage. Both normal and minimum supported canvases use that size. Future UI
+acceptance uses Standard/Large text and visible touch controls there; phone,
+tablet and smaller/windowed layouts are outside this stage. Historical captures
+at other sizes remain historical evidence, not current acceptance.
+
+### Planned scope and dependencies
+
 Finish the existing acquire -> rough intervention -> sale or salvage -> research
 -> changed next deal loop. Use existing worlds, six environmental axes, rotating
 buyers, tools, portfolio, and knowledge. Show an earned capability changing a
@@ -47,7 +68,7 @@ remaining work order:
 
 1. Complete Plan 6 task 1 (test migration), then task 2 before changing data.
    Record Plan 2's screen briefs and viewport decision.
-2. Complete Plan 3's forecast contract (UI-02), then Plan 2's shared responsive
+2. Complete Plan 3's forecast contract (UI-02), then Plan 2's shared fullscreen
    layout (UI-04). Finish Plan 3's acquisition, portfolio, and salvage slices.
 3. Finish Plan 4's market and deal comparison, then Plan 5's research/company
    slices together with Plan 6 task 4's persistence handling. Feed balance
@@ -100,9 +121,9 @@ Report workspace/tooling failures with the offending path; never fabricate a
 workspace or copy the project to obtain a pass.
 
 Each affected screen also needs real browser interaction and UI_STYLE review:
-1280x720, provisional 1024x768 minimum, Standard/Large text, relevant dense and
-failure states, touch-only controls, resize and embedded canvas. Set the narrow
-viewport policy before claiming mobile support. Use the existing shared capture
+1920x1080 fullscreen, Standard/Large text, relevant dense and failure states,
+touch-only controls, and fullscreen entry/re-entry from the browser host page.
+Use the existing shared capture
 wrapper through `scripts/capture_ui.ps1`, its hidden-window default, and stable
 filenames directly in `docs/verification/`; wait and verify its game process
 exits. The local wrapper does not expose size/text options: use supported shared
@@ -116,9 +137,8 @@ and limitations. Leave gates open when evidence is missing.
 
 ## Decisions to settle at the point of need
 
-- **Plan 2:** confirm the minimum canvas and narrow/mobile policy. Proposed
-  baseline is 1280x720 normal and 1024x768 minimum; inspect 390x844 before choosing
-  supported reflow or a clearly explained orientation/size requirement.
+- **Plan 2 (settled 2026-10-02):** 1920x1080 fullscreen only for this stage.
+  Implement and verify that target; no smaller viewport or phone layout.
 - **Plans 3/5:** approve a small disclosure table for existing planetary facts
   and research rewards. Default: coarse early understanding, earned precision,
   and honest descriptions of existing data; do not add simulated chemistry to

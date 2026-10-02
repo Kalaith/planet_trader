@@ -52,8 +52,8 @@ final onboarding proof follows those dependencies.
 - [ ] **Real browser:** close the purchase view, leave the relevant mode,
   reload midway, revisit Home, Continue, and use Settings. No dead-end step,
   obscured target, lost step, accidental reset, or keyboard dependency remains.
-- [ ] **Visual:** inspect each coach and Home/Settings at the shared normal and
-  minimum sizes, Large text, and chosen narrow policy. Replace relevant existing
+- [ ] **Visual:** inspect each coach and Home/Settings at 1920x1080 fullscreen
+  with Standard/Large text. Replace relevant existing
   `ui_home.png`, `ui_tutorial*.png`, and `ui_settings.png` captures directly.
 - [ ] Complete the shared automated/publish gates and record actual results.
 

@@ -4,6 +4,25 @@ use macroquad_toolkit::data_loader::load_embedded_json_labeled;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
+mod validation;
+
+/// Stable keys used to store species knowledge.
+pub const KNOWLEDGE_FIELDS: [(&str, &str); 6] = [
+    ("frontier", "Frontier Science"),
+    ("hydrology", "Hydrology"),
+    ("volcanology", "Volcanology"),
+    ("atmospherics", "Atmospherics"),
+    ("harsh-world", "Harsh Worlds"),
+    ("ecology", "Ecology"),
+];
+
+/// Existing research names that unlock progressively more precise forecasts.
+pub const ANALYSIS_RESEARCH_NAMES: [&str; 3] = [
+    "Atmospheric Chemistry",
+    "Planetary Systems Modeling",
+    "Precision Climate Grid",
+];
+
 const GAME_CONFIG_JSON: &str =
     macroquad_toolkit::include_json_str!("../assets/data/game_config.json");
 const PLANET_TYPES_JSON: &str =
@@ -160,7 +179,7 @@ impl GameData {
             }
         }
 
-        Ok(Self {
+        let data = Self {
             config,
             planet_types,
             terraforming_tools,
@@ -171,7 +190,13 @@ impl GameData {
             )?,
             planet_names: load_embedded_json_labeled("planet_names", PLANET_NAMES_JSON)?,
             research: load_embedded_json_labeled("tool_research", RESEARCH_JSON)?,
-        })
+        };
+        data.validate()?;
+        Ok(data)
+    }
+
+    pub fn validate(&self) -> Result<(), String> {
+        validation::validate(self)
     }
 }
 
@@ -184,7 +209,7 @@ fn default_expertise() -> String {
 }
 
 fn default_branch() -> String {
-    "Frontier Engineering".to_owned()
+    "frontier".to_owned()
 }
 
 fn default_bio_range() -> [f32; 2] {

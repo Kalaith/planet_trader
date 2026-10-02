@@ -5,6 +5,11 @@ Execution order, dependencies, and release acceptance are in the
 delivery names and the outstanding task IDs below are preserved; no completion
 status changed during planning.
 
+Display decision (2026-10-02): this stage targets **1920x1080 fullscreen only**.
+Normal and minimum acceptance sizes are both 1920x1080; retain Standard/Large
+text and visible touch controls. The audit observations below retain their
+historical dimensions, while future checks use this selected target.
+
 ## UI_STYLE review — 2026-09-20
 
 ### Evidence, scope, and implementation order
@@ -36,9 +41,9 @@ letterbox camera, and planets have explicit radii in screen composition.
 No camera picking defect was demonstrated.
 
 Implement in the order below: composition contract and shared hierarchy,
-Workshop decision safety, responsive/touch access, then the remaining phase
+Workshop decision safety, fullscreen/touch access, then the remaining phase
 refinements. UI-03 through UI-10 depend on UI-01/UI-02's layout decisions;
-apply UI-04's responsive metrics throughout them. Finish each useful slice
+apply UI-04's fullscreen metrics throughout them. Finish each useful slice
 with its own validation and commit. Existing touch/LOAD tasks are merged
 below, not duplicated. The previous TODO had no checked completion entries;
 all other outstanding work is retained in the final section.
@@ -53,7 +58,7 @@ all other outstanding work is retained in the final section.
   Current world, capital, reputation, and rank repeat within the active pages.
   The header consumes attention even when those facts do not affect the decision.
   **Change:** Record the seven-part UI_STYLE §1 brief per mode in README or the
-  design document, including normal and minimum canvas sizes. Make the header
+  design document, using the selected 1920x1080 fullscreen canvas. Make the header
   compact and quiet; move manual save management to a distinct Company utility
   area, keeping visible Settings/Home access separate from gameplay decisions.
   Remove duplicate COMPANY COMMAND labels and phase-irrelevant rank/current-world
@@ -63,8 +68,8 @@ all other outstanding work is retained in the final section.
   **Acceptance:** Within a glance, each mode has one obvious decision focus and
   at most 2–3 strongly emphasized regions. Save/settings never outrank Scan,
   Apply, Acquire, or Close Deal; costs and navigation remain discoverable.
-  **Verify:** Compare all five modes at 1280x720 and provisional 1024x768 canvas
-  sizes, including an owned world and an empty portfolio. Tap through modes,
+  **Verify:** Compare all five modes at 1920x1080 fullscreen,
+  including an owned world and an empty portfolio. Tap through modes,
   Settings, Home, and the relocated save controls without a keyboard.
 
 - [ ] **UI-02 — Make Workshop one coherent intervention decision with a complete preview.**
@@ -93,7 +98,7 @@ all other outstanding work is retained in the final section.
   before applying a tool, understands why an action is blocked, and can see
   the planet, changed values, and primary action together. No full forecast is
   repeated in two regions; the empty state has one useful next action.
-  **Verify:** At both sizes, select Heat Generator and a multi-effect advanced
+  **Verify:** At 1920x1080 fullscreen, select Heat Generator and a multi-effect advanced
   tool, switch each unlocked intensity, test insufficient funds and environmental
   limits, then apply using touch. Compare actual resulting values with the
   preview; preserve uncertainty rather than promising an exact early outcome.
@@ -114,11 +119,11 @@ all other outstanding work is retained in the final section.
   **Acceptance:** Players can find recovery without guessing, know the loss
   before commitment, and cannot confuse navigation with an irreversible sale.
   Cancel preserves the world and credits; confirmation updates the ledger.
-  **Verify:** Touch open/cancel/confirm at both sizes with zero spare credits,
+  **Verify:** Touch open/cancel/confirm at 1920x1080 fullscreen with zero spare credits,
   no eligible buyer, and multiple owned worlds; verify the intended world is
   removed exactly once and the next selection/recovery path remains available.
 
-- [ ] **UI-04 — Replace uniform shrink-to-fit with readable responsive layouts.**
+- [ ] **UI-04 — Compose a readable 1920x1080 fullscreen layout.**
   **Screens/files:** All modes, purchase/settings/reset overlays;
   `src/game.rs::draw`, `src/ui.rs` logical dimensions, screen renderers,
   `src/ui/settings.rs`, toolkit `src/ui/layout.rs::VirtualUi` integration.
@@ -128,24 +133,23 @@ all other outstanding work is retained in the final section.
   content is 1024x576, so an 8-unit label becomes 6.4 pixels and a 22-unit
   target 17.6 pixels at DPR 1. This is a code-derived calculation, not a live
   small-screen observation. README does not declare a supported minimum.
-  **Change:** Establish a readable type scale and minimum effective touch
+  **Change:** Implement the selected 1920x1080 fullscreen-only target with visible
+  browser fullscreen entry/re-entry. Establish a readable type scale and minimum effective touch
   target of 44x44 CSS pixels for this game's controls. Reflow/collapse secondary
   inspectors or present them as separate views before shrinking the core
-  decision. Support the documented normal/minimum sizes and choose an explicit
-  narrow/mobile policy. Keep layout/hit testing in common logical coordinates
-  through toolkit helpers; assess missing shared responsive capabilities there
+  decision. Keep layout/hit testing in common logical coordinates
+  through toolkit helpers; assess missing shared fullscreen capabilities there
   before writing local equivalents. Size text areas for Large text (1.15), long
   names, high balances, warnings, and expanded descriptions. Replace terse DN
   with a discoverable label when resizing its control.
-  **Acceptance:** At supported sizes, costs and requirement ranges are readable,
+  **Acceptance:** At 1920x1080 fullscreen, costs and requirement ranges are readable,
   primary actions and dismissals are reachable, and no text/control overlap
   appears at any text setting. Touch targets meet the chosen effective size
   after scaling; large empty letterbox space is not treated as usable content.
-  **Verify:** Native and actual embedded browser canvases at 1280x720 and
-  1024x768, plus a proposed 390x844 narrow viewport to establish its support
-  policy; test DPR/display scaling, resize, fullscreen, Standard/Large text,
+  **Verify:** Native and actual browser canvases at 1920x1080 fullscreen;
+  test DPR/display scaling, fullscreen entry/re-entry, Standard/Large text,
   long labels and large values. Tap screen edges, modal close, tabs, and row
-  selections after resize; do not claim phone support from a desktop screenshot.
+  selections after fullscreen entry/re-entry.
 
 - [ ] **UI-05 — Contain the tool list and make every owned world reachable by touch.**
   **Screens/files:** Dense Workshop and portfolio;
@@ -165,7 +169,7 @@ all other outstanding work is retained in the final section.
   **Acceptance:** A touch player can select the fourth and later worlds and
   every unlocked tool. Scrolling never selects a hidden row or overlaps headers,
   intensity controls, or the primary action.
-  **Verify:** Both sizes with at least five worlds and all 16 tools; expand
+  **Verify:** 1920x1080 fullscreen with at least five worlds and all 16 tools; expand
   first/middle/last rows, page both directions, switch modes, sell/salvage a
   world and return. Use only visible controls first, then check wheel parity.
 
@@ -188,7 +192,7 @@ all other outstanding work is retained in the final section.
   **Acceptance:** Players distinguish price, remaining engineering cash, and
   hypothetical return from an executable sale; selected world and primary action
   dominate without a box around every fact. Earned analysis never says locked.
-  **Verify:** At both sizes, touch through all five offers and close/reopen;
+  **Verify:** At 1920x1080 fullscreen, touch through all five offers and close/reopen;
   compare affordable/unaffordable, 2/6 and 4/6 routes, beginner and researched
   states. Confirm essential uncertainty and reserve warnings remain visible.
 
@@ -214,7 +218,7 @@ all other outstanding work is retained in the final section.
   selling, and understand why a quote disappeared without reading a fleeting
   toast. Current state remains visible; event prose fades. Requirement failures
   use text/symbols as well as color; no ineligible buyer looks sale-ready.
-  **Verify:** Both sizes with no selection, 3/6 vs 4/6 eligibility, negative
+  **Verify:** 1920x1080 fullscreen with no selection, 3/6 vs 4/6 eligibility, negative
   margin, and highest-payout-but-ineligible buyer. Exercise touch selection and
   hold/return, then wait through a real refresh during inspection and confirm
   no stale offer can be accepted. Preserve tutorial's existing refresh pause.
@@ -238,7 +242,7 @@ all other outstanding work is retained in the final section.
   **Acceptance:** Touch-only learners always know the next visible control;
   they can leave and resume orientation, and experienced players can dismiss it.
   No help message masks information needed to perform its instruction.
-  **Verify:** Both sizes and Large text; complete New Company → scan → inspect
+  **Verify:** 1920x1080 fullscreen and both text settings; complete New Company → scan → inspect
   → acquire → select → buyer → apply → sale or salvage → research. Navigate
   away mid-step, close the purchase view, save/load, dismiss and resume help.
 
@@ -265,7 +269,7 @@ all other outstanding work is retained in the final section.
   keyboard and understand transactions after toasts disappear. Save existence
   is never presented as proof the current state was saved. Gameplay accounting
   and save/navigation controls have distinct visual groups.
-  **Verify:** At both sizes, touch Save → change state → Load, absent/corrupt
+  **Verify:** At 1920x1080 fullscreen, touch Save → change state → Load, absent/corrupt
   save and failed-write paths, cancel/confirm reset, and page beyond eight ledger
   entries. Check first-company vs discovered-knowledge views and a sale/salvage
   after its notification expires. Use a disposable save for destructive checks.
@@ -289,14 +293,14 @@ all other outstanding work is retained in the final section.
   **Acceptance:** Players know what to work toward and why research is blocked
   without opening unrelated screens. Early play does not present a wall of
   unknown systems; earned branches remain easy to find and inspect by touch.
-  **Verify:** Both sizes and Large text with only frontier known, all branches
+  **Verify:** 1920x1080 fullscreen and both text settings with only frontier known, all branches
   discovered, completed nodes, each currency shortage, unmet prerequisites and
   long reveal text. Tap discovery disclosure, branch selection, research and
   return; verify the newly unlocked tool/intensity is discoverable in Workshop.
 
 ### Further inspection required — not established defects
 
-- [ ] **UI-11 — Verify live feedback, modal input isolation, and the complete responsive journey.**
+- [ ] **UI-11 — Verify live feedback, modal input isolation, and the complete fullscreen journey.**
   **Screens/files:** Published browser/native build; `src/game.rs::draw/update`,
   `src/ui.rs::draw_game_ui`, capture setup in `src/game/capture_scene.rs` and
   `Game::begin_capture_scene`, relevant screen renderers.
@@ -311,8 +315,7 @@ all other outstanding work is retained in the final section.
   placement during purchase/tool/research/sale/save failures and market rotation,
   and check that background actions cannot fire through overlays. If reproduced,
   fix placement with viewport-aware toolkit layout and isolate modal input.
-  Capture actual supported states at 1280x720 and the agreed minimum (provisionally
-  1024x768), plus the narrow viewport policy from UI-04, Standard/Large text,
+  Capture actual supported states at 1920x1080 fullscreen with Standard/Large text,
   empty/dense portfolios, five offers, advanced tools, blocked research and
   recovery. Use deterministic harness scenes where useful, but verify interactions
   in the browser. Store captures directly in `docs/verification/`, replacing the
@@ -332,7 +335,6 @@ regressions and the 800-line source gate. Pure layout changes primarily need
 visual/interaction checks rather than tests mirroring drawing code.
 
 - [ ] Extend the library API beyond data and migrate the six remaining `src/**/tests.rs` suites and test-only helpers into `tests/`. Remove their source-level test wiring and the unused production wrapper `GameSession::apply_tool` with its `allow(dead_code)`; update tests to exercise `apply_tool_with_intensity`. Remove the obsolete test-only `market_refresh_label` and its test. Organize retained coverage by feature, targeting five cases per feature without losing useful regressions (§1.4, §11).
-- [ ] Add semantic validation to `src/data.rs::GameData::load` after toolkit parsing: reject duplicate/empty identifiers, unresolved tool/research/knowledge references, prerequisite cycles, invalid costs and environmental ranges, unknown effect keys, and unusable content lists. Return source/entity-labeled errors and add focused invalid-data coverage after the test migration (§5.3, §6).
 - [ ] Move hardcoded economy and progression configuration from `src/state.rs` and `src/state/{progression,terraforming}.rs` into typed JSON under `assets/`: generation ranges, sale/salvage/research rewards, rank thresholds, contract counts, intensity multipliers, and forecast uncertainty. Replace research-name-based capability checks with validated data references (§5.3).
 - [ ] Move player-facing labels, tutorial prompts, notifications, error templates, rank/knowledge names, and discovery hints from `src/ui/**`, `src/game.rs`, and `src/state/**` into JSON loaded through the toolkit. Keep visible control labels and tutorial references consistent (§5.3, §7.5).
 - [ ] Extract cohesive helpers from functions exceeding 100 lines, including `Game::begin_capture_scene`, `Game::apply_action`, purchase-modal rendering, workshop tool/inspector rendering, market buyer/deal rendering, and research lab/node-card rendering. Move capture setup and action handling into named modules where appropriate; retain the empty-exception 800-line source gate (§2.2, §4.1).

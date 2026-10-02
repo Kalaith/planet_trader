@@ -64,7 +64,7 @@ payoff for replay sessions.
 - [ ] Record cash, investment, matches, chosen intervention, rejected alternative,
   and player reasoning. Use Plan 6's repeat-session protocol to judge interest;
   automated profitability is not proof of fun.
-- [ ] Complete shared sizes/text review, checks/publish, and Market captures.
+- [ ] Complete 1920x1080 fullscreen Standard/Large-text review, checks/publish, and Market captures.
 
 ## Risks and decisions
 

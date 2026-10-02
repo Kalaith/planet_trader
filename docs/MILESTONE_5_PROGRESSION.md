@@ -63,7 +63,7 @@ handling and test migration. Save UI and persistence state must ship together.
 - [ ] **Human playtest:** an earned capability changes the choice or cost/risk
   of a later deal. A player can explain what they learned and why they chose
   this research over another intervention; unlocking everything is not the goal.
-- [ ] Complete shared sizes/Large-text review, checks/publish, and Company and
+- [ ] Complete 1920x1080 fullscreen Standard/Large-text review, checks/publish, and Company and
   Research captures; Plan 6 separately proves storage and migration reliability.
 
 ## Risks and decisions

@@ -60,6 +60,14 @@ current task, while unknown science appears only as a concise discovery hint.
 
 ## Completion plans
 
+### Display target for the current stage
+
+The UI completion work targets **1920x1080 in fullscreen only**, as selected
+on 2026-10-02. Normal and minimum supported canvas sizes are both 1920x1080.
+Standard and Large text, visible touch controls and fullscreen entry/re-entry
+must be verified at that size. This is the development target; the remaining
+UI work and fresh verification are tracked below.
+
 See the [milestone completion plans](docs/MILESTONE_PLANS.md) for the remaining
 demo work under the six established Phase 1 delivery steps. The
 [implementation checklist](TODO.md) retains the outstanding UI and code-standards

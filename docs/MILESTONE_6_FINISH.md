@@ -10,8 +10,9 @@ A bounded demo survives return sessions and bad storage, remains usable by touch
 and has evidence that players want another different deal. Toolkit persistence,
 save migration, captures, CI, publishing wrappers, and a root thumbnail already
 exist. [state.rs](../src/state.rs) has round-trip/migration rules; six test
-suites still live under `src/`. `GameData::load` parses JSON without semantic
-validation. Startup ignores load errors; permissive legacy fallback and
+suites still live under `src/`. `GameData::load` now validates embedded data
+after toolkit parsing and legacy fallbacks. Startup ignores save-load errors;
+permissive legacy fallback and
 slot-existence-based Continue need malformed-save investigation. `itch.json`
 still points to `owner/game-slug`. The planning pass exercised none of these;
 subsequent verification is recorded under accepted slices below.
@@ -31,12 +32,10 @@ service, future expansion, or broad dependency upgrade.
    and unused `apply_tool` wrapper, exercising `apply_tool_with_intensity`.
    Split action/capture responsibilities into named modules as needed; preserve
    the empty-exception source-size gate in `tests/code_standards.rs`.
-2. Add project semantic validation after toolkit parsing in `src/data.rs`:
-   usable lists, normalized unique/nonempty IDs, known references/effect axes,
-   research cycles, valid costs, finite ordered environmental ranges, and
-   capability/knowledge references. Preserve intentional legacy ID fallback
-   before validating uniqueness. Return source/entity-labeled errors and cover
-   representative invalid tables; do not replace the toolkit loader.
+2. **Accepted 2026-10-02:** semantic JSON validation after toolkit parsing and
+   legacy fallbacks, with five integration cases and repaired research aliases.
+   Keep this gate current when later slices move capabilities and rules into
+   typed data; see the accepted evidence below.
 3. Complete the retained standards audit across touched systems: typed economy
    and text data, shared rule results, functions within the 100-line limit,
    module-purpose comments, and `src/artwork.rs` parameter shadowing. Keep every
@@ -50,7 +49,7 @@ service, future expansion, or broad dependency upgrade.
    tutorial, buyers, ledger, and next IDs across reload. Retain supported legacy
    migrations; make unsupported/future-version behavior explicit.
 5. **UI-11:** exercise notifications, overlay input isolation, orientation,
-   rotation, resize, and the complete responsive journey. Inspect the fixed
+   rotation, fullscreen entry/re-entry, and the complete 1920x1080 journey. Inspect the fixed
    notification offset and capture text-scale override; fix demonstrated issues,
    not speculative ones. Record fresh evidence with established capture tooling.
 6. Run the human replay protocol below; feed failures to Plans 3-5 and rerun the
@@ -85,6 +84,28 @@ collected for this source-only slice. The Luna role requested `gpt-6-luna` at
 Task 1 remains open for the other six suites; the broader gates below remain
 open. No subsequent slice was started.
 
+### Semantic data validation — 2026-10-02
+
+Accepted [the semantic-validation work order](work_orders/PLAN6_SEMANTIC_DATA_VALIDATION.md)
+from `adf138e`. The loader now rejects unusable catalogues, invalid identities,
+costs, ranges, colors and effects, unknown knowledge/research references, cycles
+and unreachable tool unlocks. Shared knowledge/analysis names preserve runtime
+rules, and the default research branch is the existing `frontier` key. Ten stale
+tool aliases now resolve to their already-effective same-name research nodes.
+Independent comparison preserved all 208 current tool/research relationships.
+
+The original 47 tests remain, with five new validation cases (52 total). Formatting,
+Clippy, focused tests, full tests and the unchanged source-size gate passed;
+the lead independently observed all 52 passing. The largest Rust file is 710
+lines, and reviewed functions stay within 100 lines. The no-argument publisher
+packaged Windows/WebGL releases and deployed to the local preview at
+`\\wsl.localhost\Ubuntu\home\kalai\dev\games\planet_trader`.
+
+No UI/runtime interaction or human-playtest evidence is claimed. The user's
+1920x1080 fullscreen target is recorded for later UI work. Remaining test
+migrations and all broader acceptance gates stay open. The configured Luna
+worker requested `gpt-6-luna`/`xhigh`; runtime metadata was not exposed.
+
 ## Acceptance and verification
 
 - [ ] **Automated:** migrated rule suites, invalid-data coverage, source-size,
@@ -97,8 +118,8 @@ open. No subsequent slice was started.
   corrupt, and unavailable storage plus failed write and retry. Confirm reset
   cancellation and deliberate restart; do not overwrite a real player's save.
   Unit serialization tests do not prove browser storage behavior.
-- [ ] **UI proof:** all five modes, Home, Settings and recovery at normal/minimum
-  canvases, Standard/Large text, dense/blocked states, and agreed narrow policy.
+- [ ] **UI proof:** all five modes, Home, Settings and recovery at 1920x1080
+  fullscreen, Standard/Large text and dense/blocked states.
   Touch works without keyboard/hover; overlays cannot trigger background actions.
   Capture directly in `docs/verification/` and record tested device/browser limits.
 - [ ] **Human replay:** at least two people unfamiliar with the game each play

@@ -20,7 +20,7 @@ and acquisition always says composition analysis is locked.
 Keep coarse starting tools, earned intensity/precision, existing six axes, and
 contextual inspection. Do not add simulation variables, stochastic failures,
 survey timers, or an upgrade checklist. Plan 2 provides screen briefs/metrics;
-this plan provides the forecast content contract before responsive sizing.
+this plan provides the forecast content contract before fullscreen composition.
 Plan 6's test/data foundations precede new coverage/config changes. Coordinate
 eligibility with Plan 4 and disclosure capabilities with Plan 5.
 
@@ -36,7 +36,7 @@ eligibility with Plan 4 and disclosure capabilities with Plan 5.
 2. Put that one preview beside Apply and the affected current/target values.
    Explain insufficient funds. Remove duplicate tool forecasts and irrelevant
    controls in the empty state; lead with Scan. Keep the world dominant and
-   secondary detail on selection. Apply Plan 2's responsive metrics.
+   secondary detail on selection. Apply Plan 2's 1920x1080 fullscreen metrics.
 3. **UI-03:** add a visible recovery disclosure, separate from navigation, using
    the state salvage calculation. Show investment, recovered credits, and loss;
    confirm/cancel against the intended planet ID before mutation/autosave.
@@ -59,7 +59,7 @@ eligibility with Plan 4 and disclosure capabilities with Plan 5.
 - [ ] **Real browser:** compare Heat Generator and a multi-effect advanced tool
   at each unlocked intensity; observe before/after values and funds, including
   boundary clamps and insufficient credits. Early control remains coarse.
-- [ ] **Touch/visual:** at shared sizes/text settings, access five worlds and all
+- [ ] **Touch/visual:** at 1920x1080 fullscreen and both text settings, access five worlds and all
   16 tools, first/middle/last rows, then sell/salvage and revisit. Hidden rows never
   receive input. Compare all five offers in beginner and researched states.
 - [ ] **Recovery:** with no spare credits or eligible buyer, inspect/cancel/confirm

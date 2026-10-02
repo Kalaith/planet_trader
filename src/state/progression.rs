@@ -1,13 +1,8 @@
-use super::*;
+//! Research progression rules and shared knowledge field identifiers.
 
-pub const KNOWLEDGE_FIELDS: [(&str, &str); 6] = [
-    ("frontier", "Frontier Science"),
-    ("hydrology", "Hydrology"),
-    ("volcanology", "Volcanology"),
-    ("atmospherics", "Atmospherics"),
-    ("harsh-world", "Harsh Worlds"),
-    ("ecology", "Ecology"),
-];
+use super::*;
+use crate::data::ANALYSIS_RESEARCH_NAMES;
+pub use crate::data::KNOWLEDGE_FIELDS;
 
 impl GameSession {
     pub fn research_is_complete(&self, name: &str) -> bool {
@@ -96,15 +91,18 @@ pub fn knowledge_award_for_matches(matches: u32) -> u32 {
 pub fn analysis_level(completed: &[String]) -> u32 {
     if completed
         .iter()
-        .any(|name| name == "Precision Climate Grid")
+        .any(|name| name == ANALYSIS_RESEARCH_NAMES[2])
     {
         3
     } else if completed
         .iter()
-        .any(|name| name == "Planetary Systems Modeling")
+        .any(|name| name == ANALYSIS_RESEARCH_NAMES[1])
     {
         2
-    } else if completed.iter().any(|name| name == "Atmospheric Chemistry") {
+    } else if completed
+        .iter()
+        .any(|name| name == ANALYSIS_RESEARCH_NAMES[0])
+    {
         1
     } else {
         0

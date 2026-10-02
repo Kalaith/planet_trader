@@ -57,7 +57,7 @@
     "cost": 200,
     "tier": 2,
     "unlocked": false,
-    "upgradeRequired": "Cryo Engineering",
+    "upgradeRequired": "Ice Comet Bombardment",
     "description": "Directs ice comets to increase planetary water content. Reduces temperature but adds vapor to the atmosphere."
   },
   {
@@ -68,7 +68,7 @@
     "cost": 300,
     "tier": 2,
     "unlocked": false,
-    "upgradeRequired": "Graviton Research",
+    "upgradeRequired": "Gravity Intensifier",
     "description": "Increases planetary mass through controlled matter compression, which helps retain atmosphere."
   },
   {
@@ -79,7 +79,7 @@
     "cost": 280,
     "tier": 2,
     "unlocked": false,
-    "upgradeRequired": "Gravity Tech II",
+    "upgradeRequired": "Gravity Stabilizer",
     "description": "Lowers gravity via mass redistribution. Reduces atmospheric density due to escape velocity effects."
   },
   {
@@ -90,7 +90,7 @@
     "cost": 250,
     "tier": 2,
     "unlocked": false,
-    "upgradeRequired": "Magnetic Shielding",
+    "upgradeRequired": "Magnetic Field Generator",
     "description": "Creates protective magnetic field to deflect harmful radiation. Slightly increases atmospheric pressure."
   },
   {
@@ -101,7 +101,7 @@
     "cost": 180,
     "tier": 2,
     "unlocked": false,
-    "upgradeRequired": "Exotic Radiation Handling",
+    "upgradeRequired": "Radiation Enhancer",
     "description": "Emits high-energy particles to simulate stellar radiation environments. Used to please exotic buyers or photosynthetic species."
   },
   {
@@ -112,7 +112,7 @@
     "cost": 140,
     "tier": 2,
     "unlocked": false,
-    "upgradeRequired": "Weather Control",
+    "upgradeRequired": "Cloud Seeder",
     "description": "Injects condensation nuclei to form clouds. Adds water and reduces radiation via albedo effect."
   },
   {
@@ -123,7 +123,7 @@
     "cost": 170,
     "tier": 3,
     "unlocked": false,
-    "upgradeRequired": "Atmospheric Catalysis",
+    "upgradeRequired": "Cryo-Atmos Converter",
     "description": "Extracts atmospheric gases from frozen sources. Adds atmosphere while cooling the planet."
   },
   {
@@ -134,7 +134,7 @@
     "cost": 180,
     "tier": 3,
     "unlocked": false,
-    "upgradeRequired": "Adaptive Thermal Systems",
+    "upgradeRequired": "Thermal Balancer",
     "description": "Smart thermal management system that adjusts between heating and cooling based on surrounding conditions. Side-effect neutral."
   },
   {
@@ -145,7 +145,7 @@
     "cost": 400,
     "tier": 3,
     "unlocked": false,
-    "upgradeRequired": "Xeno Bioengineering",
+    "upgradeRequired": "Bio-Seeder Pods",
     "description": "Deploys genetically tailored microbial and plant life. Boosts atmosphere and begins biosphere development."
   },
   {
@@ -156,7 +156,7 @@
     "cost": 450,
     "tier": 3,
     "unlocked": false,
-    "upgradeRequired": "Bio-Luminescence Cultivation",
+    "upgradeRequired": "Radiant Bloom",
     "description": "Spreads radiant-tolerant flora that thrive under moderate radiation and help stabilize biospheres."
   },
   {

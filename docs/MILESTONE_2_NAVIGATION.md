@@ -10,8 +10,8 @@ reachable actions on supported canvases. Focused modes and toolkit `VirtualUi`
 already exist in [ui.rs](../src/ui.rs), [deck.rs](../src/ui/deck.rs), and
 [game.rs](../src/game.rs). Fixed 1280x720 rectangles, small labels, and duplicated
 header facts remain. Uniform scaling does not establish touch usability at
-1024x768. The README declares no supported minimum; current captures do not
-prove responsive input or Large text.
+1024x768. The user has since selected 1920x1080 fullscreen only for this stage;
+current captures do not prove that target's input or Large-text usability.
 
 ## Scope and dependencies
 
@@ -29,8 +29,8 @@ coverage. Other plans adopt these shared layout decisions.
    primary action/cost, supporting/deferred facts, layout/camera, input/feedback.
    Acquire emphasizes the selected opportunity; Workshop the intervention;
    Market the buyer comparison; Research the next capability; Company the record.
-2. Set normal/minimum canvas sizes and narrow policy in README. Start with
-   1280x720 and provisional 1024x768; inspect 390x844 before promising phone play.
+2. Implement the selected 1920x1080 fullscreen-only target documented in README.
+   Provide visible fullscreen entry/re-entry from the browser host page.
    Specify readable type and effective touch targets of at least 44x44 CSS pixels
    after scaling, including tabs, scrolling, and modal dismissals.
 3. Recompose `src/ui/deck.rs` and shared rectangles: quiet navigation/utilities,
@@ -50,11 +50,11 @@ coverage. Other plans adopt these shared layout decisions.
 - [ ] **Visual:** each mode has one clear decision and at most 2-3 strongly
   emphasized regions; relevant costs sit by actions, and quiet utilities remain
   discoverable. Removing duplicate panels enlarges useful content.
-- [ ] **Real browser/native:** normal/minimum canvases, embedded play, chosen
-  narrow policy, Standard/Large text, resize, fullscreen, and display scaling
+- [ ] **Real browser/native:** 1920x1080 fullscreen, Standard/Large text,
+  fullscreen entry/re-entry and display scaling
   preserve readable text, effective targets, and aligned input.
 - [ ] **Real browser:** tap tabs, edge controls, selected rows, scrolling, and
-  modal close after resize; no clipping, hidden primary action, or overlap.
+  modal close after fullscreen entry/re-entry; no clipping, hidden primary action, or overlap.
   Cover empty/owned/dense states, five offers, advanced tools, and blocked research.
 - [ ] **Automated:** test any extracted layout/input policy only where it has
   meaningful behavior; do not mirror draw coordinates. Run shared checks/publish
@@ -62,7 +62,6 @@ coverage. Other plans adopt these shared layout decisions.
 
 ## Risks and decisions
 
-**Decision needed before final layout:** minimum supported canvas and whether
-narrow portrait reflows or requires a larger/landscape canvas. Letterboxing alone
-is insufficient. Toolkit changes, if required, belong in its authorized project
+**Display decision settled 2026-10-02:** 1920x1080 fullscreen only. Smaller and
+windowed layouts are outside this stage. Toolkit changes, if required, belong in its authorized project
 scope; report dependency blockers rather than creating a local competing toolkit.
