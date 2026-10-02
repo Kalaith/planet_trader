@@ -3,12 +3,7 @@
 use macroquad::prelude::*;
 use macroquad_toolkit::capture;
 
-mod artwork;
-mod game;
-mod ui;
-
-use game::Game;
-use planet_trader::{data, state};
+use planet_trader::{game::Game, ui};
 
 fn window_conf() -> Conf {
     capture::capture_window_conf(

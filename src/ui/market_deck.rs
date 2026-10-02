@@ -1,22 +1,6 @@
+//! Market buyer comparisons and deal actions.
+
 use super::*;
-
-#[cfg(test)]
-#[path = "market/tests.rs"]
-mod tests;
-
-#[cfg(test)]
-fn market_refresh_label(game_started: bool, elapsed: f32, refresh_seconds: f32) -> String {
-    if !game_started {
-        "Market offline".to_owned()
-    } else if refresh_seconds <= 0.0 {
-        "No refresh".to_owned()
-    } else {
-        format!(
-            "Refresh in {:.0}s",
-            (refresh_seconds - elapsed).max(0.0).ceil()
-        )
-    }
-}
 
 const WORLD: Rect = Rect::new(36.0, 140.0, 330.0, 548.0);
 const BUYERS: Rect = Rect::new(390.0, 140.0, 450.0, 548.0);

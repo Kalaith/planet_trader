@@ -1,4 +1,6 @@
-use super::*;
+//! Stable artwork mapping regressions.
+
+use planet_trader::artwork::{alien_index, technology_index};
 
 #[test]
 fn authored_species_map_to_all_six_portraits() {

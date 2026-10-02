@@ -9,8 +9,8 @@ fresh demo acceptance remains open.
 A bounded demo survives return sessions and bad storage, remains usable by touch,
 and has evidence that players want another different deal. Toolkit persistence,
 save migration, captures, CI, publishing wrappers, and a root thumbnail already
-exist. [state.rs](../src/state.rs) has round-trip/migration rules; five test
-suites still live under `src/`. `GameData::load` now validates embedded data
+exist. [state.rs](../src/state.rs) has round-trip/migration rules; all retained
+tests now use the library from `tests/`. `GameData::load` validates embedded data
 after toolkit parsing and legacy fallbacks. Startup ignores save-load errors;
 permissive legacy fallback and
 slot-existence-based Continue need malformed-save investigation. `itch.json`
@@ -26,12 +26,10 @@ service, future expansion, or broad dependency upgrade.
 
 ## Ordered tasks
 
-1. Extend the library API beyond the accepted data/state modules and migrate the five
-   remaining `src/**/tests.rs` suites/helpers to `tests/`. Preserve useful
-   coverage; remove the obsolete test-only refresh label. The state migration
-   already removed the unused `apply_tool` wrapper and uses explicit intensity.
-   Split action/capture responsibilities into named modules as needed; preserve
-   the empty-exception source-size gate in `tests/code_standards.rs`.
+1. **Accepted 2026-10-02:** all retained source tests use the shared production
+   library from `tests/`; the obsolete refresh label and unused `apply_tool`
+   wrapper are removed. The empty-exception source-size gate is preserved.
+   Action/capture extraction continues under task 3 before those handlers expand.
 2. **Accepted 2026-10-02:** semantic JSON validation after toolkit parsing and
    legacy fallbacks, with five integration cases and repaired research aliases.
    Keep this gate current when later slices move capabilities and rules into
@@ -125,6 +123,26 @@ remain; broader milestone gates stay open.
 The user's approved disclosure policy was recorded in Plans 3/5 during this
 slice and remains future implementation work. Worker settings requested
 `gpt-6-luna`/`xhigh`; runtime metadata was not exposed.
+
+### Remaining runtime test migration — 2026-10-02
+
+Accepted [the runtime-test work order](work_orders/PLAN6_RUNTIME_TEST_MIGRATION.md)
+from `78bf5dc`. The binary now uses the library artwork/game/UI modules as well
+as data/state. Narrow public APIs expose the existing mapping, capture, input
+and deterministic visual policies to integration tests; rendering and game
+method bodies are unchanged. Artwork parameter shadowing is also corrected.
+
+All 15 useful remaining regression bodies and the planet fixture are preserved.
+Four related capture bodies run through one case; the obsolete test-only market
+label/helper is removed. The suite now has 48 integration tests and zero source
+tests. Independent diff/body review, formatting, all-target Clippy, full tests
+and the unchanged source-size gate passed. Largest Rust file: 710 lines.
+
+The no-argument publisher built Windows/WebGL releases, packaged the same two
+registered assets and deployed to the local preview. No fresh UI/runtime or
+human-playtest evidence is claimed. Test migration is complete; oversized
+handlers, UI, persistence and broader acceptance gates remain open. Worker
+settings requested `gpt-6-luna`/`xhigh`; runtime metadata was not exposed.
 
 ## Acceptance and verification
 

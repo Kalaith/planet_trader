@@ -1,4 +1,8 @@
-use super::*;
+//! Stable planet visual policy regressions and fixture.
+
+use planet_trader::data::PlanetType;
+use planet_trader::state::Planet;
+use planet_trader::ui::{biome_kind, planet_seed, BiomeKind, VisualRng};
 
 #[test]
 fn visual_rng_preserves_legacy_integer_and_float_streams() {
@@ -33,7 +37,7 @@ fn sample_planet(
 ) -> Planet {
     Planet {
         id: id.to_owned(),
-        planet_type: crate::data::PlanetType {
+        planet_type: PlanetType {
             name: "Test World".to_owned(),
             base_temp: temperature,
             base_atmo: atmosphere,

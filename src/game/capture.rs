@@ -1,7 +1,10 @@
+//! Deterministic planet data used by capture scenes.
+
 use crate::data::{GameData, PlanetType};
 use crate::state::Planet;
 
-pub(super) fn gallery_planets(data: &GameData) -> Vec<Planet> {
+/// Builds the six fixed planet profiles shown by the gallery capture scene.
+pub fn gallery_planets(data: &GameData) -> Vec<Planet> {
     let specs = [
         (
             "Cinder Bloom",

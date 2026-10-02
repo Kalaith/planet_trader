@@ -13,6 +13,7 @@ use macroquad_toolkit::prelude::*;
 use macroquad_toolkit::settings::GameSettings;
 use macroquad_toolkit::ui::draw_ui_text_ex;
 use macroquad_toolkit::ui::{button_rect_tone_at, RectExt, VirtualUi};
+pub use planet_graphics::{biome_kind, planet_seed, BiomeKind, VisualRng};
 use planet_graphics::{draw_planet_gallery, draw_planet_orb};
 
 mod acquisition;
@@ -185,7 +186,8 @@ fn add_wheel_scroll_action(mouse: Vec2, actions: &mut Vec<UiAction>) {
     }
 }
 
-fn wheel_scroll_delta(wheel_y: f32) -> Option<i32> {
+/// Converts wheel movement into the same signed step used by panel controls.
+pub fn wheel_scroll_delta(wheel_y: f32) -> Option<i32> {
     if wheel_y > 0.0 {
         Some(-1)
     } else if wheel_y < 0.0 {
@@ -275,6 +277,3 @@ fn hex_to_color(value: &str) -> Color {
     let blue = u8::from_str_radix(&expanded[4..6], 16).unwrap_or(140) as f32 / 255.0;
     Color::new(red, green, blue, 1.0)
 }
-
-#[cfg(test)]
-mod tests;

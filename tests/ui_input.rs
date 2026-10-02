@@ -1,4 +1,6 @@
-use super::*;
+//! UI input policy regressions.
+
+use planet_trader::ui::wheel_scroll_delta;
 
 #[test]
 fn wheel_scroll_direction_matches_panel_buttons() {

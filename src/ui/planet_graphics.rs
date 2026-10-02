@@ -1,7 +1,10 @@
+//! Stable visual classification, seeded variation, and planet rendering.
+
 use super::*;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum BiomeKind {
+/// Visual category selected from the planet's environmental profile.
+pub enum BiomeKind {
     Magma,
     Ocean,
     Barren,
@@ -47,29 +50,34 @@ struct Palette {
 }
 
 #[derive(Debug, Clone, Copy)]
-struct VisualRng {
+/// Reproduces the established deterministic stream used by planet artwork.
+pub struct VisualRng {
     // None preserves the legacy zero fixed point; the toolkit guards zero
     // for general-purpose randomness, but changing it would repaint a planet.
     stream: Option<macroquad_toolkit::rng::SeededRng>,
 }
 
 impl VisualRng {
-    fn new(seed: u64) -> Self {
+    /// Creates the visual stream while preserving the legacy zero-state behavior.
+    pub fn new(seed: u64) -> Self {
         let state = seed ^ 0xA5A5_5A5A_D3C1_9E37;
         Self {
             stream: (state != 0).then(|| macroquad_toolkit::rng::SeededRng::from_state(state)),
         }
     }
 
-    fn next_u64(&mut self) -> u64 {
+    /// Returns the next raw value from the established stream.
+    pub fn next_u64(&mut self) -> u64 {
         self.stream.as_mut().map_or(0, |stream| stream.next_u64())
     }
 
-    fn unit(&mut self) -> f32 {
+    /// Returns the next stream value normalized to the existing unit range.
+    pub fn unit(&mut self) -> f32 {
         (self.next_u64() as u32 as f32) / u32::MAX as f32
     }
 
-    fn between(&mut self, minimum: f32, maximum: f32) -> f32 {
+    /// Maps the next unit value into the supplied range.
+    pub fn between(&mut self, minimum: f32, maximum: f32) -> f32 {
         minimum + (maximum - minimum) * self.unit()
     }
 }
@@ -94,7 +102,8 @@ pub(super) fn draw_planet_orb(planet: &Planet, center: Vec2, radius: f32) {
     draw_atmosphere(planet, kind.accent(), center, radius);
 }
 
-fn biome_kind(planet: &Planet) -> BiomeKind {
+/// Classifies a planet using the thresholds that drive its rendered biome.
+pub fn biome_kind(planet: &Planet) -> BiomeKind {
     if planet.temperature >= 82.0 {
         BiomeKind::Magma
     } else if planet.temperature <= -20.0 && planet.water >= 0.28 {
@@ -535,7 +544,8 @@ fn surface_offset(rng: &mut VisualRng, maximum: f32) -> Vec2 {
     vec2(angle.cos() * distance, angle.sin() * distance)
 }
 
-fn planet_seed(planet: &Planet) -> u64 {
+/// Derives the deterministic visual seed from planet identity and environment.
+pub fn planet_seed(planet: &Planet) -> u64 {
     let mut seed = 0xCBF2_9CE4_8422_2325_u64;
     for byte in planet
         .id
@@ -670,6 +680,3 @@ fn draw_gallery_background() {
         Color::new(0.01, 0.04, 0.065, 0.62),
     );
 }
-
-#[cfg(test)]
-mod tests;

@@ -22,9 +22,11 @@ use macroquad_toolkit::ui::set_ui_text_scale;
 mod capture;
 #[path = "game/capture_scene.rs"]
 mod capture_scene;
-use capture_scene::CaptureSceneSeed;
+pub use capture::gallery_planets;
+pub use capture_scene::CaptureSceneSeed;
 
-fn market_refresh_due(
+/// Reports when an active, tutorial-complete market reaches its refresh interval.
+pub fn market_refresh_due(
     game_started: bool,
     tutorial_complete: bool,
     elapsed: f32,
@@ -687,6 +689,3 @@ impl Game {
         }
     }
 }
-
-#[cfg(test)]
-mod tests;

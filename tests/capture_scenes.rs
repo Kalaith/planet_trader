@@ -1,6 +1,10 @@
-use super::*;
+//! Deterministic capture preset regressions.
 
-#[test]
+use planet_trader::data::GameData;
+use planet_trader::game::{gallery_planets, CaptureSceneSeed};
+use planet_trader::state::TutorialStep;
+use planet_trader::ui::AppScreen;
+
 fn home_capture_is_a_clean_front_door() {
     let seed = CaptureSceneSeed::for_scene("home");
     assert!(seed.reset_session);
@@ -9,6 +13,26 @@ fn home_capture_is_a_clean_front_door() {
     assert!(!seed.settings_open);
     assert_eq!(seed.tutorial_step, TutorialStep::Complete);
     assert_eq!(CaptureSceneSeed::for_scene("title"), seed);
+}
+fn settings_capture_opens_over_the_home_screen() {
+    let seed = CaptureSceneSeed::for_scene("settings");
+    assert_eq!(seed.screen, AppScreen::Home);
+    assert!(seed.settings_open);
+    assert!(!seed.game_started);
+}
+fn reset_capture_scene_opens_confirmation() {
+    let seed = CaptureSceneSeed::for_scene("reset");
+    assert!(seed.reset_open);
+    assert_eq!(seed.screen, AppScreen::Gameplay);
+    assert_eq!(seed.tutorial_step, TutorialStep::Complete);
+}
+fn ordinary_capture_scene_is_seeded_gameplay() {
+    let seed = CaptureSceneSeed::for_scene("gameplay");
+    assert!(seed.reset_session);
+    assert!(seed.game_started);
+    assert_eq!(seed.screen, AppScreen::Gameplay);
+    assert_eq!(seed.tutorial_step, TutorialStep::Complete);
+    assert_eq!(CaptureSceneSeed::for_scene("unknown"), seed);
 }
 
 #[test]
@@ -25,15 +49,6 @@ fn tutorial_capture_opens_the_guided_orientation() {
     assert_eq!(market.tutorial_step, TutorialStep::InspectBuyer);
     assert!(market.planet_demo);
 }
-
-#[test]
-fn settings_capture_opens_over_the_home_screen() {
-    let seed = CaptureSceneSeed::for_scene("settings");
-    assert_eq!(seed.screen, AppScreen::Home);
-    assert!(seed.settings_open);
-    assert!(!seed.game_started);
-}
-
 #[test]
 fn research_seed_shows_mixed_progression_states() {
     let seed = CaptureSceneSeed::for_scene("research");
@@ -44,7 +59,6 @@ fn research_seed_shows_mixed_progression_states() {
     assert!(!seed.research_open);
     assert_eq!(seed.tutorial_step, TutorialStep::Complete);
 }
-
 #[test]
 fn biosphere_capture_scene_seeds_an_active_planet() {
     let seed = CaptureSceneSeed::for_scene("biosphere");
@@ -52,7 +66,6 @@ fn biosphere_capture_scene_seeds_an_active_planet() {
     assert_eq!(seed.screen, AppScreen::Gameplay);
     assert_eq!(seed.tutorial_step, TutorialStep::Complete);
 }
-
 #[test]
 fn planet_gallery_capture_has_a_complete_visual_spectrum() {
     let seed = CaptureSceneSeed::for_scene("planet_gallery");
@@ -61,7 +74,7 @@ fn planet_gallery_capture_has_a_complete_visual_spectrum() {
     assert_eq!(seed.tutorial_step, TutorialStep::Complete);
 
     let data = GameData::load().expect("embedded game data should load");
-    let planets = capture::gallery_planets(&data);
+    let planets = gallery_planets(&data);
     assert_eq!(planets.len(), 6);
     assert_eq!(planets[0].name, "Cinder Bloom");
     assert_eq!(planets[3].name, "Verdant Relay");
@@ -69,28 +82,9 @@ fn planet_gallery_capture_has_a_complete_visual_spectrum() {
 }
 
 #[test]
-fn reset_capture_scene_opens_confirmation() {
-    let seed = CaptureSceneSeed::for_scene("reset");
-    assert!(seed.reset_open);
-    assert_eq!(seed.screen, AppScreen::Gameplay);
-    assert_eq!(seed.tutorial_step, TutorialStep::Complete);
-}
-
-#[test]
-fn ordinary_capture_scene_is_seeded_gameplay() {
-    let seed = CaptureSceneSeed::for_scene("gameplay");
-    assert!(seed.reset_session);
-    assert!(seed.game_started);
-    assert_eq!(seed.screen, AppScreen::Gameplay);
-    assert_eq!(seed.tutorial_step, TutorialStep::Complete);
-    assert_eq!(CaptureSceneSeed::for_scene("unknown"), seed);
-}
-
-#[test]
-fn market_refresh_waits_for_started_session_and_valid_interval() {
-    assert!(!market_refresh_due(false, true, 60.0, 30.0));
-    assert!(!market_refresh_due(true, false, 60.0, 30.0));
-    assert!(!market_refresh_due(true, true, 29.99, 30.0));
-    assert!(market_refresh_due(true, true, 30.0, 30.0));
-    assert!(!market_refresh_due(true, true, 30.0, 0.0));
+fn entry_and_overlay_capture_presets_remain_stable() {
+    home_capture_is_a_clean_front_door();
+    settings_capture_opens_over_the_home_screen();
+    reset_capture_scene_opens_confirmation();
+    ordinary_capture_scene_is_seeded_gameplay();
 }

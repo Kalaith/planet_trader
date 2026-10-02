@@ -1,22 +1,26 @@
+//! Stable scene presets for deterministic capture and integration tests.
+
 use crate::state::TutorialStep;
 use crate::ui::AppScreen;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) struct CaptureSceneSeed {
-    pub(super) reset_session: bool,
-    pub(super) game_started: bool,
-    pub(super) research_points: i64,
-    pub(super) first_research_complete: bool,
-    pub(super) research_open: bool,
-    pub(super) planet_demo: bool,
-    pub(super) reset_open: bool,
-    pub(super) screen: AppScreen,
-    pub(super) settings_open: bool,
-    pub(super) tutorial_step: TutorialStep,
+/// Minimal deterministic initial state for one named capture scene.
+pub struct CaptureSceneSeed {
+    pub reset_session: bool,
+    pub game_started: bool,
+    pub research_points: i64,
+    pub first_research_complete: bool,
+    pub research_open: bool,
+    pub planet_demo: bool,
+    pub reset_open: bool,
+    pub screen: AppScreen,
+    pub settings_open: bool,
+    pub tutorial_step: TutorialStep,
 }
 
 impl CaptureSceneSeed {
-    pub(super) fn for_scene(scene: &str) -> Self {
+    /// Returns the existing capture preset for a scene name, including aliases.
+    pub fn for_scene(scene: &str) -> Self {
         match scene {
             "research" => Self::new(
                 true,

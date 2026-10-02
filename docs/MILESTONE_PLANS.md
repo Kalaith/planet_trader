@@ -10,7 +10,7 @@ These plans use the six numbered delivery steps and exact names in
 all six as shipped. Preserve that achievement: the plans below finish the
 outstanding audit work and establish fresh demo evidence, not rebuild Phase 1
 or declare its historical verification invalid. No new milestone numbering is
-introduced. Milestone completion criteria remain open. The data/state test
+introduced. Milestone completion criteria remain open. The source-test
 migrations and semantic-validation slices were accepted on 2026-10-02; see
 [Plan 6](MILESTONE_6_FINISH.md#accepted-slices).
 
@@ -66,8 +66,9 @@ planetary understanding are requirements; exact control remains earned.
 Delivery numbers preserve the original sequence; dependencies determine the
 remaining work order:
 
-1. Complete Plan 6 task 1 (test migration), then task 2 before changing data.
-   Record Plan 2's screen briefs and viewport decision.
+1. Plan 6's test migration and semantic validation are accepted. Record Plan 2's
+   screen briefs for the settled viewport. Extract oversized action/capture
+   handlers before extending them in the following UI slices.
 2. Complete Plan 3's forecast contract (UI-02), then Plan 2's shared fullscreen
    layout (UI-04). Finish Plan 3's acquisition, portfolio, and salvage slices.
 3. Finish Plan 4's market and deal comparison, then Plan 5's research/company
@@ -85,8 +86,8 @@ only documents; each implementation request must name its intended scope.
 
 | Existing TODO responsibility | Completion owner |
 | --- | --- |
-| Library API and migration of seven source test suites | Plan 6 task 1, before new tests |
-| Semantic JSON validation | Plan 6 task 2, before content tuning |
+| Library API and migration of seven source test suites | Plan 6 task 1, accepted 2026-10-02 |
+| Semantic JSON validation | Plan 6 task 2, accepted 2026-10-02; maintain for later data |
 | Typed economy/progression constants and capability references | Plans 3-5 as those rules change; Plan 6 checks coverage |
 | Player-facing text in toolkit-loaded JSON | Each screen plan; Plan 6 checks completeness |
 | Cohesive extraction of oversized functions | Each touched system; Plan 6 task 1 starts action/capture separation |

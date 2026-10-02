@@ -88,19 +88,20 @@ impl Artwork {
     }
 }
 
-fn alien_index(name: &str, expertise: &str) -> usize {
-    let name = name.to_ascii_lowercase();
-    if name.contains("pyro")
-        || name.contains("inferno")
-        || name.contains("magma")
-        || name.contains("blaze")
+/// Maps species names and expertise tracks to stable portrait atlas cells.
+pub fn alien_index(name: &str, expertise: &str) -> usize {
+    let normalized_name = name.to_ascii_lowercase();
+    if normalized_name.contains("pyro")
+        || normalized_name.contains("inferno")
+        || normalized_name.contains("magma")
+        || normalized_name.contains("blaze")
     {
         0
-    } else if name.contains("cryo")
-        || name.contains("frost")
-        || name.contains("glacial")
-        || name.contains("arctic")
-        || name.contains("polar")
+    } else if normalized_name.contains("cryo")
+        || normalized_name.contains("frost")
+        || normalized_name.contains("glacial")
+        || normalized_name.contains("arctic")
+        || normalized_name.contains("polar")
     {
         1
     } else if expertise == "hydrology" {
@@ -116,7 +117,8 @@ fn alien_index(name: &str, expertise: &str) -> usize {
     }
 }
 
-fn technology_index(name: &str) -> usize {
+/// Maps research names to their stable technology atlas cells.
+pub fn technology_index(name: &str) -> usize {
     match name {
         "Atmospheric Chemistry" => 0,
         "Planetary Systems Modeling" => 1,
@@ -133,7 +135,3 @@ fn technology_index(name: &str) -> usize {
         _ => 1,
     }
 }
-
-#[cfg(test)]
-#[path = "artwork/tests.rs"]
-mod tests;
