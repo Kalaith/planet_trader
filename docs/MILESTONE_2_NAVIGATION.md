@@ -59,8 +59,9 @@ documentation change.
 The [shared shell/Settings slice](work_orders/PLAN2_FULLSCREEN_SHELL.md), from
 `bfe8545`, is accepted for its bounded implementation. It adds typed required
 UI copy, shared metrics, quiet tabs/utilities, wrapped Settings rows and Large
-capture presets. Workshop/Market temporarily retain one header cash line until
-their own decision panels take ownership. Startup font preparation resolves the
+capture presets. That slice retained temporary Workshop/Market header cash;
+the [Workshop preview](work_orders/PLAN3_WORKSHOP_PREVIEW.md) now places its cash
+beside Apply. Market's placement remains open. Startup font preparation resolves the
 deleted-texture errors observed during the first browser pass.
 
 Formatting, all-target Clippy, 57 integration/source-gate cases, 14 native

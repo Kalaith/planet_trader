@@ -10,7 +10,7 @@ mod state_data;
 use intervention::{session_with_planet, test_planet, test_tool};
 use planet_trader::data::{EnvironmentalAxis, GameData};
 use planet_trader::state::{
-    compatibility, forecast_delta_range, tool_intensity_is_available, GameSession, ToolIntensity,
+    compatibility, tool_intensity_is_available, GameSession, ToolIntensity,
 };
 use std::collections::HashMap;
 
@@ -221,7 +221,6 @@ fn research_narrows_ranges_and_each_actual_result_stays_inside() {
     assert_eq!(available_cases, 8);
     assert!(widths[0] > widths[1] && widths[1] > widths[2]);
     assert_eq!(widths[3], 0.0);
-    assert_eq!(forecast_delta_range(12.0, 3, rules).lower, 12.0);
 }
 
 #[test]

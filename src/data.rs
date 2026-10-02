@@ -7,10 +7,15 @@ use std::collections::HashMap;
 mod engineering;
 mod ui_text;
 mod validation;
+mod workshop_text;
 pub use engineering::{
     EngineeringRules, EnvironmentalAxis, IntensityMultipliers, InterventionClamps, ValueRange,
 };
 pub use ui_text::{PhaseTabText, SettingRowText, SettingValues, SettingsText, ShellText, UiText};
+pub use workshop_text::{
+    WorkshopAxesText, WorkshopColumnsText, WorkshopPreviewText, WorkshopText, WorkshopToolsText,
+    WorkshopTutorialText, WorkshopUnitsText, WorkshopWorldText,
+};
 
 /// Stable keys used to store species knowledge.
 pub const KNOWLEDGE_FIELDS: [(&str, &str); 6] = [

@@ -69,14 +69,6 @@ pub fn tool_cost(tool: &Tool, intensity: ToolIntensity, rules: &EngineeringRules
     ((tool.cost.max(0) as f32) * intensity.multiplier(rules)).round() as i64
 }
 
-pub fn forecast_delta_range(value: f32, analysis: u32, rules: &EngineeringRules) -> ValueRange {
-    let spread = value.abs() * rules.uncertainty(analysis);
-    ValueRange {
-        lower: value - spread,
-        upper: value + spread,
-    }
-}
-
 pub(super) struct ToolRequest {
     pub(super) planet_index: usize,
     pub(super) analysis_level: u32,

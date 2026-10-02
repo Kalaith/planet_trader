@@ -48,5 +48,82 @@
       "standard": "STANDARD",
       "large": "LARGE"
     }
+  },
+  "workshop": {
+    "tools": {
+      "heading": "AVAILABLE TOOLS",
+      "onlineSuffix": "TOOLS ONLINE",
+      "noTools": "No tools are currently available.",
+      "lowIntensity": "LOW",
+      "standardIntensity": "STANDARD",
+      "heavyIntensity": "HEAVY",
+      "lockedIntensity": "Low and Heavy require Systems Modeling.",
+      "scrollUp": "UP",
+      "scrollDown": "DOWN",
+      "scrollPosition": "TOOLS"
+    },
+    "world": {
+      "heading": "ACTIVE WORLD",
+      "investmentSuffix": "CR INVESTED",
+      "ownedHeading": "OWNED WORLDS",
+      "selectTitle": "SELECT AN OWNED WORLD",
+      "selectDetail": "Choose a world below to open its Workshop.",
+      "emptyTitle": "NO WORLDS IN PORTFOLIO",
+      "emptyDetail": "Scan contract offers to acquire a world and begin engineering.",
+      "scanButton": "SCAN CONTRACTS",
+      "salvageButton": "SALVAGE"
+    },
+    "preview": {
+      "heading": "INTERVENTION PREVIEW",
+      "noToolTitle": "SELECT A TOOL",
+      "noToolDetail": "Choose a tool from the list to compare likely outcomes, buyer targets, and cost.",
+      "selectedBuyer": "SELECTED BUYER",
+      "suggestedBuyer": "SUGGESTED BUYER",
+      "noBuyer": "NO BUYER TARGET",
+      "columns": {
+        "current": "CURRENT",
+        "after": "AFTER",
+        "change": "CHANGE",
+        "target": "TARGET"
+      },
+      "axes": {
+        "temperature": "TEMPERATURE",
+        "atmosphere": "ATMOSPHERE",
+        "water": "WATER",
+        "gravity": "GRAVITY",
+        "radiation": "RADIATION",
+        "biosphere": "BIOSPHERE"
+      },
+      "units": {
+        "temperature": "C",
+        "atmosphere": "ATM",
+        "water": "%",
+        "waterChange": "pp",
+        "gravity": "G",
+        "radiation": "",
+        "biosphere": ""
+      },
+      "unchanged": "UNCHANGED",
+        "sideEffectLegend": "* includes a side effect; pp = percentage points",
+      "confidenceRough": "ROUGH",
+      "confidenceImproving": "IMPROVING",
+      "confidenceHigh": "HIGH",
+      "confidenceExact": "EXACT",
+      "availableCredits": "AVAILABLE",
+      "interventionCost": "COST",
+      "remainingCredits": "REMAINING",
+      "shortBy": "SHORT BY",
+      "creditsUnit": "CR",
+      "applyButton": "APPLY",
+      "forecastErrorPrefix": "Forecast unavailable:",
+      "unavailable": "NOT AVAILABLE",
+      "rangeConnector": "to"
+    },
+    "tutorial": {
+      "selectPlanetTitle": "SELECT A WORLD",
+      "selectPlanetDetail": "Tap an owned world to activate it.",
+      "useToolTitle": "PLAN AN INTERVENTION",
+      "useToolDetail": "Choose a tool, review it, then Apply."
+    }
   }
 }

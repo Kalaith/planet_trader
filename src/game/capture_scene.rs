@@ -94,7 +94,22 @@ impl CaptureSceneSeed {
                 seed.settings_open = true;
                 seed
             }
-            "biosphere" | "market" | "advanced" => Self::new(
+            "tutorial_workshop" => Self::new(
+                true,
+                0,
+                false,
+                true,
+                AppScreen::Gameplay,
+                TutorialStep::UseTool,
+            ),
+            "biosphere"
+            | "market"
+            | "advanced"
+            | "workshop_multi"
+            | "workshop_poor"
+            | "workshop_bounds"
+            | "workshop_unselected"
+            | "workshop_no_tool" => Self::new(
                 true,
                 0,
                 false,

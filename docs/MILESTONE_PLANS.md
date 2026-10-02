@@ -74,9 +74,10 @@ remaining work order:
 1. Plan 6's test migration, semantic validation and action/capture extraction,
    and Plan 2's screen briefs for the settled viewport are accepted. Use those
    foundations for the following UI slices.
-2. Plan 3's state/data forecast contract and Plan 2's shared shell/Settings
-   metrics are accepted. Implement the complete Workshop preview (UI-02), then
-   finish portfolio and salvage. Plan 4's shared eligibility/quote result must
+2. Plan 3's state/data forecast contract, bounded Workshop preview and Plan 2's
+   shared shell/Settings metrics are accepted. Finish portfolio paging and
+   confirmed salvage next. Broader Workshop browser/touch and human proof stays
+   open. Plan 4's shared eligibility/quote result must
    precede Plan 3's acquisition comparisons, which consume that result.
 3. Finish Plan 4's market and deal comparison, then Plan 5's research/company
    slices together with Plan 6 task 4's persistence handling. Feed balance

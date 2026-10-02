@@ -112,6 +112,32 @@ fn standard_and_large_names_share_scene_presets() {
 }
 
 #[test]
+fn workshop_capture_presets_cover_preview_states_at_both_sizes() {
+    for scene in [
+        "workshop_multi",
+        "workshop_poor",
+        "workshop_bounds",
+        "workshop_unselected",
+        "workshop_no_tool",
+        "tutorial_workshop",
+    ] {
+        let standard = CaptureSceneRequest::for_scene(scene);
+        let large_name = format!("{scene}_large");
+        let large = CaptureSceneRequest::for_scene(&large_name);
+        assert_eq!(standard.scene, scene);
+        assert_eq!(large.scene, scene);
+        assert_eq!(standard.seed, large.seed);
+        assert!(standard.seed.planet_demo);
+        assert_eq!(standard.text_scale, 1.0);
+        assert_eq!(large.text_scale, 1.15);
+    }
+    assert_eq!(
+        CaptureSceneSeed::for_scene("tutorial_workshop").tutorial_step,
+        TutorialStep::UseTool
+    );
+}
+
+#[test]
 fn aliases_and_unknown_capture_names_keep_fallbacks_at_both_sizes() {
     for (name, base) in [("title", "title"), ("unexpected", "unexpected")] {
         let standard = CaptureSceneRequest::for_scene(name);

@@ -3,10 +3,10 @@
 use crate::artwork::Artwork;
 use crate::data::{GameData, SettingRowText, ShellText, Tool};
 use crate::state::{
-    analysis_level, company_rank, compatibility, compatibility_matches, contract_option_count,
-    forecast_delta_range, knowledge_award_for_matches, market_trend_percent, potential_profit,
-    projected_research_points, sale_price, tool_cost, tool_intensity_is_available, tool_is_locked,
-    AlienBuyer, GameSession, Planet, ToolIntensity, TutorialStep, KNOWLEDGE_FIELDS,
+    company_rank, compatibility, compatibility_matches, contract_option_count,
+    knowledge_award_for_matches, market_trend_percent, potential_profit, projected_research_points,
+    sale_price, tool_cost, tool_intensity_is_available, tool_is_locked, AlienBuyer, GameSession,
+    Planet, ToolIntensity, TutorialStep, KNOWLEDGE_FIELDS,
 };
 use macroquad::prelude::*;
 use macroquad_toolkit::prelude::*;
@@ -29,6 +29,16 @@ mod research;
 mod settings;
 mod tutorial;
 mod workshop;
+
+pub use workshop::ToolScrollMetrics;
+pub use workshop::{
+    present_current_axes, present_preview, WorkshopAxisPresentation, WorkshopCurrentInput,
+    WorkshopCurrentPresentation, WorkshopPreviewInput, WorkshopPreviewPresentation, WorkshopTarget,
+};
+pub use workshop::{
+    step_tool_scroll, tool_row_contains_pointer, tool_scroll_metrics, workshop_wheel_target,
+    WorkshopScrollAvailability, WorkshopScrollTarget,
+};
 
 pub(crate) use font_setup::prepare_default_ui_font_atlas;
 
@@ -172,21 +182,29 @@ pub fn draw_game_ui(ctx: UiContext<'_>) -> Vec<UiAction> {
         && !ctx.new_game_confirm
         && ctx.session.tutorial_step != TutorialStep::Welcome
     {
-        add_wheel_scroll_action(mouse, &mut actions);
+        add_wheel_scroll_action(&ctx, mouse, &mut actions);
     }
     actions
 }
 
-fn add_wheel_scroll_action(mouse: Vec2, actions: &mut Vec<UiAction>) {
+fn add_wheel_scroll_action(ctx: &UiContext<'_>, mouse: Vec2, actions: &mut Vec<UiAction>) {
     let (_, wheel_y) = mouse_wheel();
     let Some(delta) = wheel_scroll_delta(wheel_y) else {
         return;
     };
 
-    if mouse.x < 380.0 && mouse.y >= 150.0 {
-        actions.push(UiAction::ScrollTools(delta));
-    } else if mouse.x >= 394.0 && mouse.x <= 934.0 && mouse.y >= 580.0 {
-        actions.push(UiAction::ScrollInventory(delta));
+    let target = workshop::workshop_wheel_target(
+        ctx.mode,
+        mouse,
+        WorkshopScrollAvailability {
+            has_active_world: ctx.session.current_planet().is_some(),
+            has_owned_worlds: !ctx.session.planets.is_empty(),
+        },
+    );
+    match target {
+        Some(WorkshopScrollTarget::Tools) => actions.push(UiAction::ScrollTools(delta)),
+        Some(WorkshopScrollTarget::Portfolio) => actions.push(UiAction::ScrollInventory(delta)),
+        None => {}
     }
 }
 
@@ -202,49 +220,6 @@ pub fn wheel_scroll_delta(wheel_y: f32) -> Option<i32> {
 }
 fn button(rect: Rect, text: &str, enabled: bool, tone: ButtonTone, mouse: Vec2) -> bool {
     button_rect_tone_at(rect, text, enabled, tone, mouse)
-}
-
-fn tool_icon(category: &str) -> &'static str {
-    match category {
-        "temperature" => "T",
-        "atmosphere" => "A",
-        "water" => "W",
-        "gravity" => "G",
-        "radiation" => "R",
-        "biological" => "B",
-        _ => "?",
-    }
-}
-
-fn effect_forecast(
-    effects: &std::collections::HashMap<String, f32>,
-    ctx: &UiContext<'_>,
-) -> String {
-    let mut entries: Vec<_> = effects.iter().collect();
-    entries.sort_by(|left, right| left.0.cmp(right.0));
-    if entries.is_empty() {
-        return "none".to_owned();
-    }
-    let rules = &ctx.data.engineering_rules;
-    let analysis = analysis_level(&ctx.session.completed_research, rules);
-    entries
-        .into_iter()
-        .map(|(stat, value)| {
-            let adjusted = value * ctx.tool_intensity.multiplier(rules);
-            let range = forecast_delta_range(adjusted, analysis, rules);
-            if analysis >= 3 {
-                format!("{} {:+.2}", stat, adjusted)
-            } else {
-                format!(
-                    "{} {:+.2} to {:+.2}",
-                    stat,
-                    range.lower.min(range.upper),
-                    range.lower.max(range.upper)
-                )
-            }
-        })
-        .collect::<Vec<_>>()
-        .join(", ")
 }
 
 fn best_market_route<'a>(

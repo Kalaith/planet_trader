@@ -19,9 +19,9 @@ deal; a poor investment may need to be salvaged before it sinks the company.
    least four of the six requirements to match.
 3. **Acquire a world.** Choose a planet with a plausible route to profit while
    keeping enough credits available for engineering.
-4. **Terraform it.** Use specialized tools to adjust the environment. Each tool
-   has a cost, a primary effect, and possible side effects, so improving one
-   condition can disrupt another.
+4. **Terraform it.** Select the owned world in Workshop, then choose a tool.
+   Review all affected readings, side effects, buyer targets and remaining
+   credits beside Apply. Early forecasts show ranges; research earns precision.
 5. **Close the deal.** Sell to a compatible buyer for credits, research points,
    and reputation. Better matches produce stronger rewards. If a deal becomes
    unworkable, salvage the planet to recover part of your investment.
@@ -46,8 +46,8 @@ deal; a poor investment may need to be salvaged before it sinks the company.
 
 - **Tap or click** visible controls to navigate, buy planets, select tools,
   terraform, research, sell, and salvage.
-- Use the **on-screen scroll controls** to browse longer lists. A mouse wheel
-  can also be used on desktop.
+- Use **Up/Down** to browse the Workshop tool list. A mouse wheel can also
+  scroll tools and owned worlds. Visible portfolio paging is tracked in Plan 3.
 - Save is available from the Company screen, and progress is autosaved after
   important actions. A visible Load control is still tracked in Plan 5.
 

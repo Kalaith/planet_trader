@@ -21,6 +21,7 @@ impl Game {
         self.seed_company_capture(request.scene);
         self.seed_contracts_capture(request.scene);
         self.seed_advanced_capture(request.scene);
+        self.seed_workshop_capture(request.scene);
         self.configure_capture_view(request.scene, &request.seed);
         self.select_capture_buyer(request.scene);
         self.select_capture_tool(request.scene);
@@ -134,7 +135,7 @@ impl Game {
     }
 
     fn seed_advanced_capture(&mut self, scene: &str) {
-        if scene == "advanced" {
+        if matches!(scene, "advanced" | "workshop_multi" | "workshop_bounds") {
             self.session.credits = 50_000;
             self.session.completed_research = self
                 .data
@@ -151,6 +152,28 @@ impl Game {
             ] {
                 self.session.species_knowledge.insert(field.to_owned(), 5);
             }
+        }
+    }
+
+    fn seed_workshop_capture(&mut self, scene: &str) {
+        match scene {
+            "workshop_multi" | "workshop_no_tool" => self.session.credits = 123_456_789,
+            "workshop_poor" => self.session.credits = 50,
+            "workshop_bounds" => {
+                if let Some(planet) = self.session.planets.first_mut() {
+                    planet.temperature = 199.0;
+                    planet.atmosphere = 2.99;
+                    planet.water = 0.01;
+                }
+            }
+            "workshop_unselected" => {
+                if let Some(planet) = self.session.planets.first_mut() {
+                    planet.name =
+                        "A Long Waystation Name for the Outer-Frontier Portfolio".to_owned();
+                }
+                self.session.current_planet_id = None;
+            }
+            _ => {}
         }
     }
 
@@ -172,7 +195,7 @@ impl Game {
     }
 
     fn select_capture_buyer(&mut self, scene: &str) {
-        if scene == "market" || scene == "tutorial_market" {
+        if scene == "market" || scene == "tutorial_market" || scene == "workshop_multi" {
             self.expanded_buyer = self.session.current_planet().and_then(|planet| {
                 self.session
                     .alien_buyers
@@ -184,23 +207,34 @@ impl Game {
     }
 
     fn select_capture_tool(&mut self, scene: &str) {
-        if scene == "biosphere" {
-            self.expanded_tool = self
-                .data
-                .terraforming_tools
-                .iter()
-                .find(|tool| tool.unlocked)
-                .map(|tool| tool.id.clone());
-        } else if scene == "advanced" {
-            self.tool_intensity = ToolIntensity::Low;
-            self.tool_scroll = 10_000.0;
-            self.expanded_tool = self
-                .data
-                .terraforming_tools
-                .iter()
-                .find(|tool| tool.name == "Precision Climate Grid")
-                .map(|tool| tool.id.clone());
+        match scene {
+            "biosphere" => self.select_tool_by_name(None, ToolIntensity::Standard),
+            "advanced" => {
+                self.tool_intensity = ToolIntensity::Low;
+                self.tool_scroll = 10_000.0;
+                self.select_tool_by_name(Some("Precision Climate Grid"), ToolIntensity::Low);
+            }
+            "workshop_multi" => {
+                self.select_tool_by_name(Some("Ice Comet Bombardment"), ToolIntensity::Heavy);
+            }
+            "workshop_poor" | "workshop_bounds" | "tutorial_workshop" => {
+                self.select_tool_by_name(Some("Heat Generator"), ToolIntensity::Standard);
+                if scene == "workshop_bounds" {
+                    self.tool_intensity = ToolIntensity::Heavy;
+                }
+            }
+            _ => {}
         }
+    }
+
+    fn select_tool_by_name(&mut self, name: Option<&str>, intensity: ToolIntensity) {
+        self.tool_intensity = intensity;
+        self.expanded_tool = self
+            .data
+            .terraforming_tools
+            .iter()
+            .find(|tool| name.map_or(tool.unlocked, |expected| tool.name == expected))
+            .map(|tool| tool.id.clone());
     }
 }
 

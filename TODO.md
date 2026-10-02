@@ -53,8 +53,8 @@ all other outstanding work is retained in the final section.
 - [ ] **UI-01 — Finish the phase compositions and contextual cash placement.**
   **Screens/files:** Gameplay mode bodies and their shared shell integration.
   **Remaining:** Apply the [accepted seven-part screen briefs](docs/PHASE_1_DESIGN.md#screen-decision-briefs--2026-10-02)
-  inside each mode. Workshop and Market still use one quiet header cash line;
-  move it beside their spending/sale decisions as those screens are recomposed.
+  inside the remaining modes. Market still uses one quiet header cash line;
+  move it beside the sale decision as that screen is recomposed.
   Finish Company save management under UI-09. Preserve the shared shell's quiet
   tabs, visible Settings/Home and separation from spending/recovery actions.
   Remove remaining mode-body duplication and give each decision useful space.
@@ -65,49 +65,25 @@ all other outstanding work is retained in the final section.
   including an owned world and an empty portfolio. Tap through modes,
   Settings, Home, and the Company save controls without a keyboard.
 
-- [ ] **UI-02 — Make Workshop one coherent intervention decision with a complete preview.**
-  **Screens/files:** Empty, beginner, selected-tool, and advanced Workshop;
-  `src/ui/workshop.rs::{draw_workshop, draw_tool_choice, draw_planet_stage,
-  draw_inspector}`, `src/ui.rs::effect_forecast`,
-  `src/state/forecast.rs::InterventionForecast`, loaded engineering rules.
-  **Observed:** `ui_biosphere.png`/`ui_advanced.png` repeat the selected tool's
-  name and forecast in opposite rails while the planet and route compete with
-  two command areas. The empty screen still presents a full tool/intensity rail.
-  Both previews pass only `tool.effect`; execution also applies `side_effects`.
-  For example, Heat Generator changes water and atmosphere as well as temperature.
-  APPLY TOOL disables for insufficient credits without naming the shortage.
-  **Change:** Consume the accepted authoritative forecast from the
-  [state/data foundation](docs/work_orders/PLAN3_INTERVENTION_CONTRACT.md).
-  Keep the world and its intervention inspector as the dominant
-  region and a compact tool picker as support. Put one complete forecast next
-  to Apply: cost, available/remaining credits, confidence, main effects, and
-  side effects in the same units as current values (water percentage points,
-  temperature C, atmosphere ATM). Preserve research-dependent uncertainty.
-  Remove the repeated forecast and repeated intensity labels from tool rows;
-  reveal description/help on selection. Tie affected current values and any
-  selected buyer target to the forecast without exposing an entire market
-  panel. Enlarge/reframe the world into reclaimed space, reserving the route
-  and portfolio below it rather than letting decorative orbit rings cross text.
-  Hide irrelevant engineering controls in the empty state; lead with Scan.
+- [ ] **UI-02 — Complete live Workshop intervention proof.**
+  **Screens/files:** `src/ui/workshop/`, authoritative intervention forecast,
+  and [Workshop preview evidence](docs/work_orders/PLAN3_WORKSHOP_PREVIEW.md).
+  **Remaining:** Verify the implemented complete preview through the broader
+  browser, touch and human protocol. Include a multi-effect advanced tool,
+  every unlocked intensity, insufficient credits and environmental limits.
   **Acceptance:** A player can predict all disclosed consequences and cash cost
   before applying a tool, understands why an action is blocked, and can see
   the planet, changed values, and primary action together. No full forecast is
   repeated in two regions; the empty state has one useful next action.
-  **Verify:** At 1920x1080 fullscreen, select Heat Generator and a multi-effect advanced
-  tool, switch each unlocked intensity, test insufficient funds and environmental
-  limits, then apply using touch. Compare actual resulting values with the
+  **Verify:** At 1920x1080 fullscreen, compare actual resulting values with the
   preview; preserve uncertainty rather than promising an exact early outcome.
 
-- [ ] **UI-03 — Separate salvage recovery from routine Workshop navigation.**
-  **Screens/files:** Owned-world Workshop; `draw_inspector`,
-  `src/game.rs::apply_action` (`ScrapPlanet`),
+- [ ] **UI-03 — Disclose and confirm salvage recovery.**
+  **Screens/files:** Owned-world Workshop; `src/ui/workshop/world.rs`,
+  `src/game/actions.rs` (`ScrapPlanet`),
   `src/state.rs::{salvage_current_planet, salvage_value_for_investment}`.
-  **Observed:** The SALVAGE gameplay decision shares a row with ALIEN MARKET
-  navigation, violating the decision/navigation separation. It immediately
-  removes the world and autosaves. Neither its label nor a nearby preview
-  shows the recovery amount or loss, despite older design claims of disclosure.
-  **Change:** Put a quiet but visible Recover world disclosure in the world
-  decision area, separate from mode navigation. On selection, show the world,
+  **Remaining:** SALVAGE is now separate from navigation, but still immediately
+  removes the world and autosaves. On selection, show the world,
   invested amount, exact recovered credits and loss from the authoritative
   calculation, then distinct Confirm salvage and Cancel controls. Preserve
   access when the player cannot afford tools or find a compatible buyer.
@@ -122,8 +98,8 @@ all other outstanding work is retained in the final section.
   **Screens/files:** All modes, purchase/settings/reset overlays;
   `src/game.rs::draw`, `src/ui.rs` logical dimensions, screen renderers,
   `src/ui/settings.rs`, toolkit `src/ui/layout.rs::VirtualUi` integration.
-  **Remaining:** Mode bodies still contain 8–10 logical-pixel labels and the
-  Workshop UP/DN controls are 32x22. The shared shell and Settings now use
+  **Remaining:** Other mode bodies still contain 8–10 logical-pixel labels.
+  The shared shell, Settings and Workshop now use
   readable metrics and 32-or-larger logical targets. README declares the
   selected fullscreen size; browser fullscreen and touch proof remain open.
   **Change:** Extend the shared shell/Settings metrics through each mode and
@@ -134,8 +110,7 @@ all other outstanding work is retained in the final section.
   decision. Keep layout/hit testing in common logical coordinates
   through toolkit helpers; assess missing shared fullscreen capabilities there
   before writing local equivalents. Size text areas for Large text (1.15), long
-  names, high balances, warnings, and expanded descriptions. Replace terse DN
-  with a discoverable label when resizing its control.
+  names, high balances, warnings, and expanded descriptions.
   **Acceptance:** At 1920x1080 fullscreen, costs and requirement ranges are readable,
   primary actions and dismissals are reachable, and no text/control overlap
   appears at any text setting. Touch targets meet the chosen effective size
@@ -145,21 +120,14 @@ all other outstanding work is retained in the final section.
   long labels and large values. Tap screen edges, modal close, tabs, and row
   selections after fullscreen entry/re-entry.
 
-- [ ] **UI-05 — Contain the tool list and make every owned world reachable by touch.**
-  **Screens/files:** Dense Workshop and portfolio;
-  `src/ui/workshop.rs::{draw_tool_rail, draw_tool_choice, draw_portfolio}`,
-  `src/ui.rs::add_wheel_scroll_action`, game scroll action handling.
-  **Observed:** `ui_advanced.png` shows the upper tool row entering the UP/DN
-  strip. Code only tests intersection before drawing/hit-testing the entire
-  row; it does not clip partially visible rows. Portfolio takes three worlds
-  and exposes no previous/next buttons; `ScrollInventory` is wheel-only.
-  Wheel routing uses old coordinate bands rather than the active list bounds.
-  **Change:** Use toolkit clipping/scroll helpers for both rendering and input,
-  reserve a separate adequately sized scroll strip, and prevent off-list row
-  input. Add visible Previous/Next portfolio paging with position/count and
-  disabled end states; keep selected worlds visible. Restrict optional wheel
-  input to the active mode and actual list rectangle. Preserve tool selection
-  when scrolling, and clamp offsets after list changes.
+- [ ] **UI-05 — Make every owned world reachable by touch.**
+  **Screens/files:** `src/ui/workshop/{world,layout,picker}.rs`,
+  `src/ui.rs::add_wheel_scroll_action`, and game scroll action handling.
+  **Remaining:** Add visible Previous/Next portfolio paging with position/count
+  and disabled end states; keep selected worlds visible and clamp offsets after
+  sale/salvage. The three visible worlds still rely on the optional wheel for
+  later entries. Preserve matching tool rendering/input clipping, bounded tool
+  buttons and wheel routing by active mode and actual list rectangles.
   **Acceptance:** A touch player can select the fourth and later worlds and
   every unlocked tool. Scrolling never selects a hidden row or overlaps headers,
   intensity controls, or the primary action.

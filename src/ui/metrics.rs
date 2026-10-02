@@ -1,4 +1,4 @@
-//! Shared logical type and control dimensions for the shell and Settings.
+//! Shared logical type and control dimensions for the shell, Settings, and Workshop.
 
 #[derive(Debug, Clone, Copy)]
 pub(super) struct UiMetrics {

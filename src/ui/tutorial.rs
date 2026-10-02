@@ -5,10 +5,15 @@ pub(super) fn draw_tutorial(ctx: &UiContext<'_>, mouse: Vec2, actions: &mut Vec<
         TutorialStep::Welcome => draw_welcome(mouse, actions),
         TutorialStep::BuyPlanet => draw_acquire_hint(),
         TutorialStep::ChooseOffer => draw_coach("STEP 2 / CHOOSE", "Tap an offer card to inspect its scan, then tap ACQUIRE WORLD.", Some(Rect::new(898.0, 602.0, 310.0, 52.0))),
-        TutorialStep::SelectPlanet => draw_coach("STEP 3 / ACTIVATE", "Tap the purchased world in OWNED WORLDS to bring it into the engineering cradle.", Some(Rect::new(368.0, 616.0, 166.0, 45.0))),
+        TutorialStep::SelectPlanet if ctx.mode == GameplayMode::Workshop => {
+            workshop::draw_tutorial_hint(ctx)
+        }
         TutorialStep::InspectBuyer if ctx.expanded_buyer.is_some() => draw_coach("STEP 4 / READ DEMAND", "Review the six requirement rows, then tap HOLD / RETURN TO WORKSHOP to engineer this world.", Some(Rect::new(866.0, 654.0, 374.0, 32.0))),
         TutorialStep::InspectBuyer => draw_coach("STEP 4 / READ DEMAND", "Tap a buyer signal in LIVE NEGOTIATIONS. Green requirements already match; red ones need engineering.", Some(Rect::new(390.0, 240.0, 450.0, 92.0))),
-        TutorialStep::UseTool => draw_coach("STEP 5 / ENGINEER", "Tap a tool in TERRAFORMING ARRAY, review OUTCOME CONSOLE, then tap APPLY TOOL.", Some(Rect::new(34.0, 266.0, 294.0, 58.0))),
+        TutorialStep::UseTool if ctx.mode == GameplayMode::Workshop => {
+            workshop::draw_tutorial_hint(ctx)
+        }
+        TutorialStep::SelectPlanet | TutorialStep::UseTool => {}
         TutorialStep::SellOrSalvage => draw_coach("STEP 6 / CLOSE THE DEAL", "Tap CLOSE DEAL when at least 4 of 6 requirements match, or tap SALVAGE in Workshop to recover credits.", None),
         TutorialStep::OpenResearch => draw_coach("STEP 7 / GROW", "Sales award RP. Tap RESEARCH to inspect technology that opens new strategies.", Some(Rect::new(536.0, 74.0, 160.0, 34.0))),
         TutorialStep::Complete => {}

@@ -32,7 +32,7 @@ fn draw_command_header(ctx: &UiContext<'_>, mouse: Vec2, actions: &mut Vec<UiAct
         1.0,
         Color::new(0.20, 0.40, 0.46, 0.38),
     );
-    if matches!(ctx.mode, GameplayMode::Workshop | GameplayMode::Market) {
+    if ctx.mode == GameplayMode::Market {
         draw_header_cash(ctx, text);
     }
     draw_header_buttons(text, mouse, actions);

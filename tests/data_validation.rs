@@ -102,6 +102,11 @@ fn assert_authored_ui_text(data: &GameData) {
     assert_eq!(data.ui_text.settings.values.on, "ON");
     assert_eq!(data.ui_text.settings.values.compact, "COMPACT");
     assert_eq!(data.ui_text.settings.values.large, "LARGE");
+    assert_eq!(data.ui_text.workshop.preview.credits_unit, "CR");
+    assert_ne!(
+        data.ui_text.workshop.world.empty_detail,
+        data.ui_text.workshop.world.select_detail
+    );
     let incomplete: Result<UiText, String> = load_embedded_json_labeled("incomplete ui text", "{}");
     assert!(incomplete.is_err());
 }
@@ -286,6 +291,22 @@ fn invalid_ui_text_cases() -> Vec<(&'static str, Mutation)> {
         (
             "ui_text [configuration].settings.values.off",
             Box::new(|data| data.ui_text.settings.values.off.clear()),
+        ),
+        (
+            "ui_text [configuration].workshop.tools.lockedIntensity",
+            Box::new(|data| data.ui_text.workshop.tools.locked_intensity.clear()),
+        ),
+        (
+            "ui_text [configuration].workshop.world.emptyDetail",
+            Box::new(|data| data.ui_text.workshop.world.empty_detail = " ".to_owned()),
+        ),
+        (
+            "ui_text [configuration].workshop.preview.sideEffectLegend",
+            Box::new(|data| data.ui_text.workshop.preview.side_effect_legend.clear()),
+        ),
+        (
+            "ui_text [configuration].workshop.tutorial.useToolDetail",
+            Box::new(|data| data.ui_text.workshop.tutorial.use_tool_detail.clear()),
         ),
     ]
 }

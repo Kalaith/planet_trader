@@ -1,7 +1,7 @@
 //! Dispatches player intents and coordinates their ordered state effects.
 
 use super::*;
-use crate::state::tool_intensity_is_available;
+use crate::state::{tool_intensity_is_available, tool_is_locked};
 
 impl Game {
     pub(super) fn apply_action(&mut self, action: UiAction) {
@@ -50,7 +50,17 @@ impl Game {
             UiAction::CompleteResearch(name) => self.complete_research(name),
             UiAction::SetResearchBranch(branch) => self.research_branch = branch,
             UiAction::ScrollTools(delta) => {
-                self.tool_scroll = (self.tool_scroll + delta as f32 * 150.0).max(0.0);
+                let unlocked_count = self
+                    .data
+                    .terraforming_tools
+                    .iter()
+                    .filter(|tool| !tool_is_locked(tool, &self.session.completed_research))
+                    .count();
+                self.tool_scroll = crate::ui::step_tool_scroll(
+                    self.tool_scroll,
+                    delta,
+                    crate::ui::tool_scroll_metrics(unlocked_count),
+                );
             }
             UiAction::ScrollInventory(delta) => {
                 let next = self.inventory_scroll as i32 + delta;

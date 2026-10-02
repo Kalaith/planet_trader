@@ -1,5 +1,6 @@
-//! Required player-facing copy for the shared command shell and Settings.
+//! Required player-facing copy for shared shell, Settings, and Workshop.
 
+use super::workshop_text::WorkshopText;
 use serde::Deserialize;
 
 #[derive(Debug, Clone, Deserialize)]
@@ -7,6 +8,7 @@ use serde::Deserialize;
 pub struct UiText {
     pub shell: ShellText,
     pub settings: SettingsText,
+    pub workshop: WorkshopText,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -69,7 +71,8 @@ pub struct SettingValues {
 impl UiText {
     pub fn validate(&self) -> Result<(), String> {
         self.shell.validate()?;
-        self.settings.validate()
+        self.settings.validate()?;
+        self.workshop.validate()
     }
 }
 
@@ -139,7 +142,10 @@ impl SettingsText {
     }
 }
 
-fn validate_nonblank<const N: usize>(group: &str, fields: [(&str, &str); N]) -> Result<(), String> {
+pub(super) fn validate_nonblank<const N: usize>(
+    group: &str,
+    fields: [(&str, &str); N],
+) -> Result<(), String> {
     for (name, value) in fields {
         if value.trim().is_empty() {
             return Err(format!(
