@@ -42,7 +42,9 @@ impl Game {
                 };
             }
             UiAction::SellPlanet(id) => self.sell_planet(id),
-            UiAction::ScrapPlanet => self.scrap_planet(),
+            UiAction::ScrapPlanet => self.open_salvage_confirmation(),
+            UiAction::ConfirmSalvage => self.confirm_salvage(),
+            UiAction::CancelSalvage => self.cancel_salvage(),
             UiAction::ToggleHistory => self.history_open = !self.history_open,
             UiAction::CloseResearch => self.research_open = false,
             UiAction::OpenResetConfirm => self.open_reset_confirmation(),
@@ -265,22 +267,6 @@ impl Game {
                     self.mode = GameplayMode::Research;
                 }
                 self.notifications.success(message);
-                self.normalize_portfolio_view();
-                self.expanded_buyer = None;
-                self.autosave();
-            }
-            Err(message) => self.notifications.warning(message),
-        }
-    }
-
-    fn scrap_planet(&mut self) {
-        match self.session.salvage_current_planet() {
-            Ok(message) => {
-                if self.session.tutorial_step == TutorialStep::SellOrSalvage {
-                    self.session.tutorial_step = TutorialStep::OpenResearch;
-                    self.mode = GameplayMode::Research;
-                }
-                self.notifications.info(message);
                 self.normalize_portfolio_view();
                 self.expanded_buyer = None;
                 self.autosave();

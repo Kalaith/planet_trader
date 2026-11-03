@@ -111,6 +111,20 @@ For shared forecast and disclosure rules, use the [settled Plan 3 disclosure tab
 | Layout and camera | Keep fixed framing, world dominant, a single preview beside Apply and a compact tool picker. Put visible portfolio paging near or below the world; clip tool drawing and input together. |
 | Input and feedback | Make tool choice, paging, Confirm salvage and Cancel visible and touchable. Confirm recovery against the intended world; report the changed world/readings/cash and retain the result in the ledger. |
 
+#### Salvage disclosure brief — 2026-10-04
+
+This bounded Workshop disclosure implements the recovery decision above.
+
+| UI_STYLE question | Brief |
+| --- | --- |
+| Current decision | Keep the selected world or recover the disclosed credits by permanently salvaging it. |
+| Dominant focus | The named world and its exact investment, recovery and realized loss form one decision. |
+| Primary action | Put CONFIRM SALVAGE beside the financial consequences and permanent-removal notice; provide an equally discoverable CANCEL. |
+| Supporting information | Keep the world artwork and full name visible. If the minimum recovery exceeds a small investment, label the result as profit honestly. |
+| Deferred information | Dim the Workshop beneath the disclosure; tool forecasts, portfolio browsing and navigation wait until dismissal. |
+| Layout and camera | Use a centered overlay in the existing fixed composition at 1920x1080 fullscreen, Standard and Large text, with room for long names and large amounts. |
+| Input and feedback | SALVAGE opens without spending or saving. Cancel preserves the world; Confirm validates the intended world and quote, then records recovery once. Block background input and retain the result in the ledger. |
+
 ### Alien Market
 
 | UI_STYLE question | Brief |

@@ -78,7 +78,7 @@ pub(super) fn draw_active_world(ctx: &UiContext<'_>, mouse: Vec2, actions: &mut 
     if button(
         SALVAGE_BUTTON,
         &text.salvage_button,
-        true,
+        ctx.session.current_planet().is_some(),
         ButtonTone::Secondary,
         mouse,
     ) {

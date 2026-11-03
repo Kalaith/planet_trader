@@ -103,6 +103,10 @@ fn assert_authored_ui_text(data: &GameData) {
     assert_eq!(data.ui_text.settings.values.compact, "COMPACT");
     assert_eq!(data.ui_text.settings.values.large, "LARGE");
     assert_eq!(data.ui_text.workshop.preview.credits_unit, "CR");
+    assert_eq!(
+        data.ui_text.workshop.salvage.confirm_button,
+        "CONFIRM SALVAGE"
+    );
     assert_ne!(
         data.ui_text.workshop.world.empty_detail,
         data.ui_text.workshop.world.select_detail
@@ -316,6 +320,17 @@ fn invalid_ui_text_cases() -> Vec<(&'static str, Mutation)> {
             "ui_text [configuration].workshop.world.pagePosition",
             Box::new(|data| {
                 data.ui_text.workshop.world.page_position = "{first}-{last}".to_owned()
+            }),
+        ),
+        (
+            "ui_text [configuration].workshop.salvage.confirmButton",
+            Box::new(|data| data.ui_text.workshop.salvage.confirm_button.clear()),
+        ),
+        (
+            "ui_text [configuration].workshop.salvage.confirmedFeedback",
+            Box::new(|data| {
+                data.ui_text.workshop.salvage.confirmed_feedback =
+                    "Recovered from {world} using {recovery} {unit}.".to_owned()
             }),
         ),
         (

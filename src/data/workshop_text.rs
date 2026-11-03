@@ -8,6 +8,7 @@ use serde::Deserialize;
 pub struct WorkshopText {
     pub tools: WorkshopToolsText,
     pub world: WorkshopWorldText,
+    pub salvage: WorkshopSalvageText,
     pub preview: WorkshopPreviewText,
     pub tutorial: WorkshopTutorialText,
 }
@@ -42,6 +43,22 @@ pub struct WorkshopWorldText {
     pub empty_detail: String,
     pub scan_button: String,
     pub salvage_button: String,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct WorkshopSalvageText {
+    pub heading: String,
+    pub detail: String,
+    pub investment_label: String,
+    pub recovery_label: String,
+    pub realized_result_label: String,
+    pub permanence_detail: String,
+    pub cancel_button: String,
+    pub confirm_button: String,
+    pub unavailable_feedback: String,
+    pub stale_feedback: String,
+    pub confirmed_feedback: String,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -119,6 +136,7 @@ impl WorkshopText {
     pub(super) fn validate(&self) -> Result<(), String> {
         self.tools.validate()?;
         self.world.validate()?;
+        self.salvage.validate()?;
         self.preview.validate()?;
         self.tutorial.validate()
     }
@@ -167,6 +185,44 @@ impl WorkshopWorldText {
             if !self.page_position.contains(placeholder) {
                 return Err(format!(
                     "ui_text [configuration].workshop.world.pagePosition: must include {placeholder}"
+                ));
+            }
+        }
+        Ok(())
+    }
+}
+
+impl WorkshopSalvageText {
+    fn validate(&self) -> Result<(), String> {
+        validate_nonblank(
+            "workshop",
+            [
+                ("salvage.heading", self.heading.as_str()),
+                ("salvage.detail", self.detail.as_str()),
+                ("salvage.investmentLabel", self.investment_label.as_str()),
+                ("salvage.recoveryLabel", self.recovery_label.as_str()),
+                (
+                    "salvage.realizedResultLabel",
+                    self.realized_result_label.as_str(),
+                ),
+                ("salvage.permanenceDetail", self.permanence_detail.as_str()),
+                ("salvage.cancelButton", self.cancel_button.as_str()),
+                ("salvage.confirmButton", self.confirm_button.as_str()),
+                (
+                    "salvage.unavailableFeedback",
+                    self.unavailable_feedback.as_str(),
+                ),
+                ("salvage.staleFeedback", self.stale_feedback.as_str()),
+                (
+                    "salvage.confirmedFeedback",
+                    self.confirmed_feedback.as_str(),
+                ),
+            ],
+        )?;
+        for placeholder in ["{world}", "{recovery}", "{result}", "{unit}"] {
+            if !self.confirmed_feedback.contains(placeholder) {
+                return Err(format!(
+                    "ui_text [configuration].workshop.salvage.confirmedFeedback: must include {placeholder}"
                 ));
             }
         }

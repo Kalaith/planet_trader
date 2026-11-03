@@ -20,8 +20,10 @@ mod actions;
 mod capture;
 #[path = "game/capture_scene.rs"]
 mod capture_scene;
+mod salvage;
 pub use capture::gallery_planets;
 pub use capture_scene::{CaptureSceneRequest, CaptureSceneSeed};
+pub use salvage::SalvageConfirmation;
 
 /// Reports when an active, tutorial-complete market reaches its refresh interval.
 pub fn market_refresh_due(
@@ -50,6 +52,7 @@ pub struct Game {
     research_open: bool,
     research_branch: String,
     reset_open: bool,
+    salvage_confirmation: SalvageConfirmation,
     market_elapsed: f32,
     screen: AppScreen,
     settings_open: bool,
@@ -71,7 +74,7 @@ impl Game {
         ui::prepare_default_ui_font_atlas(settings.ui_text_scale).unwrap_or_else(|error| {
             panic!("Planet Trader UI font preparation failed: {error}");
         });
-        if settings.fullscreen {
+        if settings.fullscreen && !macroquad_toolkit::capture::capture_requested("PLANET_TRADER") {
             set_fullscreen(true);
         }
         let mut game = Self {
@@ -91,6 +94,7 @@ impl Game {
             research_open: false,
             research_branch: "frontier".to_owned(),
             reset_open: false,
+            salvage_confirmation: SalvageConfirmation::default(),
             market_elapsed: 0.0,
             screen: AppScreen::Home,
             settings_open: false,
@@ -106,35 +110,45 @@ impl Game {
 
     pub fn update(&mut self, dt: f32) {
         self.notifications.update(dt);
-        if self.screen == AppScreen::Gameplay
-            && self.session.game_started
-            && self.session.tutorial_step.is_complete()
-        {
-            self.market_elapsed += dt.max(0.0);
-            if market_refresh_due(
-                self.session.game_started,
-                self.session.tutorial_step.is_complete(),
-                self.market_elapsed,
-                self.data.config.buyer_refresh_seconds,
-            ) {
+        let mut actions: Vec<UiAction> = self.events.drain().collect();
+        let salvage_modal_or_opening = self.salvage_confirmation.is_open()
+            || actions
+                .iter()
+                .any(|action| matches!(action, UiAction::ScrapPlanet));
+
+        if !salvage_modal_or_opening {
+            if self.screen == AppScreen::Gameplay
+                && self.session.game_started
+                && self.session.tutorial_step.is_complete()
+            {
+                self.market_elapsed += dt.max(0.0);
+                if market_refresh_due(
+                    self.session.game_started,
+                    self.session.tutorial_step.is_complete(),
+                    self.market_elapsed,
+                    self.data.config.buyer_refresh_seconds,
+                ) {
+                    self.market_elapsed = 0.0;
+                    self.session.refresh_buyers(&self.data);
+                    self.expanded_buyer = None;
+                    self.autosave();
+                    self.notifications.info("The alien market has refreshed");
+                }
+            } else {
                 self.market_elapsed = 0.0;
-                self.session.refresh_buyers(&self.data);
-                self.expanded_buyer = None;
-                self.autosave();
-                self.notifications.info("The alien market has refreshed");
             }
-        } else {
-            self.market_elapsed = 0.0;
         }
 
-        if self.screen == AppScreen::Gameplay && is_key_pressed(KeyCode::S) {
-            self.events.push(UiAction::Save);
-        }
-        if self.screen == AppScreen::Gameplay && is_key_pressed(KeyCode::L) {
-            self.events.push(UiAction::Load);
+        if !salvage_modal_or_opening && self.screen == AppScreen::Gameplay {
+            if is_key_pressed(KeyCode::S) {
+                actions.push(UiAction::Save);
+            }
+            if is_key_pressed(KeyCode::L) {
+                actions.push(UiAction::Load);
+            }
         }
 
-        let actions: Vec<UiAction> = self.events.drain().collect();
+        actions = self.salvage_confirmation.filter_action_batch(actions);
         for action in actions {
             self.apply_action(action);
         }
@@ -158,6 +172,7 @@ impl Game {
             research_open: self.research_open,
             research_branch: &self.research_branch,
             reset_open: self.reset_open,
+            salvage_quote: self.salvage_confirmation.quote(),
             screen: self.screen,
             settings_open: self.settings_open,
             new_game_confirm: self.new_game_confirm,
@@ -282,6 +297,7 @@ impl Game {
         self.research_open = false;
         self.research_branch = "frontier".to_owned();
         self.reset_open = false;
+        self.salvage_confirmation.clear();
         self.settings_open = false;
         self.new_game_confirm = false;
         self.market_elapsed = 0.0;

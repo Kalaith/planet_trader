@@ -32,6 +32,7 @@ impl Game {
         self.reset_open = false;
         self.settings_open = false;
         self.new_game_confirm = false;
+        self.salvage_confirmation.clear();
         self.settings.ui_text_scale = text_scale;
         self.settings.reduced_motion = true;
         set_ui_text_scale(text_scale);
@@ -157,6 +158,9 @@ impl Game {
 
     fn seed_workshop_capture(&mut self, scene: &str) {
         match scene {
+            "salvage_confirm" => self.seed_salvage_confirmation(false),
+            "salvage_poor" => self.seed_salvage_confirmation(true),
+            "salvage_after" => self.seed_salvage_after_confirmation(),
             "portfolio_first"
             | "portfolio_last"
             | "portfolio_unselected"
@@ -178,6 +182,50 @@ impl Game {
                 self.session.current_planet_id = None;
             }
             _ => {}
+        }
+    }
+
+    fn seed_salvage_confirmation(&mut self, poor_recovery: bool) {
+        self.seed_salvage_portfolio(poor_recovery, 5);
+        self.salvage_confirmation
+            .open(&self.session)
+            .unwrap_or_else(|error| panic!("salvage capture quote failed: {error}"));
+    }
+
+    fn seed_salvage_after_confirmation(&mut self) {
+        self.seed_salvage_portfolio(false, 4);
+        self.salvage_confirmation
+            .open(&self.session)
+            .unwrap_or_else(|error| panic!("salvage capture quote failed: {error}"));
+        self.salvage_confirmation
+            .confirm(&mut self.session)
+            .unwrap_or_else(|error| panic!("salvage capture confirmation failed: {error}"));
+        self.normalize_portfolio_view();
+    }
+
+    fn seed_salvage_portfolio(&mut self, poor_recovery: bool, world_count: usize) {
+        let mut planets = gallery_planets(&self.data);
+        planets.truncate(world_count);
+        if let Some(selected) = planets.last_mut() {
+            selected.name = "A Long Waystation Name for the Outer-Frontier Portfolio".to_owned();
+            selected.invested_cost = 123_456_789;
+        }
+        self.session.planets = planets;
+        let selected_index = world_count - 1;
+        self.session.current_planet_id = Some(format!("gallery-{}", world_count));
+        self.inventory_scroll =
+            portfolio_page_for_world(self.session.planets.len(), Some(selected_index)).first_index;
+
+        if poor_recovery {
+            self.session.credits = 0;
+            for buyer in &mut self.session.alien_buyers {
+                buyer.temp_range = [1_000.0, 1_001.0];
+                buyer.atmo_range = [1_000.0, 1_001.0];
+                buyer.water_range = [1_000.0, 1_001.0];
+                buyer.grav_range = [1_000.0, 1_001.0];
+                buyer.rad_range = [1_000.0, 1_001.0];
+                buyer.bio_range = [1_000.0, 1_001.0];
+            }
         }
     }
 

@@ -13,8 +13,8 @@ pub use engineering::{
 };
 pub use ui_text::{PhaseTabText, SettingRowText, SettingValues, SettingsText, ShellText, UiText};
 pub use workshop_text::{
-    WorkshopAxesText, WorkshopColumnsText, WorkshopPreviewText, WorkshopText, WorkshopToolsText,
-    WorkshopTutorialText, WorkshopUnitsText, WorkshopWorldText,
+    WorkshopAxesText, WorkshopColumnsText, WorkshopPreviewText, WorkshopSalvageText, WorkshopText,
+    WorkshopToolsText, WorkshopTutorialText, WorkshopUnitsText, WorkshopWorldText,
 };
 
 /// Stable keys used to store species knowledge.

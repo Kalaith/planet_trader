@@ -69,6 +69,11 @@ Standard and Large text, visible touch controls and fullscreen entry/re-entry
 must be verified at that size. This is the development target; the remaining
 UI work and fresh verification are tracked below.
 
+Agent verification preference (2026-10-04): keep testing headless, hidden, or
+inside the web preview. Do not launch fullscreen windows or invoke browser
+fullscreen controls. Hidden captures can render at 1920x1080; physical
+fullscreen and touch acceptance remain open until separately observed.
+
 The [Phase 1 screen decision briefs](docs/PHASE_1_DESIGN.md#screen-decision-briefs--2026-10-02)
 record the intended Acquire, Workshop, Alien Market, Research and Company
 decisions without marking planned UI work as shipped.

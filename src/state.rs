@@ -13,10 +13,13 @@ use std::collections::HashMap;
 mod forecast;
 #[path = "state/progression.rs"]
 mod progression;
+#[path = "state/salvage.rs"]
+mod salvage;
 #[path = "state/terraforming.rs"]
 mod terraforming;
 pub use forecast::*;
 pub use progression::*;
+pub use salvage::*;
 pub use terraforming::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
@@ -431,47 +434,6 @@ impl GameSession {
         ))
     }
 
-    pub fn salvage_current_planet(&mut self) -> Result<String, String> {
-        self.require_started()?;
-        let planet_id = self
-            .current_planet_id
-            .clone()
-            .ok_or_else(|| "No planet selected to salvage.".to_owned())?;
-        let (name, purchase_cost, invested_cost) = {
-            let planet = self
-                .planets
-                .iter()
-                .find(|planet| planet.id == planet_id)
-                .ok_or_else(|| "That planet is no longer in your inventory.".to_owned())?;
-            (
-                planet.name.clone(),
-                planet.purchase_price,
-                investment_cost(planet),
-            )
-        };
-        let salvage_price = salvage_value_for_investment(invested_cost);
-        let profit = salvage_price - invested_cost;
-        self.credits += salvage_price;
-        self.stats.planets_salvaged += 1;
-        self.stats.total_revenue += salvage_price;
-        self.stats.total_profit += profit;
-        self.record_trade(TradeRecord {
-            transaction_type: "salvage".to_owned(),
-            planet_id: planet_id.clone(),
-            planet_name: name.clone(),
-            buyer_name: Some("Salvage Broker".to_owned()),
-            purchase_cost,
-            invested_cost,
-            sale_price: salvage_price,
-            profit,
-            compatibility: 0.0,
-            knowledge_award: 0,
-        });
-        self.planets.retain(|planet| planet.id != planet_id);
-        self.current_planet_id = None;
-        Ok(format!("Salvaged {} for {} CR", name, salvage_price))
-    }
-
     fn record_trade(&mut self, record: TradeRecord) {
         const MAX_HISTORY: usize = 50;
         self.trade_history.push(record);
@@ -613,10 +575,6 @@ fn reputation_for_sale(profit: i64, compatibility_score: f32) -> i64 {
     let quality = (compatibility_score.clamp(0.0, 1.0) * 10.0).round() as i64;
     let profit_bonus = (profit.max(0) / 2_000).min(8);
     4 + quality + profit_bonus
-}
-
-fn salvage_value_for_investment(invested_cost: i64) -> i64 {
-    ((invested_cost.max(0) as f32) * 0.25).round().max(100.0) as i64
 }
 
 fn investment_cost(planet: &Planet) -> i64 {

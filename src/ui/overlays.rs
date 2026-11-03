@@ -2,6 +2,16 @@ use super::*;
 
 #[path = "overlays/purchase.rs"]
 mod purchase;
+#[path = "overlays/salvage.rs"]
+mod salvage;
+
+pub(super) fn draw_salvage_confirmation(
+    ctx: &UiContext<'_>,
+    mouse: Vec2,
+    actions: &mut Vec<UiAction>,
+) {
+    salvage::draw_salvage_confirmation(ctx, mouse, actions);
+}
 
 pub(super) fn draw_purchase_modal(ctx: &UiContext<'_>, mouse: Vec2, actions: &mut Vec<UiAction>) {
     purchase::draw_purchase_modal(ctx, mouse, actions);

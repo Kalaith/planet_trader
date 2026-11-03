@@ -76,6 +76,19 @@
       "scanButton": "SCAN CONTRACTS",
       "salvageButton": "SALVAGE"
     },
+    "salvage": {
+      "heading": "SALVAGE RECOVERY",
+      "detail": "Review the recovery and final profit or loss before choosing.",
+      "investmentLabel": "TOTAL INVESTMENT",
+      "recoveryLabel": "RECOVERED CREDITS",
+      "realizedResultLabel": "REALIZED PROFIT / LOSS",
+      "permanenceDetail": "Confirming removes this world from your portfolio permanently.",
+      "cancelButton": "CANCEL",
+      "confirmButton": "CONFIRM SALVAGE",
+      "unavailableFeedback": "Select an owned world before opening salvage.",
+      "staleFeedback": "This recovery quote is no longer valid. Open SALVAGE again to review the selected world.",
+      "confirmedFeedback": "{world} recovered for {recovery} {unit}. Realized profit or loss: {result} {unit}."
+    },
     "preview": {
       "heading": "INTERVENTION PREVIEW",
       "noToolTitle": "SELECT A TOOL",

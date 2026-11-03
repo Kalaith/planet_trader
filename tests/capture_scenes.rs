@@ -114,6 +114,9 @@ fn standard_and_large_names_share_scene_presets() {
 #[test]
 fn workshop_capture_presets_cover_preview_states_at_both_sizes() {
     for scene in [
+        "salvage_confirm",
+        "salvage_poor",
+        "salvage_after",
         "workshop_multi",
         "workshop_poor",
         "workshop_bounds",
@@ -139,6 +142,9 @@ fn workshop_capture_presets_cover_preview_states_at_both_sizes() {
         CaptureSceneSeed::for_scene("tutorial_workshop").tutorial_step,
         TutorialStep::UseTool
     );
+    for scene in ["salvage_confirm", "salvage_poor", "salvage_after"] {
+        assert!(CaptureSceneRequest::for_scene(scene).seed.planet_demo);
+    }
 }
 
 #[test]

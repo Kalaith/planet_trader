@@ -6,7 +6,7 @@ use crate::state::{
     company_rank, compatibility, compatibility_matches, contract_option_count,
     knowledge_award_for_matches, market_trend_percent, potential_profit, projected_research_points,
     sale_price, tool_cost, tool_intensity_is_available, tool_is_locked, AlienBuyer, GameSession,
-    Planet, ToolIntensity, TutorialStep, KNOWLEDGE_FIELDS,
+    Planet, SalvageQuote, ToolIntensity, TutorialStep, KNOWLEDGE_FIELDS,
 };
 use macroquad::prelude::*;
 use macroquad_toolkit::prelude::*;
@@ -91,6 +91,8 @@ pub enum UiAction {
     ToggleBuyer(u64),
     SellPlanet(u64),
     ScrapPlanet,
+    ConfirmSalvage,
+    CancelSalvage,
     ToggleHistory,
     CloseResearch,
     CompleteResearch(String),
@@ -119,6 +121,7 @@ pub struct UiContext<'a> {
     pub research_open: bool,
     pub research_branch: &'a str,
     pub reset_open: bool,
+    pub salvage_quote: Option<&'a SalvageQuote>,
     pub screen: AppScreen,
     pub settings_open: bool,
     pub new_game_confirm: bool,
@@ -131,6 +134,17 @@ pub struct UiContext<'a> {
 pub fn draw_game_ui(ctx: UiContext<'_>) -> Vec<UiAction> {
     let mut actions = Vec::new();
     let mouse = ctx.ui.mouse_position();
+
+    if ctx.salvage_quote.is_some() {
+        if ctx.planet_gallery {
+            draw_planet_gallery(&ctx);
+        } else if ctx.screen == AppScreen::Gameplay {
+            let mut ignored_actions = Vec::new();
+            deck::draw_deck(&ctx, mouse, &mut ignored_actions);
+        }
+        overlays::draw_salvage_confirmation(&ctx, mouse, &mut actions);
+        return actions;
+    }
 
     if ctx.planet_gallery {
         draw_planet_gallery(&ctx);
