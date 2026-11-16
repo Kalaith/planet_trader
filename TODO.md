@@ -1,305 +1,47 @@
-# Planet Trader implementation tasks
+# Planet Trader TODO
 
-Execution order, dependencies, and release acceptance are in the
-[milestone completion plans](docs/MILESTONE_PLANS.md). The six existing Phase 1
-delivery names and the outstanding task IDs below are preserved; no completion
-status changed during planning.
+Reviewed 2026-11-16 against the current source and project plans. Agent-only work,
+ordered by priority: P1 fixes/reliability, then P2 improvements. Verification uses
+local builds and agent-driven input; investigation items are not confirmed bugs.
 
-Display decision (2026-10-02): this stage targets **1920x1080 fullscreen only**.
-Normal and minimum acceptance sizes are both 1920x1080; retain Standard/Large
-text and visible touch controls. The audit observations below retain their
-historical dimensions, while future checks use this selected target.
+The selected presentation target remains 1920x1080 with Standard/Large text.
+Source paths are relative to the game repository.
 
-## UI_STYLE review — 2026-09-20
+- [ ] **P1 — UI-02: Verify authoritative Workshop forecasts.** Use agent-driven local browser input
+  against `src/ui/workshop/` for every unlocked intensity, multi-effect tools, credit shortages, and
+  environmental limits. Compare the complete disclosed forecast to resulting state; fix only
+  reproduced discrepancies.
 
-### Evidence, scope, and implementation order
+- [ ] **P1 — UI-03/UI-05: Finish salvage and portfolio interaction proof.** Salvage confirmation and
+  owned-world paging are implemented. Exercise cancel/confirm, repeated input, last-item removal,
+  selection recovery, and save/reload through `src/game/actions.rs` and Workshop views; preserve
+  cash/world state on cancellation.
 
-This is an audit of source at `12be2b7` against the updated local shared
-`AGENTS.md`, `UI_STYLE.md`, `CODE_STANDARDS.md`, and
-`GAME_DEVELOPMENT_GUIDE.md`. Also read `README.md`, `docs/PHASE_1_DESIGN.md`,
-`docs/PHASE_1_COMPARISON.md`, and `docs/KNOWLEDGE_AND_PRECISION_REBUILD.md`.
-No project `PROJECT_AGENTS.md` or separately named GDD was found; the design
-and rebuild documents supply the game direction.
+- [ ] **P1 — UI-01/UI-07: Complete Market's decision layout.** In `src/ui/market_deck.rs`, put cash,
+  eligibility, price, and the selected world's comparison beside Close Deal. Explain buyer rotation
+  and blocked sales without nested duplicate facts.
 
-Visually inspected existing 1280x720 captures in `docs/verification/`:
-`ui_home.png`, `ui_acquisition.png`, `ui_contracts.png`, `ui_gameplay.png`
-(empty Workshop), `ui_biosphere.png`, `ui_advanced.png`, `ui_market.png`,
-`ui_research.png`, `ui_company.png`, and `ui_tutorial_market.png`.
-These are historical evidence, not fresh captures of the current checkout.
-Some artwork differs between captures. Code corroborates the layout findings
-below; screenshot observations are explicitly attributed to those captures.
-Earlier documents' walkthrough claims are retained as history, not claimed
-as verification performed in this audit. No live game, browser, touch, resize,
-or new capture was run. No runtime changes or publishing are part of this pass.
+- [ ] **P1 — UI-09: Finish Company save/history controls.** Refine `src/ui/company.rs` so Save/Load
+  and history are reachable, errors remain actionable, and the record does not compete with the
+  current transaction. Keep save management separate from reset/new-company confirmation.
 
-Retain the successful separation into focused modes, the large planet/scanner
-art, contextual tool selection, hidden research nodes, visible action buttons,
-autosaving, and reset/new-company confirmations. This is a menu-driven game:
-the comparison and decision area can dominate; it does not need an invented
-pan/zoom control. The camera is the toolkit's fixed 1280x720 `VirtualUi`
-letterbox camera, and planets have explicit radii in screen composition.
-No camera picking defect was demonstrated.
+- [ ] **P2 — UI-06/UI-10: Finish acquisition and research comparisons.** Recompose
+  `src/ui/acquisition.rs`, purchase overlays, and `src/ui/research.rs` around one selected
+  offer/capability with exact cost, prerequisites, unknown information, and consequences.
 
-Implement in the order below: composition contract and shared hierarchy,
-Workshop decision safety, fullscreen/touch access, then the remaining phase
-refinements. UI-03 through UI-10 depend on UI-01/UI-02's layout decisions;
-apply UI-04's fullscreen metrics throughout them. Finish each useful slice
-with its own validation and commit. Existing touch/LOAD tasks are merged
-below, not duplicated. The previous TODO had no checked completion entries;
-all other outstanding work is retained in the final section.
+- [ ] **P2 — UI-08: Retire completed coaching and retain Help.** Tie tutorial guidance to actual
+  actions and current visible labels in `src/ui/tutorial.rs`; let returning players reopen the
+  relevant explanation.
 
-### Verified findings and implementation tasks
+- [ ] **P2 — Centralize rank and sale rules.** Remove rank-progress/sale-eligibility duplication
+  between `src/ui/company.rs`, `src/ui/market_deck.rs`, and state logic; render named results from
+  the authoritative rule.
 
-- [ ] **UI-01 — Finish the phase compositions and contextual cash placement.**
-  **Screens/files:** Gameplay mode bodies and their shared shell integration.
-  **Remaining:** Apply the [accepted seven-part screen briefs](docs/PHASE_1_DESIGN.md#screen-decision-briefs--2026-10-02)
-  inside the remaining modes. Market still uses one quiet header cash line;
-  move it beside the sale decision as that screen is recomposed.
-  Finish Company save management under UI-09. Preserve the shared shell's quiet
-  tabs, visible Settings/Home and separation from spending/recovery actions.
-  Remove remaining mode-body duplication and give each decision useful space.
-  **Acceptance:** Within a glance, each mode has one obvious decision focus and
-  at most 2–3 strongly emphasized regions. Save/settings never outrank Scan,
-  Apply, Acquire, or Close Deal; costs and navigation remain discoverable.
-  **Verify:** Compare all five modes at 1920x1080 fullscreen,
-  including an owned world and an empty portfolio. Tap through modes,
-  Settings, Home, and the Company save controls without a keyboard.
+- [ ] **P2 — Finish typed configuration and copy.** Externalize remaining generation,
+  sale/salvage/research rewards, rank thresholds, contract counts, labels, and feedback. Preserve
+  the accepted engineering forecasts and semantic validators.
 
-- [ ] **UI-02 — Complete live Workshop intervention proof.**
-  **Screens/files:** `src/ui/workshop/`, authoritative intervention forecast,
-  and [Workshop preview evidence](docs/work_orders/PLAN3_WORKSHOP_PREVIEW.md).
-  **Remaining:** Verify the implemented complete preview through the broader
-  browser, touch and human protocol. Include a multi-effect advanced tool,
-  every unlocked intensity, insufficient credits and environmental limits.
-  **Acceptance:** A player can predict all disclosed consequences and cash cost
-  before applying a tool, understands why an action is blocked, and can see
-  the planet, changed values, and primary action together. No full forecast is
-  repeated in two regions; the empty state has one useful next action.
-  **Verify:** At 1920x1080 fullscreen, compare actual resulting values with the
-  preview; preserve uncertainty rather than promising an exact early outcome.
-
-- [ ] **UI-03 — Disclose and confirm salvage recovery.**
-  **Screens/files:** Owned-world Workshop; `src/ui/workshop/world.rs`,
-  `src/game/actions.rs` (`ScrapPlanet`),
-  `src/state.rs::{salvage_current_planet, salvage_value_for_investment}`.
-  **Remaining:** SALVAGE is now separate from navigation, but still immediately
-  removes the world and autosaves. On selection, show the world,
-  invested amount, exact recovered credits and loss from the authoritative
-  calculation, then distinct Confirm salvage and Cancel controls. Preserve
-  access when the player cannot afford tools or find a compatible buyer.
-  **Acceptance:** Players can find recovery without guessing, know the loss
-  before commitment, and cannot confuse navigation with an irreversible sale.
-  Cancel preserves the world and credits; confirmation updates the ledger.
-  **Verify:** Touch open/cancel/confirm at 1920x1080 fullscreen with zero spare credits,
-  no eligible buyer, and multiple owned worlds; verify the intended world is
-  removed exactly once and the next selection/recovery path remains available.
-
-- [ ] **UI-04 — Compose a readable 1920x1080 fullscreen layout.**
-  **Screens/files:** All modes, purchase/settings/reset overlays;
-  `src/game.rs::draw`, `src/ui.rs` logical dimensions, screen renderers,
-  `src/ui/settings.rs`, toolkit `src/ui/layout.rs::VirtualUi` integration.
-  **Remaining:** Other mode bodies still contain 8–10 logical-pixel labels.
-  The shared shell, Settings and Workshop now use
-  readable metrics and 32-or-larger logical targets. README declares the
-  selected fullscreen size; browser fullscreen and touch proof remain open.
-  **Change:** Extend the shared shell/Settings metrics through each mode and
-  remaining overlay at the selected 1920x1080 fullscreen-only target. Verify
-  browser fullscreen entry/re-entry and effective touch targets of at least
-  44x44 CSS pixels. Reflow/collapse secondary
-  inspectors or present them as separate views before shrinking the core
-  decision. Keep layout/hit testing in common logical coordinates
-  through toolkit helpers; assess missing shared fullscreen capabilities there
-  before writing local equivalents. Size text areas for Large text (1.15), long
-  names, high balances, warnings, and expanded descriptions.
-  **Acceptance:** At 1920x1080 fullscreen, costs and requirement ranges are readable,
-  primary actions and dismissals are reachable, and no text/control overlap
-  appears at any text setting. Touch targets meet the chosen effective size
-  after scaling; large empty letterbox space is not treated as usable content.
-  **Verify:** Native and actual browser canvases at 1920x1080 fullscreen;
-  test DPR/display scaling, fullscreen entry/re-entry, Standard/Large text,
-  long labels and large values. Tap screen edges, modal close, tabs, and row
-  selections after fullscreen entry/re-entry.
-
-- [ ] **UI-05 — Verify portfolio and tool navigation with touch.**
-  **Screens/files:** `src/ui/workshop/{world,layout,picker}.rs`,
-  `src/ui.rs::add_wheel_scroll_action`, and game scroll action handling.
-  **Remaining:** Complete the live browser/touch protocol below. Visible
-  Previous/Next paging, range/count, disabled ends and transition reconciliation
-  are implemented and covered by policy/input tests and Standard/Large native
-  captures; see [the paging work order](docs/work_orders/PLAN3_PORTFOLIO_PAGING.md).
-  Preserve explicit activation and manual browsing, matching drawing/input
-  clipping, bounded tool buttons and wheel routing by mode and list bounds.
-  **Acceptance:** A touch player can select the fourth and later worlds and
-  every unlocked tool. Scrolling never selects a hidden row or overlaps headers,
-  intensity controls, or the primary action.
-  **Verify:** 1920x1080 fullscreen with at least five worlds and all 16 tools; expand
-  first/middle/last rows, page both directions, switch modes, sell/salvage a
-  world and return. Use only visible controls first, then check wheel parity.
-
-- [ ] **UI-06 — Make acquisition comparisons clearer without the nested fact cards.**
-  **Screens/files:** Acquire and three/five-offer purchase view;
-  `src/ui/acquisition.rs`, `src/ui/overlays/purchase.rs::{draw_purchase_modal,
-  draw_scan_stats}`.
-  **Observed:** `ui_contracts.png` gives six environmental facts individual
-  bordered cards inside a bordered scan panel and outer modal. The route
-  estimate can show a positive margin for a 2/6 match without explicitly saying
-  the world cannot yet sell. `draw_scan_stats` always says composition analysis
-  is locked, regardless of earned research. Acquire repeats capital and contract
-  count and shows permanent scanner status labels beside its strong primary button.
-  **Change:** Preserve the large selected-world view and clear offer selection,
-  but replace six nested cards with an aligned environmental comparison. Remove
-  redundant scanner labels/counts and capital duplicates under UI-01. Keep
-  price/reserve beside Acquire, and label sub-4/6 routes as not sale-eligible:
-  the shown margin excludes future engineering. Replace the unconditional lock
-  prose with actual research-gated information or a contextual discovery hint.
-  **Acceptance:** Players distinguish price, remaining engineering cash, and
-  hypothetical return from an executable sale; selected world and primary action
-  dominate without a box around every fact. Earned analysis never says locked.
-  **Verify:** At 1920x1080 fullscreen, touch through all five offers and close/reopen;
-  compare affordable/unaffordable, 2/6 and 4/6 routes, beginner and researched
-  states. Confirm essential uncertainty and reserve warnings remain visible.
-
-- [ ] **UI-07 — Focus Market on eligibility and comparison, with honest rotation feedback.**
-  **Screens/files:** Market before/after buyer selection and refresh;
-  `src/ui/market_deck.rs::{draw_world, draw_buyers, draw_deal}`,
-  `src/game.rs::update`, `src/ui.rs::best_market_route`.
-  **Observed:** `ui_market.png` repeats environmental values in the world profile
-  and selected buyer comparison. RP/knowledge details appear on every offer,
-  while the selected deal emphasizes cash. BEST PAYOUT is calculated over all
-  buyers without eligibility, unlike the compatibility-first Workshop route.
-  Refresh clears the selection and emits a toast; there is no persistent market
-  timing state in the current renderer (the old timer helper is test-only).
-  **Change:** Give the buyer comparison and selected deal most of the useful
-  area; collapse duplicate world stats when the same values appear beside buyer
-  ranges. Keep compact match/payout summaries in the offer list; put detailed
-  RP/knowledge rewards and margin next to Close Deal on selection. Distinguish
-  highest hypothetical payout from best currently eligible sale, or remove the
-  recommendation badge. Add a quiet refresh countdown/state near the live offers
-  and concise temporary feedback when selection expires; keep the new selection
-  requirement explicit. Replace permanent coaching prose with first-use help.
-  **Acceptance:** Players can compare valid choices, see all rewards before
-  selling, and understand why a quote disappeared without reading a fleeting
-  toast. Current state remains visible; event prose fades. Requirement failures
-  use text/symbols as well as color; no ineligible buyer looks sale-ready.
-  **Verify:** 1920x1080 fullscreen with no selection, 3/6 vs 4/6 eligibility, negative
-  margin, and highest-payout-but-ineligible buyer. Exercise touch selection and
-  hold/return, then wait through a real refresh during inspection and confirm
-  no stale offer can be accepted. Preserve tutorial's existing refresh pause.
-
-- [ ] **UI-08 — Make orientation contextual, dismissible, and tied to actual controls.**
-  **Screens/files:** All tutorial steps and ordinary help;
-  `src/ui/tutorial.rs::{draw_tutorial, draw_coach, draw_acquire_hint}`,
-  `src/game.rs` tutorial/mode actions, settings, README and `game_page.json`.
-  **Observed:** `ui_tutorial_market.png` places the coach over the buyer heading
-  and part of the deal heading. Coach positioning uses fixed coordinates and
-  high/low placement, regardless of current mode. BuyPlanet says only "scan
-  control below"; there is no dismiss/skip action. Completed instructions do
-  disappear and Orientation can already be reopened—preserve these behaviors.
-  **Change:** Derive anchors from the same layout rectangles as their targets;
-  show the hint only in the relevant mode, or provide a visible route back to
-  that mode. Reserve coach space so requirements/costs/actions remain visible.
-  Name SCAN FOR PLANET CONTRACTS exactly and add Dismiss/Resume help without
-  losing progress. Remove routine repeated explanatory prose in Workshop,
-  Market and Research once learned. Remove player-facing PHASE 1 labels from
-  Home/Settings during this copy pass, retaining the game's identity.
-  **Acceptance:** Touch-only learners always know the next visible control;
-  they can leave and resume orientation, and experienced players can dismiss it.
-  No help message masks information needed to perform its instruction.
-  **Verify:** 1920x1080 fullscreen and both text settings; complete New Company → scan → inspect
-  → acquire → select → buyer → apply → sale or salvage → research. Navigate
-  away mid-step, close the purchase view, save/load, dismiss and resume help.
-
-- [ ] **UI-09 — Restore accessible save/history controls and use Company as a readable record.**
-  **Screens/files:** Company, history, settings and save feedback;
-  `src/ui/company.rs::{draw_ledger, draw_company_controls, draw_knowledge}`,
-  `src/ui/overlays.rs::draw_history_modal`, `src/game.rs` persistence/actions,
-  `src/ui/deck.rs::draw_mode_bar`, README and `game_page.json`.
-  **Remaining:** LOAD is keyboard-only. Company shows four transactions; the eight-row history modal
-  has no opening action emitted by current screen controls. Older retained
-  transactions therefore have no visible route. Company summary/progress facts
-  still need consolidation. All five knowledge tracks appear before discovery.
-  The misleading shell autosave label has been removed; actual save-result
-  feedback still belongs in this slice.
-  **Change:** Add a separate quiet save-management group with Save, Load and
-  existing confirmed reset; disable Load with a clear reason when unavailable.
-  Add View ledger with touch paging/scrolling over all retained records and
-  selectable details for cash flow, investment, profit and knowledge award.
-  Consolidate repeated company metrics; reveal knowledge detail when earned or
-  explicitly inspected. Track actual save status so a failed write leaves a
-  visible retry/recovery route; successful event feedback should expire.
-  Update control documentation, including Settings copy, to the shipped labels.
-  **Acceptance:** A player can load and inspect earlier outcomes without a
-  keyboard and understand transactions after toasts disappear. Save existence
-  is never presented as proof the current state was saved. Gameplay accounting
-  and save/navigation controls have distinct visual groups.
-  **Verify:** At 1920x1080 fullscreen, touch Save → change state → Load, absent/corrupt
-  save and failed-write paths, cancel/confirm reset, and page beyond eight ledger
-  entries. Check first-company vs discovered-knowledge views and a sale/salvage
-  after its notification expires. Use a disposable save for destructive checks.
-
-- [ ] **UI-10 — Keep Research focused on the next capability and its precise blockers.**
-  **Screens/files:** Early/discovered/completed/blocked Research;
-  `src/ui/research.rs::{draw_research_lab, draw_branches, draw_nodes,
-  draw_node_card}`, research JSON and state prerequisite helpers.
-  **Observed:** `ui_research.png` gives five undiscovered-field rows permanent
-  space, repeats the active branch knowledge total, and uses tiny reveal/cost
-  copy. Disabled buttons say PREREQUISITE or NEED FUNDS without naming the
-  missing research or which currency is short. "KN available" suggests a
-  spendable balance even though knowledge is non-spendable.
-  **Change:** Keep known branches and the next actionable capability prominent;
-  consolidate unknown branches behind a visible discovery disclosure while
-  retaining an initial concise hint. Show completed-node details on request.
-  Name required research and exact RP/credit shortages beside blocked actions,
-  retain costs/revealed capability before purchase, and label knowledge as earned
-  progress rather than available funds. Remove repeated active-branch totals and
-  decorative heading layers before resizing content under UI-04.
-  **Acceptance:** Players know what to work toward and why research is blocked
-  without opening unrelated screens. Early play does not present a wall of
-  unknown systems; earned branches remain easy to find and inspect by touch.
-  **Verify:** 1920x1080 fullscreen and both text settings with only frontier known, all branches
-  discovered, completed nodes, each currency shortage, unmet prerequisites and
-  long reveal text. Tap discovery disclosure, branch selection, research and
-  return; verify the newly unlocked tool/intensity is discoverable in Workshop.
-
-### Further inspection required — not established defects
-
-- [ ] **UI-11 — Verify live feedback, modal input isolation, and the complete fullscreen journey.**
-  **Screens/files:** Published browser/native build; `src/game.rs::draw/update`,
-  `src/ui.rs::draw_game_ui`, capture setup in `src/game/capture_scene.rs` and
-  `Game::begin_capture_scene`, relevant screen renderers.
-  **Inspection gaps:** Historical screenshots cannot establish touch behavior,
-  Large-text fit, effective minimum sizes, pointer alignment, action timing or
-  modal input isolation. Notifications draw after the virtual camera ends with
-  a fixed `(-490, 0)` offset: small-screen clipping/overlap is a risk to inspect,
-  not a visually verified defect. The capture harness now supports Standard
-  and Large scenes; remaining mode and dense-state coverage is still required.
-  Input queues and overlapping coach/modal
-  states need live checks rather than inferred click-through claims.
-  **Work:** After each affected slice, exercise real controls, inspect notification
-  placement during purchase/tool/research/sale/save failures and market rotation,
-  and check that background actions cannot fire through overlays. If reproduced,
-  fix placement with viewport-aware toolkit layout and isolate modal input.
-  Capture actual supported states at 1920x1080 fullscreen with Standard/Large text,
-  empty/dense portfolios, five offers, advanced tools, blocked research and
-  recovery. Use deterministic harness scenes where useful, but verify interactions
-  in the browser. Store captures directly in `docs/verification/`, replacing the
-  same screen/state images; document dimensions and interaction results.
-  **Acceptance:** Evidence covers UI_STYLE §9, including 2–3 attention regions,
-  useful framing, readable costs, touch discovery/dismissal, persistent result
-  comprehension, and no hidden/overlapping actions. Label any remaining untested
-  device/browser cases honestly. Run `.\publish.ps1` without parameters after
-  meaningful implementation changes and record its result; screenshots or a
-  compile alone do not establish usability. This audit does not claim that run.
-
-## Retained code-standards implementation tasks
-
-These remain separate from the UI review. Test migration and semantic validation
-are accepted in Plan 6. Preserve those regressions and the 800-line source gate
-when expanding automated behavior coverage. Pure layout changes primarily need
-visual/interaction checks rather than tests mirroring drawing code.
-
-- [ ] Move remaining hardcoded economy and progression configuration from `src/state.rs` and `src/state/progression.rs` into typed JSON under `assets/`: generation ranges, sale/salvage/research rewards, rank thresholds and contract counts. Preserve the accepted validated engineering rules and analysis references (§5.3).
-- [ ] Move player-facing labels, tutorial prompts, notifications, error templates, rank/knowledge names, and discovery hints from `src/ui/**`, `src/game.rs`, and `src/state/**` into JSON loaded through the toolkit. Keep visible control labels and tutorial references consistent (§5.3, §7.5).
-- [ ] Extract cohesive helpers from the remaining functions exceeding 100 lines, including purchase-modal, acquisition/market, history and research rendering. Preserve accepted shared shell/Settings, action/capture and Workshop extractions and the empty-exception 800-line source gate (§2.2, §4.1).
-- [ ] Centralize rank-progress and sale-eligibility calculations currently duplicated in `src/ui/company.rs` and `src/ui/market_deck.rs` with their state rules. Return named rank/sale results; keep renderers reading results and emitting intents. Named intervention forecasts are accepted (§4.4, §5.1, §7.1).
-- [ ] Add missing module-purpose `//!` comments to the remaining child modules under `src/ui/` (§9.2).
+- [ ] **P2 — UI-04/UI-11: Verify the complete 1080p journey.** Use a headless 1920x1080 canvas with
+  Standard/Large text and agent input for all modes, Help, Settings, purchase/reset/salvage dialogs,
+  and recovery. Reproduce rendering/picking discrepancies before changing layout; refresh affected
+  evidence and split remaining long render functions as needed.
