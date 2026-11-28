@@ -3,7 +3,7 @@ use super::*;
 pub(super) fn draw_company(ctx: &UiContext<'_>, mouse: Vec2, actions: &mut Vec<UiAction>) {
     draw_company_floor();
     let stats = &ctx.session.stats;
-    let (rank, next_rank) = company_rank(ctx.session.reputation);
+    let rank = company_rank(ctx.session.reputation);
 
     draw_ui_text_ex(
         "COMPANY COMMAND",
@@ -12,13 +12,13 @@ pub(super) fn draw_company(ctx: &UiContext<'_>, mouse: Vec2, actions: &mut Vec<U
         TextStyle::new(13.0, Color::new(0.42, 0.82, 0.94, 1.0)).params(),
     );
     draw_ui_text_ex(
-        rank,
+        rank.name,
         40.0,
         203.0,
         TextStyle::new(30.0, dark::TEXT_BRIGHT).params(),
     );
     draw_ui_text_ex(
-        if ctx.session.reputation >= 120 {
+        if rank.next.is_none() {
             "Highest brokerage tier achieved"
         } else {
             "Build reputation through compatible, profitable contracts"
@@ -27,7 +27,7 @@ pub(super) fn draw_company(ctx: &UiContext<'_>, mouse: Vec2, actions: &mut Vec<U
         228.0,
         TextStyle::new(10.0, dark::TEXT_DIM).params(),
     );
-    draw_rank_progress(ctx.session.reputation, next_rank);
+    draw_rank_progress(ctx.session.reputation, &rank);
 
     let metrics = [
         (
@@ -118,21 +118,11 @@ fn draw_company_floor() {
     );
 }
 
-fn draw_rank_progress(reputation: i64, next_rank: i64) {
-    let start = if reputation >= 120 {
-        120
-    } else if reputation >= 60 {
-        60
-    } else if reputation >= 25 {
-        25
-    } else {
-        0
-    };
-    let progress = if reputation >= 120 {
-        1.0
-    } else {
-        (reputation.saturating_sub(start)) as f32 / next_rank.saturating_sub(start).max(1) as f32
-    };
+fn draw_rank_progress(reputation: i64, rank: &CompanyRank) {
+    let progress = rank.next.map_or(1.0, |(_, target)| {
+        reputation.saturating_sub(rank.minimum) as f32
+            / target.saturating_sub(rank.minimum).max(1) as f32
+    });
     let bar = Rect::new(742.0, 185.0, 476.0, 8.0);
     draw_rectangle(
         bar.x,
@@ -154,11 +144,10 @@ fn draw_rank_progress(reputation: i64, next_rank: i64) {
         171.0,
         TextStyle::new(8.0, dark::TEXT_DIM).params(),
     );
-    let standing = if reputation >= 120 {
-        "MAXIMUM".to_owned()
-    } else {
-        format!("{} / {} REP", reputation, next_rank)
-    };
+    let standing = rank.next.map_or_else(
+        || "MAXIMUM".to_owned(),
+        |(name, target)| format!("{name}: {reputation} / {target} REP"),
+    );
     draw_text_right(
         &standing,
         bar.right(),

@@ -58,12 +58,28 @@ impl GameSession {
     }
 }
 
-pub fn company_rank(reputation: i64) -> (&'static str, i64) {
-    match reputation.max(0) {
-        0..=24 => ("Frontier Startup", 25),
-        25..=59 => ("Established Broker", 60),
-        60..=119 => ("Renowned Terraformer", 120),
-        _ => ("Stellar Institution", 120),
+pub struct CompanyRank {
+    pub name: &'static str,
+    pub minimum: i64,
+    pub next: Option<(&'static str, i64)>,
+}
+
+pub fn company_rank(reputation: i64) -> CompanyRank {
+    const RANKS: [(&str, i64); 4] = [
+        ("Frontier Startup", 0),
+        ("Established Broker", 25),
+        ("Renowned Terraformer", 60),
+        ("Stellar Institution", 120),
+    ];
+    let index = RANKS
+        .iter()
+        .rposition(|(_, minimum)| reputation.max(0) >= *minimum)
+        .unwrap_or(0);
+    let (name, minimum) = RANKS[index];
+    CompanyRank {
+        name,
+        minimum,
+        next: RANKS.get(index + 1).copied(),
     }
 }
 
