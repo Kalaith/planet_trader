@@ -79,6 +79,11 @@ pub fn compatibility_matches(score: f32) -> u32 {
     (score.clamp(0.0, 1.0) * 6.0).round() as u32
 }
 
+/// A buyer accepts a world when at least four of its six requirements match.
+pub fn sale_is_eligible(score: f32) -> bool {
+    compatibility_matches(score) >= 4
+}
+
 pub fn knowledge_award_for_matches(matches: u32) -> u32 {
     match matches {
         6.. => 3,

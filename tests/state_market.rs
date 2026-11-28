@@ -5,7 +5,7 @@ use state_data::test_data;
 #[path = "support/state_data.rs"]
 mod state_data;
 
-use planet_trader::state::{sale_price, GameSession};
+use planet_trader::state::{compatibility, compatibility_matches, sale_price, GameSession};
 
 #[test]
 fn sale_requires_four_matching_requirements_and_removes_planet() {
@@ -16,7 +16,16 @@ fn sale_requires_four_matching_requirements_and_removes_planet() {
     let id = session.planet_options[0].id.clone();
     session.purchase_planet(&id).unwrap();
     session.select_planet(&id).unwrap();
+    session.alien_buyers[0].temp_range = [999.0, 1_000.0];
+    session.alien_buyers[0].atmo_range = [999.0, 1_000.0];
     let buyer_id = session.alien_buyers[0].id;
+    assert_eq!(
+        compatibility_matches(compatibility(
+            session.current_planet().unwrap(),
+            &session.alien_buyers[0],
+        )),
+        4
+    );
     let sale_price = sale_price(session.current_planet().unwrap(), &session.alien_buyers[0]);
     let before = session.credits;
 

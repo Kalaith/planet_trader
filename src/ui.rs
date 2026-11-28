@@ -5,8 +5,8 @@ use crate::data::{GameData, SettingRowText, ShellText, Tool};
 use crate::state::{
     company_rank, compatibility, compatibility_matches, contract_option_count,
     knowledge_award_for_matches, market_trend_percent, potential_profit, projected_research_points,
-    sale_price, tool_cost, tool_intensity_is_available, tool_is_locked, AlienBuyer, GameSession,
-    Planet, SalvageQuote, ToolIntensity, TutorialStep, KNOWLEDGE_FIELDS,
+    sale_is_eligible, sale_price, tool_cost, tool_intensity_is_available, tool_is_locked,
+    AlienBuyer, GameSession, Planet, SalvageQuote, ToolIntensity, TutorialStep, KNOWLEDGE_FIELDS,
 };
 use macroquad::prelude::*;
 use macroquad_toolkit::prelude::*;

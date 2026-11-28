@@ -33,9 +33,9 @@ Source paths are relative to the game repository.
   actions and current visible labels in `src/ui/tutorial.rs`; let returning players reopen the
   relevant explanation.
 
-- [ ] **P2 — Centralize rank and sale rules.** Remove rank-progress/sale-eligibility duplication
-  between `src/ui/company.rs`, `src/ui/market_deck.rs`, and state logic; render named results from
-  the authoritative rule.
+- [ ] **P2 — Centralize rank progress.** Remove rank-threshold duplication between
+  `src/ui/company.rs` and state logic; render the named progress from the authoritative rule.
+  Market sale eligibility now uses one shared rule in the UI and transaction handler.
 
 - [ ] **P2 — Finish typed configuration and copy.** Externalize remaining generation,
   sale/salvage/research rewards, rank thresholds, contract counts, labels, and feedback. Preserve

@@ -395,7 +395,7 @@ impl GameSession {
                 compatibility(planet, &buyer),
             )
         };
-        if compatibility_score < 0.6 {
+        if !sale_is_eligible(compatibility_score) {
             return Err("This buyer's requirements are not met.".to_owned());
         }
 

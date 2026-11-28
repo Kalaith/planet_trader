@@ -240,7 +240,7 @@ fn draw_buyers(ctx: &UiContext<'_>, mouse: Vec2, actions: &mut Vec<UiAction>) {
             row.y + 51.0,
             TextStyle::new(
                 12.0,
-                if matches >= 4 {
+                if sale_is_eligible(score) {
                     Color::new(0.46, 0.94, 0.62, 1.0)
                 } else {
                     Color::new(1.0, 0.72, 0.36, 1.0)
@@ -418,7 +418,7 @@ fn draw_deal(ctx: &UiContext<'_>, mouse: Vec2, actions: &mut Vec<UiAction>) {
         582.0,
         TextStyle::new(
             11.0,
-            if matches >= 4 {
+            if sale_is_eligible(score) {
                 Color::new(0.46, 0.94, 0.62, 1.0)
             } else {
                 Color::new(1.0, 0.72, 0.36, 1.0)
@@ -427,12 +427,12 @@ fn draw_deal(ctx: &UiContext<'_>, mouse: Vec2, actions: &mut Vec<UiAction>) {
     );
     if button(
         Rect::new(DEAL.x, 600.0, DEAL.w, 48.0),
-        if matches >= 4 {
+        if sale_is_eligible(score) {
             "CLOSE DEAL"
         } else {
             "4 OF 6 REQUIRED"
         },
-        matches >= 4,
+        sale_is_eligible(score),
         ButtonTone::Positive,
         mouse,
     ) {
