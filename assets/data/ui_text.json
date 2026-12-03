@@ -1,7 +1,7 @@
 {
   "shell": {
     "brand": "PLANET TRADER",
-    "settingsButton": "SETTINGS",
+    "menuButton": "MENU",
     "homeButton": "HOME",
     "cashLabel": "AVAILABLE CREDITS",
     "cashUnit": "CR",
@@ -14,40 +14,16 @@
     }
   },
   "settings": {
-    "title": "SETTINGS",
-    "subtitle": "Change display and company preferences.",
+    "title": "COMPANY OPTIONS",
+    "subtitle": "Orientation and company records. Volume and display are under Settings.",
     "closeButton": "CLOSE",
-    "displayHeading": "DISPLAY & READABILITY",
-    "interfaceText": {
-      "label": "Interface text",
-      "detail": "Tap to cycle Compact, Standard and Large text."
-    },
-    "fullscreen": {
-      "label": "Fullscreen preference",
-      "detail": "Saved fullscreen choice. Use Play full screen in the browser."
-    },
-    "reducedMotion": {
-      "label": "Reduced motion",
-      "detail": "Stop decorative movement on the home screen."
-    },
-    "performanceReadout": {
-      "label": "Performance readout",
-      "detail": "Show the frame rate near the screen edge."
-    },
     "companyHeading": "ORIENTATION & COMPANY",
     "restartOrientationButton": "RESTART GUIDED ORIENTATION",
     "restartOrientationDetail": "Replay the action-driven introduction from the first company step.",
     "resetCompanyButton": "RESET COMPANY",
     "resetCompanyDetail": "Opens a confirmation before deleting company progress.",
     "controlsHeading": "CONTROLS",
-    "controlsGuidance": "Tap or click visible controls to play. Save is available on the Company screen. The mouse wheel can supplement visible list controls.",
-    "values": {
-      "on": "ON",
-      "off": "OFF",
-      "compact": "COMPACT",
-      "standard": "STANDARD",
-      "large": "LARGE"
-    }
+    "controlsGuidance": "Tap or click visible controls to play. Save is available on the Company screen. The mouse wheel can supplement visible list controls. Escape closes a dialog or opens the menu."
   },
   "workshop": {
     "tools": {
@@ -120,7 +96,7 @@
         "biosphere": ""
       },
       "unchanged": "UNCHANGED",
-        "sideEffectLegend": "* includes a side effect; pp = percentage points",
+      "sideEffectLegend": "* includes a side effect; pp = percentage points",
       "confidenceRough": "ROUGH",
       "confidenceImproving": "IMPROVING",
       "confidenceHigh": "HIGH",

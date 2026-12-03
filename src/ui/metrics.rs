@@ -8,7 +8,6 @@ pub(super) struct UiMetrics {
     pub(super) minimum_control: f32,
     pub(super) phase_tab_height: f32,
     pub(super) header_action_gap: f32,
-    pub(super) setting_row_step: f32,
 }
 
 pub(super) const UI_METRICS: UiMetrics = UiMetrics {
@@ -18,5 +17,4 @@ pub(super) const UI_METRICS: UiMetrics = UiMetrics {
     minimum_control: 32.0,
     phase_tab_height: 34.0,
     header_action_gap: 12.0,
-    setting_row_step: 72.0,
 };

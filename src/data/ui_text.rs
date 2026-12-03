@@ -15,7 +15,7 @@ pub struct UiText {
 #[serde(rename_all = "camelCase")]
 pub struct ShellText {
     pub brand: String,
-    pub settings_button: String,
+    pub menu_button: String,
     pub home_button: String,
     pub cash_label: String,
     pub cash_unit: String,
@@ -38,11 +38,6 @@ pub struct SettingsText {
     pub title: String,
     pub subtitle: String,
     pub close_button: String,
-    pub display_heading: String,
-    pub interface_text: SettingRowText,
-    pub fullscreen: SettingRowText,
-    pub reduced_motion: SettingRowText,
-    pub performance_readout: SettingRowText,
     pub company_heading: String,
     pub restart_orientation_button: String,
     pub restart_orientation_detail: String,
@@ -50,22 +45,6 @@ pub struct SettingsText {
     pub reset_company_detail: String,
     pub controls_heading: String,
     pub controls_guidance: String,
-    pub values: SettingValues,
-}
-
-#[derive(Debug, Clone, Deserialize)]
-pub struct SettingRowText {
-    pub label: String,
-    pub detail: String,
-}
-
-#[derive(Debug, Clone, Deserialize)]
-pub struct SettingValues {
-    pub on: String,
-    pub off: String,
-    pub compact: String,
-    pub standard: String,
-    pub large: String,
 }
 
 impl UiText {
@@ -82,7 +61,7 @@ impl ShellText {
             "shell",
             [
                 ("brand", self.brand.as_str()),
-                ("settingsButton", self.settings_button.as_str()),
+                ("menuButton", self.menu_button.as_str()),
                 ("homeButton", self.home_button.as_str()),
                 ("cashLabel", self.cash_label.as_str()),
                 ("cashUnit", self.cash_unit.as_str()),
@@ -104,21 +83,6 @@ impl SettingsText {
                 ("title", self.title.as_str()),
                 ("subtitle", self.subtitle.as_str()),
                 ("closeButton", self.close_button.as_str()),
-                ("displayHeading", self.display_heading.as_str()),
-                ("interfaceText.label", self.interface_text.label.as_str()),
-                ("interfaceText.detail", self.interface_text.detail.as_str()),
-                ("fullscreen.label", self.fullscreen.label.as_str()),
-                ("fullscreen.detail", self.fullscreen.detail.as_str()),
-                ("reducedMotion.label", self.reduced_motion.label.as_str()),
-                ("reducedMotion.detail", self.reduced_motion.detail.as_str()),
-                (
-                    "performanceReadout.label",
-                    self.performance_readout.label.as_str(),
-                ),
-                (
-                    "performanceReadout.detail",
-                    self.performance_readout.detail.as_str(),
-                ),
                 ("companyHeading", self.company_heading.as_str()),
                 (
                     "restartOrientationButton",
@@ -132,11 +96,6 @@ impl SettingsText {
                 ("resetCompanyDetail", self.reset_company_detail.as_str()),
                 ("controlsHeading", self.controls_heading.as_str()),
                 ("controlsGuidance", self.controls_guidance.as_str()),
-                ("values.on", self.values.on.as_str()),
-                ("values.off", self.values.off.as_str()),
-                ("values.compact", self.values.compact.as_str()),
-                ("values.standard", self.values.standard.as_str()),
-                ("values.large", self.values.large.as_str()),
             ],
         )
     }

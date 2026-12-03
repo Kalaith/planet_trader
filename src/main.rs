@@ -2,20 +2,38 @@
 
 use macroquad::prelude::*;
 use macroquad_toolkit::capture;
+use macroquad_toolkit::menu::{self, PauseAction};
+use macroquad_toolkit::settings::SettingsFeatures;
 
-use planet_trader::{game::Game, ui};
+use planet_trader::game::Game;
 
 fn window_conf() -> Conf {
-    capture::capture_window_conf(
-        "PLANET_TRADER",
-        "Planet Trader",
-        1920,
-        1080,
-    )
+    capture::capture_window_conf("PLANET_TRADER", "Planet Trader", 1920, 1080)
 }
 
 #[macroquad::main(window_conf)]
 async fn main() {
+    menu::install(
+        "planet_trader",
+        SettingsFeatures {
+            fullscreen: true,
+            text_scale: true,
+            effects: true,
+            show_fps: true,
+            ..Default::default()
+        },
+    );
+    if capture::capture_requested("PLANET_TRADER") {
+        set_fullscreen(false);
+    }
+    menu::set_menu_actions(&[PauseAction {
+        id: "options",
+        label: "Company Options",
+    }]);
+    menu::set_pause_actions(&[PauseAction {
+        id: "save",
+        label: "Save Company",
+    }]);
     let mut game = Game::new().await;
 
     // Screenshot harness: when PLANET_TRADER_CAPTURE_PATH is set, render
@@ -24,11 +42,7 @@ async fn main() {
         for config in configs {
             game = Game::new().await;
             game.begin_capture_scene(&config.scene);
-            capture::run_capture_once(&config, |dt| {
-                game.update(dt);
-                game.draw();
-            })
-            .await;
+            capture::run_capture_once(&config, |dt| frame(&mut game, dt)).await;
         }
         return;
     }
@@ -42,10 +56,21 @@ async fn main() {
     .await;
 
     loop {
-        let dt = get_frame_time().min(0.1);
+        frame(&mut game, get_frame_time().min(0.1));
+        analytics.update(game.analytics_playing() && !menu::is_open());
+        next_frame().await;
+    }
+}
+
+/// One frame of the game under the shared menu.
+fn frame(game: &mut Game, dt: f32) {
+    menu::set_in_game(game.in_gameplay());
+    if menu::begin_frame() {
         game.update(dt);
         game.draw();
-        analytics.update(game.analytics_playing());
-        next_frame().await;
+        menu::end_frame();
+    }
+    while let Some(event) = menu::take_event() {
+        game.handle_menu(event);
     }
 }

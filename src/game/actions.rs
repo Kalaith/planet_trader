@@ -14,10 +14,9 @@ impl Game {
             UiAction::BeginTutorial => self.begin_tutorial(),
             UiAction::OpenSettings => self.settings_open = true,
             UiAction::CloseSettings => self.settings_open = false,
-            UiAction::CycleTextScale => self.cycle_text_scale(),
-            UiAction::ToggleFullscreen => self.toggle_fullscreen(),
-            UiAction::ToggleReducedMotion => self.toggle_reduced_motion(),
-            UiAction::ToggleFps => self.toggle_fps(),
+            UiAction::OpenSharedSettings => macroquad_toolkit::menu::open_settings(),
+            UiAction::OpenMenu => macroquad_toolkit::menu::open(),
+            UiAction::ExitGame => macroquad_toolkit::menu::quit_game(),
             UiAction::RestartTutorial => self.restart_tutorial(),
             UiAction::SetMode(mode) => self.set_mode(mode),
             UiAction::OpenPurchase => self.open_purchase(),
@@ -103,30 +102,48 @@ impl Game {
         self.autosave();
     }
 
-    fn cycle_text_scale(&mut self) {
-        self.settings.ui_text_scale = if self.settings.ui_text_scale < 0.98 {
-            1.0
-        } else if self.settings.ui_text_scale < 1.05 {
-            1.15
+    /// The dialog Escape closes, if one is open; otherwise Escape is left
+    /// to open the shared menu.
+    pub(super) fn escape_action(&self) -> Option<UiAction> {
+        if self.settings_open {
+            Some(UiAction::CloseSettings)
+        } else if self.new_game_confirm {
+            Some(UiAction::CancelNewGame)
+        } else if self.reset_open {
+            Some(UiAction::CancelReset)
+        } else if self.salvage_confirmation.is_open() {
+            Some(UiAction::CancelSalvage)
+        } else if self.research_open {
+            Some(UiAction::CloseResearch)
+        } else if self.history_open {
+            Some(UiAction::ToggleHistory)
+        } else if self.session.planet_modal_open {
+            Some(UiAction::ClosePurchase)
         } else {
-            0.9
-        };
-        self.persist_settings();
+            None
+        }
     }
 
-    fn toggle_fullscreen(&mut self) {
-        self.settings.toggle_fullscreen();
-        self.persist_settings();
-    }
-
-    fn toggle_reduced_motion(&mut self) {
-        self.settings.reduced_motion = !self.settings.reduced_motion;
-        self.persist_settings();
-    }
-
-    fn toggle_fps(&mut self) {
-        self.settings.show_fps = !self.settings.show_fps;
-        self.persist_settings();
+    /// React to the shared Escape menu.
+    pub fn handle_menu(&mut self, event: macroquad_toolkit::menu::MenuEvent) {
+        use macroquad_toolkit::menu::MenuEvent;
+        match event {
+            MenuEvent::SettingsApplied(settings) => {
+                ui::prepare_default_ui_font_atlas(settings.ui_text_scale).unwrap_or_else(|error| {
+                    panic!("Planet Trader UI font preparation failed: {error}");
+                });
+                self.settings = settings;
+            }
+            MenuEvent::ExitToMenu => {
+                if self.session.game_started {
+                    self.autosave();
+                }
+                self.handle_return_home();
+            }
+            MenuEvent::Action("options") => self.settings_open = true,
+            MenuEvent::Action("save") => self.save_game(),
+            MenuEvent::Action(_) => {}
+        }
     }
 
     fn restart_tutorial(&mut self) {

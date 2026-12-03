@@ -60,12 +60,12 @@ fn draw_header_buttons(text: &ShellText, mouse: Vec2, actions: &mut Vec<UiAction
     let settings_x = home_x - UI_METRICS.header_action_gap - 108.0;
     if button(
         Rect::new(settings_x, 23.0, 108.0, UI_METRICS.minimum_control),
-        &text.settings_button,
+        &text.menu_button,
         true,
         ButtonTone::Muted,
         mouse,
     ) {
-        actions.push(UiAction::OpenSettings);
+        actions.push(UiAction::OpenMenu);
     }
     if button(
         Rect::new(home_x, 23.0, 116.0, UI_METRICS.minimum_control),

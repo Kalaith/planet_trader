@@ -1,7 +1,7 @@
 //! Shared UI types and helpers for the Planet Trader renderer.
 
 use crate::artwork::Artwork;
-use crate::data::{GameData, SettingRowText, ShellText, Tool};
+use crate::data::{GameData, ShellText, Tool};
 use crate::state::{
     company_rank, compatibility, compatibility_matches, contract_option_count,
     knowledge_award_for_matches, market_trend_percent, potential_profit, projected_research_points,
@@ -73,12 +73,14 @@ pub enum UiAction {
     ContinueGame,
     ReturnHome,
     BeginTutorial,
+    /// Open the shared settings page (volume, display).
+    OpenSharedSettings,
+    /// Open the shared Escape menu.
+    OpenMenu,
+    ExitGame,
+    /// Open the company options sheet.
     OpenSettings,
     CloseSettings,
-    CycleTextScale,
-    ToggleFullscreen,
-    ToggleReducedMotion,
-    ToggleFps,
     RestartTutorial,
     SetMode(GameplayMode),
     OpenPurchase,

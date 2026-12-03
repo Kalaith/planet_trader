@@ -11,7 +11,7 @@ mod workshop_text;
 pub use engineering::{
     EngineeringRules, EnvironmentalAxis, IntensityMultipliers, InterventionClamps, ValueRange,
 };
-pub use ui_text::{PhaseTabText, SettingRowText, SettingValues, SettingsText, ShellText, UiText};
+pub use ui_text::{PhaseTabText, SettingsText, ShellText, UiText};
 pub use workshop_text::{
     WorkshopAxesText, WorkshopColumnsText, WorkshopPreviewText, WorkshopSalvageText, WorkshopText,
     WorkshopToolsText, WorkshopTutorialText, WorkshopUnitsText, WorkshopWorldText,

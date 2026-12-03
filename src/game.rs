@@ -14,7 +14,6 @@ use macroquad_toolkit::persistence::{
 };
 use macroquad_toolkit::prelude::{begin_virtual_ui_frame, dark, end_virtual_ui_frame};
 use macroquad_toolkit::settings::GameSettings;
-use macroquad_toolkit::ui::set_ui_text_scale;
 
 mod actions;
 mod capture;
@@ -63,6 +62,11 @@ pub struct Game {
 }
 
 impl Game {
+    /// A company is open (not the home screen): Exit to Menu applies.
+    pub fn in_gameplay(&self) -> bool {
+        self.screen == AppScreen::Gameplay
+    }
+
     pub fn analytics_playing(&self) -> bool {
         self.screen == AppScreen::Gameplay && !self.settings_open
     }
@@ -72,15 +76,10 @@ impl Game {
             panic!("Planet Trader embedded data failed to load: {}", error);
         });
 
-        let mut settings = GameSettings::load(&data.config.game_name);
-        settings.sanitize();
-        set_ui_text_scale(settings.ui_text_scale);
+        let settings = macroquad_toolkit::menu::settings();
         ui::prepare_default_ui_font_atlas(settings.ui_text_scale).unwrap_or_else(|error| {
             panic!("Planet Trader UI font preparation failed: {error}");
         });
-        if settings.fullscreen && !macroquad_toolkit::capture::capture_requested("PLANET_TRADER") {
-            set_fullscreen(true);
-        }
         let mut game = Self {
             artwork: Artwork::load(),
             session: GameSession::new(&data),
@@ -114,6 +113,11 @@ impl Game {
 
     pub fn update(&mut self, dt: f32) {
         self.notifications.update(dt);
+        if let Some(action) = self.escape_action() {
+            if macroquad_toolkit::menu::take_escape() {
+                self.events.push(action);
+            }
+        }
         let mut actions: Vec<UiAction> = self.events.drain().collect();
         let salvage_modal_or_opening = self.salvage_confirmation.is_open()
             || actions
@@ -339,15 +343,6 @@ impl Game {
         self.reset_view();
         self.notifications.info("Company charter approved");
         self.autosave();
-    }
-
-    fn persist_settings(&mut self) {
-        self.settings.sanitize();
-        set_ui_text_scale(self.settings.ui_text_scale);
-        if let Err(error) = self.settings.save(&self.data.config.game_name) {
-            self.notifications
-                .warning(format!("Settings unavailable: {}", error));
-        }
     }
 
     fn complete_orientation_if_ready(&mut self) {

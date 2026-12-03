@@ -95,13 +95,10 @@ fn assert_authored_engineering_rules(data: &GameData) {
 
 fn assert_authored_ui_text(data: &GameData) {
     assert_eq!(data.ui_text.shell.brand, "PLANET TRADER");
-    assert_eq!(data.ui_text.shell.settings_button, "SETTINGS");
+    assert_eq!(data.ui_text.shell.menu_button, "MENU");
     assert_eq!(data.ui_text.shell.cash_label, "AVAILABLE CREDITS");
     assert_eq!(data.ui_text.shell.cash_unit, "CR");
     assert_eq!(data.ui_text.shell.tabs.company, "COMPANY");
-    assert_eq!(data.ui_text.settings.values.on, "ON");
-    assert_eq!(data.ui_text.settings.values.compact, "COMPACT");
-    assert_eq!(data.ui_text.settings.values.large, "LARGE");
     assert_eq!(data.ui_text.workshop.preview.credits_unit, "CR");
     assert_eq!(
         data.ui_text.workshop.salvage.confirm_button,
@@ -289,12 +286,8 @@ fn invalid_ui_text_cases() -> Vec<(&'static str, Mutation)> {
             Box::new(|data| data.ui_text.shell.cash_unit.clear()),
         ),
         (
-            "ui_text [configuration].settings.interfaceText.detail",
-            Box::new(|data| data.ui_text.settings.interface_text.detail = " ".to_owned()),
-        ),
-        (
-            "ui_text [configuration].settings.values.off",
-            Box::new(|data| data.ui_text.settings.values.off.clear()),
+            "ui_text [configuration].settings.resetCompanyDetail",
+            Box::new(|data| data.ui_text.settings.reset_company_detail = " ".to_owned()),
         ),
         (
             "ui_text [configuration].workshop.tools.lockedIntensity",

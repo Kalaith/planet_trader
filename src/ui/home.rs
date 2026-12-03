@@ -54,14 +54,18 @@ pub(super) fn draw_home(ctx: &UiContext<'_>, mouse: Vec2, actions: &mut Vec<UiAc
     ) {
         actions.push(UiAction::ContinueGame);
     }
-    if button(
-        Rect::new(76.0, 504.0, 174.0, 50.0),
-        "SETTINGS",
-        true,
-        ButtonTone::Muted,
-        mouse,
-    ) {
-        actions.push(UiAction::OpenSettings);
+    for (index, (label, action)) in [
+        ("SETTINGS", UiAction::OpenSharedSettings),
+        ("OPTIONS", UiAction::OpenSettings),
+        ("EXIT", UiAction::ExitGame),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let rect = Rect::new(76.0 + index as f32 * 123.0, 504.0, 114.0, 50.0);
+        if button(rect, label, true, ButtonTone::Muted, mouse) {
+            actions.push(action);
+        }
     }
 
     if ctx.save_exists {
