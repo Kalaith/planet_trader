@@ -54,10 +54,9 @@ deal; a poor investment may need to be salvaged before it sinks the company.
 
 The title-screen Settings button and Escape pause menu open the same full-window
 Settings flow. General holds common display, readability, effects, and audio.
-The Company tab
-keeps orientation restart, reset confirmation, and controls guidance. Back from
-Company returns to shared Settings, and Apply or Cancel returns to the title or
-pause menu that opened it.
+The Company tab keeps orientation restart, reset confirmation, and controls
+guidance. Back from Company returns to shared Settings, and Apply or Cancel
+returns to the title or pause menu that opened it.
 
 The guided orientation introduces the complete trading cycle using the same
 controls as normal play.
