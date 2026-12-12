@@ -41,3 +41,11 @@ Source paths are relative to the game repository.
   Standard/Large text and agent input for all modes, Help, Settings, purchase/reset/salvage dialogs,
   and recovery. Reproduce rendering/picking discrepancies before changing layout; refresh affected
   evidence and split remaining long render functions as needed.
+
+## Desktop resolution
+
+- [ ] **P2 - Verify and fix the actual 1920x1080 client area.** Check the default
+  window with a fresh profile and no size overrides. The hidden 1920x1080 run settled at 1904x1022. The fallback capture is 1280x720.
+  Correct any mismatch while preserving saved choices and smaller viewports.
+  Repeat the hidden capture for `shared_settings` at 1920x1080, confirm the PNG
+  dimensions and check Settings, gameplay layout and pointer alignment.
