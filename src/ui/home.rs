@@ -56,13 +56,12 @@ pub(super) fn draw_home(ctx: &UiContext<'_>, mouse: Vec2, actions: &mut Vec<UiAc
     }
     for (index, (label, action)) in [
         ("SETTINGS", UiAction::OpenSharedSettings),
-        ("OPTIONS", UiAction::OpenSettings),
         ("EXIT", UiAction::ExitGame),
     ]
     .into_iter()
     .enumerate()
     {
-        let rect = Rect::new(76.0 + index as f32 * 123.0, 504.0, 114.0, 50.0);
+        let rect = Rect::new(76.0 + index as f32 * 184.0, 504.0, 176.0, 50.0);
         if button(rect, label, true, ButtonTone::Muted, mouse) {
             actions.push(action);
         }

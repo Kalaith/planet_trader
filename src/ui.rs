@@ -78,8 +78,6 @@ pub enum UiAction {
     /// Open the shared Escape menu.
     OpenMenu,
     ExitGame,
-    /// Open the company options sheet.
-    OpenSettings,
     CloseSettings,
     RestartTutorial,
     SetMode(GameplayMode),

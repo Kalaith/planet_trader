@@ -12,8 +12,10 @@ impl Game {
             UiAction::ContinueGame => self.handle_continue_game(),
             UiAction::ReturnHome => self.handle_return_home(),
             UiAction::BeginTutorial => self.begin_tutorial(),
-            UiAction::OpenSettings => self.settings_open = true,
-            UiAction::CloseSettings => self.settings_open = false,
+            UiAction::CloseSettings => {
+                self.settings_open = false;
+                macroquad_toolkit::menu::return_to_settings();
+            }
             UiAction::OpenSharedSettings => macroquad_toolkit::menu::open_settings(),
             UiAction::OpenMenu => macroquad_toolkit::menu::open(),
             UiAction::ExitGame => macroquad_toolkit::menu::quit_game(),
@@ -147,6 +149,7 @@ impl Game {
     }
 
     fn restart_tutorial(&mut self) {
+        macroquad_toolkit::menu::close();
         self.session.tutorial_step = TutorialStep::Welcome;
         self.screen = AppScreen::Gameplay;
         self.mode = GameplayMode::Acquire;
@@ -293,6 +296,7 @@ impl Game {
     }
 
     fn open_reset_confirmation(&mut self) {
+        macroquad_toolkit::menu::close();
         self.settings_open = false;
         self.reset_open = true;
     }

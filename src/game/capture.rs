@@ -8,6 +8,10 @@ use macroquad_toolkit::ui::set_ui_text_scale;
 
 impl Game {
     pub fn begin_capture_scene(&mut self, scene: &str) {
+        macroquad_toolkit::menu::close();
+        if scene == "shared_settings" {
+            macroquad_toolkit::menu::open_settings();
+        }
         let request = CaptureSceneRequest::for_scene(scene);
         self.planet_gallery = request.scene == "planet_gallery";
         self.prepare_capture_ui(request.text_scale);

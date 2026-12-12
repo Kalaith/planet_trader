@@ -26,10 +26,10 @@ async fn main() {
     if capture::capture_requested("PLANET_TRADER") {
         set_fullscreen(false);
     }
-    menu::set_menu_actions(&[PauseAction {
+    menu::set_settings_page(PauseAction {
         id: "options",
-        label: "Company Options",
-    }]);
+        label: "Company",
+    });
     menu::set_pause_actions(&[PauseAction {
         id: "save",
         label: "Save Company",
