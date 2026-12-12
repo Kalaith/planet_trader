@@ -3,7 +3,7 @@
 use macroquad::prelude::*;
 use macroquad_toolkit::capture;
 use macroquad_toolkit::menu::{self, PauseAction};
-use macroquad_toolkit::settings::SettingsFeatures;
+use macroquad_toolkit::settings::{MenuStyle, SettingsFeatures};
 
 use planet_trader::game::Game;
 
@@ -13,6 +13,16 @@ fn window_conf() -> Conf {
 
 #[macroquad::main(window_conf)]
 async fn main() {
+    macroquad_toolkit::settings::set_menu_style(MenuStyle {
+        background: Color::new(0.008, 0.02, 0.035, 1.0),
+        card: Color::new(0.025, 0.065, 0.095, 0.98),
+        control: Color::new(0.06, 0.14, 0.19, 1.0),
+        control_hover: Color::new(0.10, 0.23, 0.29, 1.0),
+        edge: Color::new(0.20, 0.58, 0.72, 1.0),
+        accent: Color::new(0.28, 0.80, 1.0, 1.0),
+        text: Color::new(0.86, 0.96, 1.0, 1.0),
+        ..MenuStyle::default()
+    });
     menu::install(
         "planet_trader",
         SettingsFeatures {

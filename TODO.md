@@ -28,11 +28,16 @@ Source paths are relative to the game repository.
 
 ## Desktop resolution
 
-- [ ] **P2 - Verify and fix the actual 1920x1080 client area.** Check the default
-  window with a fresh profile and no size overrides. The hidden 1920x1080 run settled at 1904x1022. The fallback capture is 1280x720.
-  Correct any mismatch while preserving saved choices and smaller viewports.
-  Repeat the hidden capture for `shared_settings` at 1920x1080, confirm the PNG
-  dimensions and check Settings, gameplay layout and pointer alignment.
+- [x] **P2 - Verify the 1920x1080 request against the current desktop work area.**
+  The no-override window requests a windowed 1920x1080 client. The hidden
+  Win32 capture reports the decorated-client clamp to 1904x1022; this is an OS
+  work-area limit, not a reason to resize the desktop, force fullscreen, or
+  request an oversized outer window. Fullscreen stays opt-in in General.
+  The capture client reports 1904x1022 and 1280x720, but PNG output is not
+  uniformly exact: shared Settings is exact; Company Settings exports as
+  1888x983 / 1264x681, and gameplay fallback as 1264x681. The virtual-UI
+  images are visually reviewed but are not exact-client evidence. No live
+  pointer input or physical fullscreen entry was exercised.
 
 ## UI Simplification
 

@@ -52,6 +52,13 @@ deal; a poor investment may need to be salvaged before it sinks the company.
 - Save is available from the Company screen, and progress is autosaved after
   important actions. A visible Load control is still tracked in Plan 5.
 
+The title-screen Settings button and Escape pause menu open the same full-window
+Settings flow. General holds common display, readability, effects, and audio.
+The Company tab
+keeps orientation restart, reset confirmation, and controls guidance. Back from
+Company returns to shared Settings, and Apply or Cancel returns to the title or
+pause menu that opened it.
+
 The guided orientation introduces the complete trading cycle using the same
 controls as normal play.
 
@@ -59,20 +66,38 @@ The focused Acquire, Workshop, Alien Market, Research, and Company screens use
 progressive disclosure: they show the decision and information relevant to the
 current task, while unknown science appears only as a concise discovery hint.
 
+### Settings page brief
+
+- **Decision:** change display/audio preferences or review company-level actions.
+- **Focus:** the active Settings tab and its relevant controls; no gameplay
+  panels remain visible behind the Company page.
+- **Primary action:** General edits common preferences; Company offers
+  orientation restart and a separately confirmed company reset.
+- **Supporting information:** controls guidance stays beside company actions.
+  Fullscreen and all common preferences remain in General.
+- **Navigation:** title Settings and the Escape menu open the shared page.
+  Company Back/Escape returns to that page; Apply/Cancel returns to its caller.
+- **Layout/input:** one full-window Settings frame, with the game's Company
+  view fitted to its 1280x720 virtual canvas and centered in the actual window.
+
 ## Completion plans
 
 ### Display target for the current stage
 
-The UI completion work targets **1920x1080 in fullscreen only**, as selected
-on 2026-10-02. Normal and minimum supported canvas sizes are both 1920x1080.
-Standard and Large text, visible touch controls and fullscreen entry/re-entry
-must be verified at that size. This is the development target; the remaining
-UI work and fresh verification are tracked below.
+The interface design target remains **1920x1080**. The native window requests
+that size without automatically enabling fullscreen. On the current 1920x1080
+desktop, Win32 clamps the decorated windowed client to about **1904x1022**. The
+game's 16:9 virtual UI centers in that available client area; do not force an
+oversize window or change desktop settings to meet the design target.
+Fullscreen remains a player-controlled option in General Settings.
 
 Agent verification preference (2026-10-04): keep testing headless, hidden, or
 inside the web preview. Do not launch fullscreen windows or invoke browser
-fullscreen controls. Hidden captures can render at 1920x1080; physical
-fullscreen and touch acceptance remain open until separately observed.
+fullscreen controls. The hidden harness confirmed native clients of 1904x1022
+and 1280x720. Shared Settings PNGs match those dimensions; virtual-UI captures
+currently export smaller images (Company Settings 1888x983 and 1264x681;
+gameplay fallback 1264x681). Review those as visual captures, not exact-client
+evidence. Physical fullscreen and direct touch/input acceptance remain open.
 
 The [Phase 1 screen decision briefs](docs/PHASE_1_DESIGN.md#screen-decision-briefs--2026-10-02)
 record the intended Acquire, Workshop, Alien Market, Research and Company

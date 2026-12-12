@@ -1,10 +1,12 @@
-//! Company options: orientation restart, company reset and controls. Volume
-//! and display live on the shared toolkit settings page.
+//! Company options shown as a full-window page in the shared Settings flow.
 
 use super::metrics::UI_METRICS;
 use super::*;
 
-const SETTINGS_RECT: Rect = Rect::new(330.0, 100.0, 620.0, 500.0);
+const PAGE_PADDING: f32 = 48.0;
+const COLUMN_GAP: f32 = 48.0;
+const HEADER_RULE_Y: f32 = 118.0;
+const OPTION_BUTTON_HEIGHT: f32 = 58.0;
 
 pub(super) fn draw_settings(ctx: &UiContext<'_>, mouse: Vec2, actions: &mut Vec<UiAction>) {
     draw_rectangle(
@@ -12,18 +14,44 @@ pub(super) fn draw_settings(ctx: &UiContext<'_>, mouse: Vec2, actions: &mut Vec<
         0.0,
         LOGICAL_WIDTH,
         LOGICAL_HEIGHT,
-        Color::new(0.0, 0.01, 0.025, 0.88),
+        Color::new(0.008, 0.02, 0.035, 1.0),
     );
-    draw_surface(
-        SETTINGS_RECT,
-        &SurfaceStyle::new(Color::new(0.035, 0.075, 0.11, 1.0))
-            .with_border(2.0, Color::new(0.22, 0.70, 0.90, 1.0))
-            .with_top_highlight(3.0, Color::new(0.38, 0.88, 1.0, 0.85)),
+    draw_rectangle(
+        0.0,
+        0.0,
+        LOGICAL_WIDTH,
+        3.0,
+        Color::new(0.22, 0.70, 0.90, 1.0),
     );
+
+    let column_width = (LOGICAL_WIDTH - PAGE_PADDING * 2.0 - COLUMN_GAP) * 0.5;
+    let left_x = PAGE_PADDING;
+    let right_x = left_x + column_width + COLUMN_GAP;
+    let divider_x = LOGICAL_WIDTH * 0.5;
+
+    draw_line(
+        PAGE_PADDING,
+        HEADER_RULE_Y,
+        LOGICAL_WIDTH - PAGE_PADDING,
+        HEADER_RULE_Y,
+        1.5,
+        Color::new(0.20, 0.58, 0.72, 0.75),
+    );
+    draw_line(
+        divider_x,
+        154.0,
+        divider_x,
+        560.0,
+        1.0,
+        Color::new(0.20, 0.48, 0.60, 0.45),
+    );
+
     let panel = SettingsRenderer {
         ctx,
         mouse,
-        rect: SETTINGS_RECT,
+        left_x,
+        right_x,
+        column_width,
     };
     panel.draw_header(actions);
     panel.draw_company_settings(actions);
@@ -33,7 +61,9 @@ pub(super) fn draw_settings(ctx: &UiContext<'_>, mouse: Vec2, actions: &mut Vec<
 struct SettingsRenderer<'view, 'state> {
     ctx: &'view UiContext<'state>,
     mouse: Vec2,
-    rect: Rect,
+    left_x: f32,
+    right_x: f32,
+    column_width: f32,
 }
 
 impl SettingsRenderer<'_, '_> {
@@ -41,22 +71,23 @@ impl SettingsRenderer<'_, '_> {
         let text = &self.ctx.data.ui_text.settings;
         draw_ui_text_ex(
             &text.title,
-            self.rect.x + 28.0,
-            self.rect.y + 42.0,
-            TextStyle::new(UI_METRICS.brand_font, Color::new(0.48, 0.86, 1.0, 1.0)).params(),
+            self.left_x,
+            55.0,
+            TextStyle::new(26.0, Color::new(0.48, 0.86, 1.0, 1.0)).params(),
         );
         draw_ui_text_ex(
             &text.subtitle,
-            self.rect.x + 30.0,
-            self.rect.y + 68.0,
-            TextStyle::new(UI_METRICS.supporting_font, dark::TEXT_DIM).params(),
+            self.left_x + 2.0,
+            84.0,
+            TextStyle::new(16.0, dark::TEXT_DIM).params(),
         );
+        let back_width = 188.0;
         if button(
             Rect::new(
-                self.rect.right() - 104.0,
-                self.rect.y + 16.0,
-                84.0,
-                UI_METRICS.minimum_control,
+                LOGICAL_WIDTH - PAGE_PADDING - back_width,
+                32.0,
+                back_width,
+                46.0,
             ),
             &text.close_button,
             true,
@@ -69,13 +100,9 @@ impl SettingsRenderer<'_, '_> {
 
     fn draw_company_settings(&self, actions: &mut Vec<UiAction>) {
         let text = &self.ctx.data.ui_text.settings;
-        self.draw_section(
-            &text.company_heading,
-            self.rect.x + 30.0,
-            self.rect.y + 112.0,
-        );
+        self.draw_section(&text.company_heading, self.left_x, 165.0);
         if button(
-            Rect::new(self.rect.x + 30.0, self.rect.y + 142.0, 560.0, 46.0),
+            Rect::new(self.left_x, 194.0, self.column_width, OPTION_BUTTON_HEIGHT),
             &text.restart_orientation_button,
             self.ctx.save_exists,
             ButtonTone::Muted,
@@ -85,16 +112,16 @@ impl SettingsRenderer<'_, '_> {
         }
         draw_text_block(
             &text.restart_orientation_detail,
-            self.rect.x + 34.0,
-            self.rect.y + 194.0,
-            552.0,
-            48.0,
+            self.left_x + 4.0,
+            264.0,
+            self.column_width - 8.0,
+            54.0,
             UI_METRICS.supporting_font,
-            2.0,
+            3.0,
             dark::TEXT_DIM,
         );
         if button(
-            Rect::new(self.rect.x + 30.0, self.rect.y + 254.0, 560.0, 46.0),
+            Rect::new(self.left_x, 342.0, self.column_width, OPTION_BUTTON_HEIGHT),
             &text.reset_company_button,
             self.ctx.save_exists,
             ButtonTone::Muted,
@@ -104,31 +131,27 @@ impl SettingsRenderer<'_, '_> {
         }
         draw_text_block(
             &text.reset_company_detail,
-            self.rect.x + 34.0,
-            self.rect.y + 306.0,
-            552.0,
-            48.0,
+            self.left_x + 4.0,
+            412.0,
+            self.column_width - 8.0,
+            58.0,
             UI_METRICS.supporting_font,
-            2.0,
+            3.0,
             dark::TEXT_DIM,
         );
     }
 
     fn draw_controls(&self) {
         let text = &self.ctx.data.ui_text.settings;
-        self.draw_section(
-            &text.controls_heading,
-            self.rect.x + 30.0,
-            self.rect.y + 384.0,
-        );
+        self.draw_section(&text.controls_heading, self.right_x, 165.0);
         draw_text_block(
             &text.controls_guidance,
-            self.rect.x + 34.0,
-            self.rect.y + 408.0,
-            552.0,
-            132.0,
-            UI_METRICS.body_font,
-            3.0,
+            self.right_x + 4.0,
+            202.0,
+            self.column_width - 8.0,
+            300.0,
+            18.0,
+            5.0,
             Color::new(0.67, 0.80, 0.84, 1.0),
         );
     }

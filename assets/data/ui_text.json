@@ -14,16 +14,16 @@
     }
   },
   "settings": {
-    "title": "COMPANY OPTIONS",
-    "subtitle": "Orientation and company records. Volume and display are under Settings.",
-    "closeButton": "CLOSE",
+    "title": "COMPANY SETTINGS",
+    "subtitle": "Orientation and company records. Display, text, and audio are in General Settings.",
+    "closeButton": "BACK TO SETTINGS",
     "companyHeading": "ORIENTATION & COMPANY",
     "restartOrientationButton": "RESTART GUIDED ORIENTATION",
     "restartOrientationDetail": "Replay the action-driven introduction from the first company step.",
     "resetCompanyButton": "RESET COMPANY",
     "resetCompanyDetail": "Opens a confirmation before deleting company progress.",
     "controlsHeading": "CONTROLS",
-    "controlsGuidance": "Tap or click visible controls to play. Save is available on the Company screen. The mouse wheel can supplement visible list controls. Escape closes a dialog or opens the menu."
+    "controlsGuidance": "Tap or click visible controls to play. Save is available on the Company screen. The mouse wheel supplements visible list controls. Use Back or Escape to return to Settings; during play, Escape opens the pause menu when no dialog is open."
   },
   "workshop": {
     "tools": {
